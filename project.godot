@@ -13,7 +13,7 @@ config_version=5
 config/name="Soulbound"
 run/main_scene="uid://cy4vn64vtg0f7"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="uid://bmdkrb4nsbixh"
+config/icon="uid://bm0b6v365mixn"
 
 [autoload]
 
