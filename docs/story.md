@@ -7,6 +7,7 @@
 - Sentient beings (various races; not important for now, more can be added later) became **immortal** millennia ago by waging a war against the **god of death**. Immortal does not mean invincible.
 - Side effect: people who die from **accidents, violence and other non-natural causes** become monsters, because their souls have nowhere to go. These monsters are the **Severed** (severed souls). Each one reflects the defining aspects of the person it was.
 - **Severed are brainless** (Decided): nothing but hunger and anger. The person's defining aspects shape the monster's form, but nothing of their mind remains. This holds no matter how many die or who dies. The only exception is the extremely rare [human-like Severed](#human-like-severed-name-pending).
+- **Entrapping a Severed** (Draft): a perpetual death and regeneration cycle is a viable way to entrap one. It keeps healing because it can't die, but it stays too weak to act. Impaling is the first example ([design/bosses.md](design/bosses.md#fight)).
 - Not much of this is understood. Maybe it was once, but that knowledge is long lost.
 - The world struggles with **overpopulation** and constant **monster outbreaks**. Some groups want to bring the god of death back; others look for a solution to the severings.
 - Early keyword notes: immortality, the death god is dead, an apocalypse from war, monsters born from deaths by unnatural causes and stress.
@@ -61,10 +62,10 @@ How Ideas A and B fit together is still open (see [open-questions.md](open-quest
 **Status:** Idea
 
 - A Severed's **features reflect the personalities** of the souls it came from. These are instincts, not intelligence: it stays brainless. They come on top of the marks every Severed shares ([what the Severed look like](#what-the-severed-look-like)).
-- **Monsters** have common personalities, set **per monster type**. In the first dungeon, goblins, wizards and elite wizards all have the same three: **greedy, lust, cowardly** (see [design/enemies.md](design/enemies.md#overview-built)).
+- **Monsters** have common personalities, set **per monster type**. In the first dungeon, goblins, wizards and elite wizards all have the same three: **greedy, lust, cowardly** (see [design/enemies.md](design/enemies.md#overview-built)). Goblins are also **mean, easily impressed and prone to peer pressure**; no features use these yet.
 - **NPCs** will have their own, specific personalities that shape the monster they become (later design).
 - Personalities are **never shown or made obvious** to the player.
-- First use: the features of the first dungeon's end boss ([design/bosses.md](design/bosses.md#personality-features)).
+- First use: the features of the first dungeon's end boss, which aren't fitted to its totem design yet ([design/bosses.md](design/bosses.md#personality-features)).
 - Ideas for later personalities, not used by any monster yet:
   - **Hungry:** the Severed devours its own shed minions to heal, unless they die first.
   - **Loyal:** its minions guard it and take hits for it.
@@ -104,4 +105,4 @@ How Ideas A and B fit together is still open (see [open-questions.md](open-quest
 
 The miniboss of the first dungeon is a crazed elf, maybe the leader of the "Death Cult" (name pending). He **flees and survives** the fight (Decided). Fight details are in [design/bosses.md](design/bosses.md).
 
-The dungeon ends with the Severed born from everyone the players killed in it ([design/bosses.md](design/bosses.md#end-boss-dungeon-1)). The High Priest isn't part of it, since he didn't die.
+The dungeon ends with the Severed born from everyone the players killed in it: three goblin totem heads stacked on top of each other ([design/bosses.md](design/bosses.md#end-boss-dungeon-1)). The players impale each head or let the chalice kill it. The High Priest isn't part of it, since he didn't die.

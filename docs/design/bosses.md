@@ -73,31 +73,20 @@ Point system: assign points to each action, then divide each action's points by 
 
 ## End boss: dungeon 1
 
-**Status:** Draft, not built. Parts marked Decided are settled; the rest is a worked-out proposal.
+**Status:** Draft, not built. Whether the fight loop becomes Decided is left for the second planning phase.
 
-**Concept:** a creature born from the living beings the players killed in this dungeon. This is the chalice idea that "enemies come back as one big dungeon monster at the end of each dungeon run" ([items.md](items.md#chalice-of-death)). Working name: **Severed Amalgam**.
+**Concept:** a Severed born from the goblins the players killed in this dungeon: three goblin totem heads stacked on top of each other. This is the chalice idea that "enemies come back as one big dungeon monster at the end of each dungeon run" ([items.md](items.md#chalice-of-death)). Working name: **Severed Totem**.
 
 **Lore:** nobody dies a natural death anymore since the death god is gone. Beings killed by violence or accidents become Severed, monsters that reflect their defining aspects. The end boss is the Severed born from this dungeon's dead. Being born from many deaths doesn't make it one of the rare [human-like Severed](../story.md#human-like-severed-name-pending): it is an ordinary, brainless one.
 
-**Look:** like every Severed, it is half dead and half alive and covered by a translucent veil whose end flutters like a tail ([what the Severed look like](../story.md#what-the-severed-look-like)). On top of that come the parts of the souls it carries.
+**Look:** like every Severed, it is half dead and half alive and covered by a translucent veil whose end flutters like a tail ([what the Severed look like](../story.md#what-the-severed-look-like)).
+- One veil covers the whole totem.
+- A detached head gets a small veil of its own.
+- The totem's veil gets smaller with each detachment.
 
-Two layers shape it:
-- **What** the souls were (goblin, wizard, elite wizard) gives it **parts and attacks**.
-- **Who** they were (their [soul personalities](../story.md#soul-personalities)) gives it **extra features**.
+**No Death High Priest skills.** He fled and survived, so his soul isn't part of it.
 
-### Decided
-
-- **All parts, every run.** The players are forced to kill every monster in this dungeon, so the boss always has the parts of every monster type: goblin, wizard and elite wizard.
-- **No Death High Priest skills.** He fled and survived, so his soul isn't part of it.
-- **Signature trait: "Nowhere to go".** A Severed's soul has nowhere to go, and only the chalice can end a monster that otherwise can't be killed ([story.md](../story.md#the-blood-chalice-and-the-death-god)).
-  - At 0 HP it doesn't die. It collapses into a pulsing **soul core** and becomes invulnerable.
-  - Interacting with the core opens the **chalice choice**.
-  - If nobody interacts within about 15 s, it **reforms** with ⅓ HP and no parts, which shows the players that it really can't die.
-  - Only the chalice ends it.
-- **Ending (first version).** A simple chalice choice, saved for later dungeons, with no reward or consequence yet:
-  - kill it with the chalice (story: a reward, but the death god grows stronger; the bad ending path)
-  - entrap it (story: no reward, some monster outbreaks later; the good ending path)
-  - Afterwards it fades out (red when killed, blue when entrapped), the arena gate opens and the exit lever appears.
+**Nowhere to go.** A Severed's soul has nowhere to go, and only the chalice can end a monster that otherwise can't be killed ([story.md](../story.md#the-blood-chalice-and-the-death-god)). A head at 0 HP doesn't die.
 
 ### Appearance
 
@@ -111,49 +100,66 @@ Two layers shape it:
 
 - **"ChiefRoom"**: the area behind MainHallway's 2nd locked door (the chief room from the concept sketch: "chief room, bossfight?"). The exit lever is already there.
 - The room wakes only when both players are inside. Then a gate closes behind them.
-- The exit lever stays hidden until the chalice choice is made.
+- The exit lever stays hidden until the boss is dealt with.
+- A stake stands at the edge of the arena (see [Fight](#fight)).
 
 ### Fight
 
-**Status:** Draft. Starting numbers to tune in play: about 24 HP, slow walk.
+**Status:** Draft. The times are starting values, to be tweaked after implementation.
 
-| HP | Parts left | What changes |
-|---|---|---|
-| 100% | goblin, wizard, elite | all attacks |
-| 75% | goblin, wizard | the elite part breaks off and becomes a Wizard; blink is gone |
-| 50% | goblin | the wizard part breaks off and becomes a Wizard; fireballs are gone |
-| 25% | none | the goblin part breaks off and becomes 2 Goblins; claw and spit are gone; only the bare core with slow lunges is left |
-| 0% | – | "Nowhere to go": it collapses into the soul core |
+**Movement:** slow. It just hops around the field sometimes.
 
-- **Armored body.** Hits only do damage while the core is exposed:
-  - for 2 s after a **whip** hit, which also stuns it. The dungeon item is the key to the fight.
-  - during the stagger when a part breaks off
-  - always, once all parts are gone
-  - Player 2 can shoot the exposed core from range while player 1 keeps the boss busy.
-- **Attacks by part**, each telegraphed and picked by a weighted brain like the miniboss's:
-  - **Goblin part:** a big claw swipe in front of it, and spitting out 2 Severed goblins (at most 3 alive).
-  - **Wizard part:** a fan of 5 fireballs toward the closest player.
-  - **Elite part:** blinks to a teleport point away from the players.
-- Between attacks it walks slowly toward the closest player.
+**Attacks:** mostly projectiles, a couple of rocks falling from the ceiling, and a few close-quarter attacks.
+
+**Each head:**
+1. After one certain attack, the top head is vulnerable to the whip. Only then does the whip affect it.
+2. Whipping it detaches it from the totem. It lies stunned on the floor while the other heads keep attacking.
+3. The players bring that head to 0 HP. They have about 5 s. If it isn't at 0 HP by then, it regenerates and reattaches itself in one go.
+4. Once it is at 0 HP, a longer time frame starts, about 10–15 s, after which it also regenerates and reattaches in one go. Within that time the players choose:
+   - **Kill it:** the chalice offers to kill the head immediately. This is the low-effort option.
+   - **Impale it:** this entraps it forever. It is intentionally more work:
+     - One player whips the 0 HP head once, which pulls it along, then moves to the stake and interacts with it.
+     - The other heads keep fighting meanwhile. The other player can distract the boss or shield the player pulling.
+     - The impaled head keeps healing because it is a Severed, but it stays too weak to do anything, stuck in a perpetual death-regeneration cycle ([story.md](../story.md#the-world-immortality-without-a-death-god)).
+5. The players repeat this with the next head. Each head gets its own choice.
+
+**Last head:** it has no vulnerable state, so the whip works on it the entire time. Its attack pattern changes: it rolls around the arena, and each wall collision spawns projectiles. The players have to predict its path and whip it. The rest goes like the other two heads.
+
+**What the choices mean:**
+- **Story:** the boss counts as trapped only if all three heads were impaled. If even one head is killed, it counts as the boss being killed for later story consequences.
+- **Gameplay:** a killed head just means less work for that head.
+
+### Ending
+
+**Status:** Open. What happens once all three heads are dealt with: the gate, the exit lever, whether impaled heads stay in the arena, and rewards.
 
 ### Personality features
 
-**Status:** Draft. These come from the [soul personalities](../story.md#soul-personalities) of the killed souls. They are instincts, not intelligence; the boss stays brainless.
+**Status:** Idea. These come from the previous draft and aren't fitted to the totem yet. They come from the [soul personalities](../story.md#soul-personalities) of the killed souls. They are instincts, not intelligence; the boss stays brainless.
 
 A feature is active when enough of the killed souls had that personality (a threshold of 1 for now, so the system also works later with NPC souls). Every monster type in this dungeon has all three, so in dungeon 1 all three are always active.
 
 - **Greedy: steals potions.**
   - A telegraphed grab. On a hit it does damage and takes the potion out of a full bottle (the bottle becomes empty). With no full bottle, the grab only does damage.
-  - It hoards the stolen potions and gives one back each time a part breaks off.
+  - It hoards the stolen potions and gives one back each time a head detaches.
 - **Lust: preys on the weakened hunter.**
-  - It is drawn to the hunters, who are both women.
-  - When one of them drops to 2 HP (1 heart) or less, it fixates on her: she becomes its target, even if the other player is closer.
-  - It also becomes more aggressive: shorter pauses between attacks, faster telegraphs, faster walking.
+  - When a hunter drops to 2 HP (1 heart) or less, it fixates on her: she becomes its target, even if the other player is closer.
+  - It also becomes more aggressive: shorter pauses between attacks, faster telegraphs, faster movement.
   - It lets go once her HP rises again, so drinking a potion breaks the fixation.
-- **Cowardly: flees when crowded.** If a player stays within about 150 px of it for 1.5 s, it blinks to the teleport point farthest from both players. This works even after the elite part, and with it the normal blink, is gone.
+- **Cowardly: flees when crowded.** If a player stays within about 150 px of it for 1.5 s, it blinks to the teleport point farthest from both players.
 
 ### Open questions
 
+For the second planning phase:
+- Which attack opens the whip window, is it the same for both upper heads, and how long does the window last?
+- Which attacks belong to which head, and do the heads map to goblin, wizard and elite wizard?
+- How much HP does each head have?
+- Do attached heads take damage? Current thought: no, or at most very reduced damage.
+- Should the fight loop be tagged Decided?
+
+Left open for now:
+- The ending: what happens once all three heads are dealt with (see [Ending](#ending)).
+- Are the heads flesh or carved?
 - How the boss is created or appears (see [Appearance](#appearance)).
 - A scripted tutorial death at the boss (the chalice revives the players through the underworld)? Needs the death / revive loop first.
 - The reward for killing it with the chalice: an ability, an extra heart, nothing yet?
@@ -162,12 +168,17 @@ A feature is active when enough of the killed souls had that personality (a thre
 
 Nothing is built yet. When it is, these can be reused:
 - the miniboss's weighted [StateThinking.gd](../../Scripts/StateMachine/StatesEnemy/MiniBossDeathHighPriest/StateThinking.gd) as the template for the boss's brain
-- `StateEnemyAnimated` for telegraphs and attacks, `DirectionalHitboxes` (the goblin's melee hitboxes, scaled up) for the claw, `Fireball.tscn` for the fan
-- `EliteWizard.teleport()` as the pattern for blinking between `Marker2D` points
+- `StateEnemyAnimated` for telegraphs and attacks, `DirectionalHitboxes` (the goblin's melee hitboxes, scaled up) for the close-quarter attacks, `Fireball.tscn` for the projectiles
+- `Enemy.onItemHit` as the place to check the whip window
 - the arena wiring of MiniBossRoom: `Room.wakeWhenBothPlayersInside`, a `DoorTrigger` gate on `bothPlayersEntered`, and an `EnemyCounter` whose `enemiesCleared` signal calls `Lever.appear()` and opens the gate
-- the pause pattern of `GameUI` for the chalice choice prompt
+
+Things to watch:
+- **Pulling isn't built.** [items.md](items.md#whip-dungeon-1-item) lists it, but the whip's code only stuns enemies and triggers whippable objects.
+- **Whip reach.** The whip reaches about 186 px and its tip takes 0.5 s, which matters for hitting the rolling head.
+- **`EnemyCounter` only counts `died`.** An impaled head needs a way to count as dealt with.
+- **The choice happens mid-fight**, so the pause pattern of `GameUI` may not fit.
 
 Planned data:
 - enums `SoulTrait` (greedy, lust, cowardly; later ones appended) and `ChaliceChoice` (kill, entrap) in `GlobalConstants`
 - `Enemy.soulTraits`, set per enemy type
-- in `GameSession`: `killedSoulTraits` (counted when an enemy dies) and `chaliceChoices` (keyed by boss)
+- in `GameSession`: `killedSoulTraits` (counted when an enemy dies) and `chaliceChoices` (keyed by boss: entrap only if all three heads were impaled, otherwise kill)
