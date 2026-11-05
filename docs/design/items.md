@@ -19,7 +19,7 @@ How items are stored and shown (inventory, quick slots) is in [ui.md](ui.md).
 
 - The first jungle item. Later upgraded to a grappling hook.
 - Can pull things and stun enemies, and activate buttons and levers from afar.
-- **End boss (Draft):** it detaches the totem heads and pulls a 0 HP head to the stake ([bosses.md](bosses.md#fight)).
+- **End boss (Draft):** it topples the unbalanced totem, knocking off the top head, and pulls a 0 HP head to the stake ([bosses.md](bosses.md#fight)).
 
 **Built:**
 - Found in the chest that appears after the miniboss.

@@ -100,6 +100,7 @@ Point system: assign points to each action, then divide each action's points by 
 
 - **"ChiefRoom"**: the area behind MainHallway's 2nd locked door (the chief room from the concept sketch: "chief room, bossfight?"). The exit lever is already there.
 - The room wakes only when both players are inside. Then a gate closes behind them.
+- The totem sits in the middle of the room.
 - The exit lever stays hidden until the boss is dealt with.
 - A stake stands at the edge of the arena (see [Fight](#fight)).
 
@@ -107,23 +108,36 @@ Point system: assign points to each action, then divide each action's points by 
 
 **Status:** Draft. The times are starting values, to be tweaked after implementation.
 
-**Movement:** slow. It just hops around the field sometimes.
+**Position:** the totem sits in the middle of the room and doesn't move much.
 
-**Attacks:** mostly projectiles, a couple of rocks falling from the ceiling, and a few close-quarter attacks.
+**Attacks:** missing heads change them. Attack names are working names.
+
+- **Goading chorus:** aimed at one player. If a player is pulling a head, it focuses that player. Otherwise the target is random. The bottom head fires 3 fireballs in a cone like a shotgun, right after it the middle head fires 2 shots, and then the top head fires 1 shot at the target. Each head goads the next, which the animations should show. A missing head's shots drop out.
+- **Sprinkler spin:** the heads spin and shoot independently. The shots form a pattern that can be weaved through but is still challenging. Patterns aren't random, though there may be several different ones so it isn't always the same. It gets easier with each missing head.
+- **Stomp sequence:**
+  1. The totem jumps around in a small circular area around the middle of the room. Landing on a player deals damage.
+  2. After each jump, 1–3 boulders fall from the ceiling in the vicinity of the players, at most 1 directly on a player. Each is marked by a shadow that grows bigger, and each breaks on impact. It should feel oppressive, but 3 boulders at once many times in a row should be rather rare.
+  3. After about 5–10 jumps, the totem looks unbalanced and about to topple. This is the whip window, and it is somewhat tight. Only now does the whip affect it. It recovers without toppling unless whipped.
+  4. **Not whipped in time:** it jumps back to its origin and sends out a shockwave, fast at first and slower toward the outside. With 2 heads, the shockwave then returns, fast at first and slower toward the inside. The shockwave is a thin ring that touches the entire room and leaves no gap, so it has to be dodged.
+  5. **Whipped in time:** see "Each head" below.
+  6. **While a head is off the totem:** the sequence always ends in the shockwave, with no whip window.
+
+**Blocking:** in this fight, blocking only works against projectiles. Direct contact with the boss, boulders and the shockwave can't be blocked.
 
 **Each head:**
-1. After one certain attack, the top head is vulnerable to the whip. Only then does the whip affect it.
-2. Whipping it detaches it from the totem. It lies stunned on the floor while the other heads keep attacking.
-3. The players bring that head to 0 HP. They have about 5 s. If it isn't at 0 HP by then, it regenerates and reattaches itself in one go.
-4. Once it is at 0 HP, a longer time frame starts, about 10–15 s, after which it also regenerates and reattaches in one go. Within that time the players choose:
+1. The whip pulls the totem, which topples toward the whipping player, and the top head rolls off. A player who doesn't dodge the totem, or who is hit by the rolling head, takes damage.
+2. The top head lies stunned for a while. The totem stands up first.
+3. The players bring the head to 0 HP. They have about 5 s. If they don't make it, the head returns to the totem, fully regenerated.
+4. Once the head is down, the rest of the totem continues its attacks as normal. At 0 HP, a time frame of about 10–15 s starts, after which the head also regenerates and returns. Within that time the players choose:
    - **Kill it:** the chalice offers to kill the head immediately. This is the low-effort option.
-   - **Impale it:** this entraps it forever. It is intentionally more work:
-     - One player whips the 0 HP head once, which pulls it along, then moves to the stake and interacts with it.
-     - The other heads keep fighting meanwhile. The other player can distract the boss or shield the player pulling.
+   - **Impale it:** this entraps it forever and is intentionally more work.
+     - One player whips the 0 HP head to pull it, moves to the stake at the edge of the room, then interacts with the stake.
+     - The totem keeps attacking meanwhile. The other player can stand between the puller and the totem and block.
+     - If the pulling player is hit by anything, they take damage, stop pulling and have to whip the head again to continue.
      - The impaled head keeps healing because it is a Severed, but it stays too weak to do anything, stuck in a perpetual death-regeneration cycle ([story.md](../story.md#the-world-immortality-without-a-death-god)).
 5. The players repeat this with the next head. Each head gets its own choice.
 
-**Last head:** it has no vulnerable state, so the whip works on it the entire time. Its attack pattern changes: it rolls around the arena, and each wall collision spawns projectiles. The players have to predict its path and whip it. The rest goes like the other two heads.
+**Last head:** it has no vulnerable state, so the whip works on it the entire time. Its attack pattern changes: it rolls around the arena, and each wall collision spawns projectiles. The players have to predict its path and whip it. The rest goes like the other two heads, except that if its time runs out, it regenerates on the spot and resumes rolling, since there's no totem left to return to.
 
 **What the choices mean:**
 - **Story:** the boss counts as trapped only if all three heads were impaled. If even one head is killed, it counts as the boss being killed for later story consequences.
@@ -151,10 +165,10 @@ A feature is active when enough of the killed souls had that personality (a thre
 ### Open questions
 
 For the second planning phase:
-- Which attack opens the whip window, is it the same for both upper heads, and how long does the window last?
-- Which attacks belong to which head, and do the heads map to goblin, wizard and elite wizard?
+- Do the heads map to goblin, wizard and elite wizard?
 - How much HP does each head have?
-- Do attached heads take damage? Current thought: no, or at most very reduced damage.
+- Do attached heads take damage? Current thought: no, or at most very reduced damage. Suggestion by Claude, not decided: hits on the totem do no damage but shorten the stomp sequence's jump count, so swords and magic have something to do.
+- What are the order or weighting of the three attacks?
 - Should the fight loop be tagged Decided?
 
 Left open for now:
@@ -173,7 +187,10 @@ Nothing is built yet. When it is, these can be reused:
 - the arena wiring of MiniBossRoom: `Room.wakeWhenBothPlayersInside`, a `DoorTrigger` gate on `bothPlayersEntered`, and an `EnemyCounter` whose `enemiesCleared` signal calls `Lever.appear()` and opens the gate
 
 Things to watch:
-- **Pulling isn't built.** [items.md](items.md#whip-dungeon-1-item) lists it, but the whip's code only stuns enemies and triggers whippable objects.
+- **Pulling isn't built.** [items.md](items.md#whip-dungeon-1-item) lists it, but the whip's code only stuns enemies and triggers whippable objects. The topple needs the whip to pull the totem, too.
+- **New pieces needed:** growing-shadow boulders, a ring-shaped shockwave that can travel out and back, and head-count-dependent patterns.
+- **Fireball speed.** Fireballs move at 50 px/s, slower than the 125 px/s running speed, so the attacks need their own speeds.
+- **Unblockable attacks.** `Player._blocksHitFrom()` blocks any hit from the facing direction, so unblockable attacks need to be implemented.
 - **Whip reach.** The whip reaches about 186 px and its tip takes 0.5 s, which matters for hitting the rolling head.
 - **`EnemyCounter` only counts `died`.** An impaled head needs a way to count as dealt with.
 - **The choice happens mid-fight**, so the pause pattern of `GameUI` may not fit.

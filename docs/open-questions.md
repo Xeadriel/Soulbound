@@ -34,10 +34,10 @@ Undecided things from all docs, in one place. When one gets decided, update the 
   - The ending: what happens once all three heads are dealt with.
   - Are the heads flesh or carved?
 - End boss, for the second planning phase ([bosses.md](design/bosses.md#open-questions)):
-  - Which attack opens the whip window, is it the same for both upper heads, and how long does the window last?
-  - Which attacks belong to which head, and do the heads map to goblin, wizard and elite wizard?
+  - Do the heads map to goblin, wizard and elite wizard?
   - How much HP does each head have?
-  - Do attached heads take damage? Current thought: no, or at most very reduced damage.
+  - Do attached heads take damage? Current thought: no, or at most very reduced damage. (Suggestion by Claude, not decided: hits on the totem do no damage but shorten the stomp sequence's jump count, so swords and magic have something to do.)
+  - What are the order or weighting of the three attacks?
   - Should the fight loop be tagged Decided?
 
 ## Dungeon 1
