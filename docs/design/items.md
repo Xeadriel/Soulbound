@@ -11,7 +11,7 @@ How items are stored and shown (inventory, quick slots) is in [ui.md](ui.md).
 - Or they choose to **entrap the monster** instead: no extra reward and a few scripted monster outbreaks, but ultimately a good ending where he is not revived.
 - Alternative: helping or not helping only makes him stronger or weaker, he revives either way at the end, and the players simply side for or against him.
 - The chalice revives the players by sending them to the underworld, which they fight their way out of. Show this in the tutorial by having the players die.
-- **First use (Draft, not built):** the three heads of the first dungeon's end boss can't die without the chalice. When a head reaches 0 HP, the chalice offers to kill it immediately. The alternative is more work: pulling the head to a stake and impaling it. The boss only counts as trapped if all three heads were impaled ([bosses.md](bosses.md#fight)).
+- **First use (interaction Decided, fight Draft).** At 0 HP, a detached totem head can be killed by either nearby player pressing the dedicated chalice button, even while the other player is pulling it. Players can also whip the head, drag it to the stake and impale it. The boss counts as trapped only if all three heads were impaled. [Fight](bosses.md#fight)
 
 ## Whip (dungeon 1 item)
 

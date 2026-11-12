@@ -65,7 +65,6 @@ How Ideas A and B fit together is still open (see [open-questions.md](open-quest
 - **Monsters** have common personalities, set **per monster type**. In the first dungeon, goblins, wizards and elite wizards all have the same three: **greedy, lust, cowardly** (see [design/enemies.md](design/enemies.md#overview-built)). Goblins are also **mean, easily impressed and prone to peer pressure**; no features use these yet.
 - **NPCs** will have their own, specific personalities that shape the monster they become (later design).
 - Personalities are **never shown or made obvious** to the player.
-- First use: the features of the first dungeon's end boss, which aren't fitted to its totem design yet ([design/bosses.md](design/bosses.md#personality-features)).
 - Ideas for later personalities, not used by any monster yet:
   - **Hungry:** the Severed devours its own shed minions to heal, unless they die first.
   - **Loyal:** its minions guard it and take hits for it.

@@ -106,9 +106,13 @@ Point system: assign points to each action, then divide each action's points by 
 
 ### Fight
 
-**Status:** Draft. The times are starting values, to be tweaked after implementation.
+**Status:** Draft overall. The combat rules marked Decided below are agreed for the first playtest. Times and damage values are tunable.
 
 **Position:** the totem sits in the middle of the room and doesn't move much.
+
+**Attached heads (Decided).** Sword and magic hits deal heavily reduced damage while a head is attached. During a Stomp sequence, hits on the stack also reduce the number of jumps remaining. Playtest how much sooner the players can bring on the wobble.
+
+**Attack selection (Decided).** Choose among Goading chorus, Sprinkler spin and Stomp sequence by weight. Stomp has a lower weight than either projectile attack. At the start of the fight and after each Stomp, pick a limit of four or five consecutive non-Stomp attacks. If the stack reaches that limit, its next attack is Stomp. Count a whole chorus or spin as one attack.
 
 **Attacks:** missing heads change them. Attack names are working names.
 
@@ -117,7 +121,7 @@ Point system: assign points to each action, then divide each action's points by 
 - **Stomp sequence:**
   1. The totem jumps around in a small circular area around the middle of the room. Landing on a player deals damage.
   2. After each jump, 1–3 boulders fall from the ceiling in the vicinity of the players, at most 1 directly on a player. Each is marked by a shadow that grows bigger, and each breaks on impact. It should feel oppressive, but 3 boulders at once many times in a row should be rather rare.
-  3. After about 5–10 jumps, the totem looks unbalanced and about to topple. This is the whip window, and it is somewhat tight. Only now does the whip affect it. It recovers without toppling unless whipped.
+  3. The sequence starts with about 5–10 jumps. When the remaining count runs out, the totem wobbles and looks about to topple. This is the brief window when the whip can topple the stack.
   4. **Not whipped in time:** it jumps back to its origin and sends out a shockwave, fast at first and slower toward the outside. With 2 heads, the shockwave then returns, fast at first and slower toward the inside. The shockwave is a thin ring that touches the entire room and leaves no gap, so it has to be dodged.
   5. **Whipped in time:** see "Each head" below.
   6. **While a head is off the totem:** the sequence always ends in the shockwave, with no whip window.
@@ -126,10 +130,10 @@ Point system: assign points to each action, then divide each action's points by 
 
 **Each head:**
 1. The whip pulls the totem, which topples toward the whipping player, and the top head rolls off. A player who doesn't dodge the totem, or who is hit by the rolling head, takes damage.
-2. The top head lies stunned for a while. The totem stands up first.
-3. The players bring the head to 0 HP. They have about 5 s. If they don't make it, the head returns to the totem, fully regenerated.
-4. Once the head is down, the rest of the totem continues its attacks as normal. At 0 HP, a time frame of about 10–15 s starts, after which the head also regenerates and returns. Within that time the players choose:
-   - **Kill it:** the chalice offers to kill the head immediately. This is the low-effort option.
+2. **Decided.** When the detached head comes to rest, it lies stunned and its roughly 5 s damage window begins. The remaining heads are also stunned briefly, giving the hunters time to act. After that grace period, two stacked heads resume their attacks. A lone bottom head starts rolling, even while the second head is still on the floor.
+3. If the players fail to bring the detached head to 0 HP within the damage window, it regenerates fully and rejoins the stack.
+4. Reaching 0 HP starts a fresh window of about 10–15 s. When it expires the head regenerates and returns. Until then, the players have two ways to deal with it:
+   - **Kill it (Decided).** Either player can approach the 0 HP head and press the dedicated chalice button to kill it immediately. Combat continues. This works while the partner is dragging the head, too. Using the chalice ends the drag and records a kill.
    - **Impale it:** this entraps it forever and is intentionally more work.
      - One player whips the 0 HP head to pull it, moves to the stake at the edge of the room, then interacts with the stake.
      - The totem keeps attacking meanwhile. The other player can stand between the puller and the totem and block.
@@ -137,7 +141,7 @@ Point system: assign points to each action, then divide each action's points by 
      - The impaled head keeps healing because it is a Severed, but it stays too weak to do anything, stuck in a perpetual death-regeneration cycle ([story.md](../story.md#the-world-immortality-without-a-death-god)).
 5. The players repeat this with the next head. Each head gets its own choice.
 
-**Last head:** it has no vulnerable state, so the whip works on it the entire time. Its attack pattern changes: it rolls around the arena, and each wall collision spawns projectiles. The players have to predict its path and whip it. The rest goes like the other two heads, except that if its time runs out, it regenerates on the spot and resumes rolling, since there's no totem left to return to.
+**Last head:** after the grace period it rolls around the arena, and each wall collision spawns projectiles. The whip works throughout its roll. The players predict its path, whip it, then follow the same damage and chalice or stake sequence. If either window expires while it is the last head, it regenerates on the spot and resumes rolling.
 
 **What the choices mean:**
 - **Story:** the boss counts as trapped only if all three heads were impaled. If even one head is killed, it counts as the boss being killed for later story consequences.
@@ -147,28 +151,9 @@ Point system: assign points to each action, then divide each action's points by 
 
 **Status:** Open. What happens once all three heads are dealt with: the gate, the exit lever, whether impaled heads stay in the arena, and rewards.
 
-### Personality features
-
-**Status:** Idea. These come from the previous draft and aren't fitted to the totem yet. They come from the [soul personalities](../story.md#soul-personalities) of the killed souls. They are instincts, not intelligence; the boss stays brainless.
-
-A feature is active when enough of the killed souls had that personality (a threshold of 1 for now, so the system also works later with NPC souls). Every monster type in this dungeon has all three, so in dungeon 1 all three are always active.
-
-- **Greedy: steals potions.**
-  - A telegraphed grab. On a hit it does damage and takes the potion out of a full bottle (the bottle becomes empty). With no full bottle, the grab only does damage.
-  - It hoards the stolen potions and gives one back each time a head detaches.
-- **Lust: preys on the weakened hunter.**
-  - When a hunter drops to 2 HP (1 heart) or less, it fixates on her: she becomes its target, even if the other player is closer.
-  - It also becomes more aggressive: shorter pauses between attacks, faster telegraphs, faster movement.
-  - It lets go once her HP rises again, so drinking a potion breaks the fixation.
-- **Cowardly: flees when crowded.** If a player stays within about 150 px of it for 1.5 s, it blinks to the teleport point farthest from both players.
-
 ### Open questions
 
 For the second planning phase:
-- Do the heads map to goblin, wizard and elite wizard?
-- How much HP does each head have?
-- Do attached heads take damage? Current thought: no, or at most very reduced damage. Suggestion by Claude, not decided: hits on the totem do no damage but shorten the stomp sequence's jump count, so swords and magic have something to do.
-- What are the order or weighting of the three attacks?
 - Should the fight loop be tagged Decided?
 
 Left open for now:
@@ -193,9 +178,7 @@ Things to watch:
 - **Unblockable attacks.** `Player._blocksHitFrom()` blocks any hit from the facing direction, so unblockable attacks need to be implemented.
 - **Whip reach.** The whip reaches about 186 px and its tip takes 0.5 s, which matters for hitting the rolling head.
 - **`EnemyCounter` only counts `died`.** An impaled head needs a way to count as dealt with.
-- **The choice happens mid-fight**, so the pause pattern of `GameUI` may not fit.
 
 Planned data:
-- enums `SoulTrait` (greedy, lust, cowardly; later ones appended) and `ChaliceChoice` (kill, entrap) in `GlobalConstants`
-- `Enemy.soulTraits`, set per enemy type
-- in `GameSession`: `killedSoulTraits` (counted when an enemy dies) and `chaliceChoices` (keyed by boss: entrap only if all three heads were impaled, otherwise kill)
+- `ChaliceChoice` (kill, entrap) in `GlobalConstants`
+- `GameSession.chaliceChoices` keyed by boss. Record entrap when all three heads were impaled. Any chalice kill gives the kill outcome.
