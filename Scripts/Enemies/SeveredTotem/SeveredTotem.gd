@@ -14,6 +14,8 @@ const BOSS_ID := &"SeveredTotem"
 @export var stake: WorldObject
 ## Accumulate fractional hits so light attacks can wear down an attached head.
 @export_range(0.01, 1.0, 0.01) var attachedDamageScale := 0.2
+## Time to get into whip range and topple the stack after its last stomp.
+@export var wobbleDuration := 2.5
 ## Starts only once a shed head comes to rest.
 @export var damageWindow := 5.0
 ## At zero HP both hunters share this time to reach the stake or use the chalice.
@@ -200,7 +202,7 @@ func _jump() -> void:
 		_recoil()
 	else:
 		phase = Phase.WOBBLE
-		_clock = 1.15
+		_clock = wobbleDuration
 
 func shortenStomp() -> void:
 	if phase == Phase.STOMP:
