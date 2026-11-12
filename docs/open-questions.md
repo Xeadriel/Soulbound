@@ -29,7 +29,16 @@ Undecided things from all docs, in one place. When one gets decided, update the 
 - Should goblin wizards run away from melee players (design) or hold their position (built)?
 - Miniboss: is it weird that the circling daggers appear before the sacrifice? ([bosses.md](design/bosses.md#miniboss-death-high-priest-dungeon-1))
 - Miniboss: make him flee in the game instead of dying (the design says he flees and survives). ([bosses.md](design/bosses.md#miniboss-death-high-priest-dungeon-1))
-- End boss: how it is created or appears, a scripted death at the boss, and the reward for killing it with the chalice. ([bosses.md](design/bosses.md#open-questions))
+- End boss, left open for now ([bosses.md](design/bosses.md#open-questions)):
+  - How it is created or appears, a scripted death at the boss, and the reward for killing it with the chalice.
+  - The ending: what happens once all three heads are dealt with.
+  - Are the heads flesh or carved?
+- End boss, for the second planning phase ([bosses.md](design/bosses.md#open-questions)):
+  - Do the heads map to goblin, wizard and elite wizard?
+  - How much HP does each head have?
+  - Do attached heads take damage? Current thought: no, or at most very reduced damage. (Suggestion by Claude, not decided: hits on the totem do no damage but shorten the stomp sequence's jump count, so swords and magic have something to do.)
+  - What are the order or weighting of the three attacks?
+  - Should the fight loop be tagged Decided?
 
 ## Dungeon 1
 
