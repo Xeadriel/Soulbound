@@ -50,6 +50,8 @@
 | RuinedDormitoryBig | elite wizard; small key chest appears when it is defeated |
 | Area behind MainHallway's 2nd locked door | the lever that opens `DungeonExit`. Planned (not built): becomes its own room **ChiefRoom**, the end boss arena. It wakes when both players are inside, a gate closes behind them, and the lever stays hidden until the boss is dealt with ([bosses.md](bosses.md#arena)) |
 
+The [Severed Totem prototype](bosses.md#play-the-prototype) has its own playable ChiefRoom arena.
+
 Systems the rooms use:
 - **Rooms** ([Room.gd](../../Scripts/World/WorldObjects/Room.gd)): enemies idle until the room wakes up; boss rooms wake only when both players are inside.
 - **Doors:** `Door` (interact, optionally locked with a key) and `DoorTrigger` (opened by signals from levers, puzzles and cleared rooms).

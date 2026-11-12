@@ -111,7 +111,10 @@ func attack(combo : int) -> void:
 # while dashing, enemies, attacks and the other player pass through the player
 func dash() -> void:
 	set_collision_layer_value(PhysicsLayers.PLAYER, false)
-	playDirectional("dash")
+	if animatedSprite.sprite_frames.has_animation("dash" + Facing.ANIM_SUFFIX[facing]):
+		playDirectional("dash")
+	else:
+		runAnimation()
 
 func stopDash() -> void:
 	set_collision_layer_value(PhysicsLayers.PLAYER, true)

@@ -13,5 +13,6 @@ heavyHit = &"heavyHit2"
 block = &"block2"
 dash = &"dash2"
 interact = &"interact2"
+chalice = &"chalice2"
 pause = &"pause2"
 quickSlots = Array[StringName]([&"quickSlotBottom2", &"quickSlotTop2", &"quickSlotLeft2", &"quickSlotRight2"])

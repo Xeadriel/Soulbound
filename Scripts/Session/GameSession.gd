@@ -21,6 +21,8 @@ const QUICK_SLOT_COUNT := 4
 ## Name of the room a player entered last, empty before the first room.
 @export var currentRoom : String = ""
 @export var currentDungeon : String
+## Results of completed boss encounters, keyed by boss name.
+@export var chaliceChoices: Dictionary[StringName, GlobalConstants.ChaliceChoice] = {}
 
 func _init() -> void:
 	for item in GlobalConstants.ItemIndices.values():

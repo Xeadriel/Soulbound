@@ -26,6 +26,7 @@ How items are stored and shown (inventory, quick slots) is in [ui.md](ui.md).
 - `StateWhipAttack` uses it from a quick slot.
 - Enemies hit by it are stunned for 1 s (`Enemy.onItemHit`).
 - World objects react through `PropertyWhippable` (e.g. levers).
+- In the [Totem playtest arena](bosses.md#play-the-prototype), the whip also knocks heads loose and tethers downed heads to the player.
 - Definition: `Resources/Items/Whip.tres`.
 
 ## Bottle and potions

@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/SeveredTotem/TotemHead.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StateMachine.gd" id="2"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/StateEnemy.gd" id="3"]
+[ext_resource type="Script" path="res://Scripts/Enemies/SeveredTotem/StateHeadShed.gd" id="4"]
+[ext_resource type="Script" path="res://Scripts/Enemies/SeveredTotem/StateHeadWindow.gd" id="5"]
+
+[sub_resource type="CapsuleShape2D" id="body"]
+resource_local_to_scene = true
+radius = 24.0
+height = 48.0
+
+[node name="TotemHead" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1")
+maxHp = 4
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("currentState")]
+script = ExtResource("2")
+currentState = NodePath("Attached")
+
+[node name="Attached" type="Node" parent="StateMachine"]
+script = ExtResource("3")
+
+[node name="Shed" type="Node" parent="StateMachine"]
+script = ExtResource("4")
+
+[node name="Fallen" type="Node" parent="StateMachine"]
+script = ExtResource("5")
+
+[node name="Downed" type="Node" parent="StateMachine"]
+script = ExtResource("5")
+downed = true
+
+[node name="Resolved" type="Node" parent="StateMachine"]
+script = ExtResource("3")

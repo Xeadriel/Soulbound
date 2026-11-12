@@ -28,3 +28,5 @@ enum QuickSlotIndices {
 	LEFT,
 	RIGHT
 }
+
+enum ChaliceChoice { KILL, ENTRAP }

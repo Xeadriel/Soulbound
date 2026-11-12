@@ -10,6 +10,7 @@ class_name PlayerInputProfile extends Resource
 @export var block: StringName = &"block"
 @export var dash: StringName = &"dash"
 @export var interact: StringName = &"interact"
+@export var chalice: StringName = &"chalice"
 @export var pause: StringName = &"pause"
 ## Indexed by GlobalConstants.QuickSlotIndices (BOTTOM, TOP, LEFT, RIGHT).
 @export var quickSlots: Array[StringName] = [

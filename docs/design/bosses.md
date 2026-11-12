@@ -73,7 +73,7 @@ Point system: assign points to each action, then divide each action's points by 
 
 ## End boss: dungeon 1
 
-**Status:** Draft, not built. Whether the fight loop becomes Decided is left for the second planning phase.
+**Status:** Draft, playable in a [standalone prototype](../../Scenes/World/Maps/SeveredTotemPrototype.tscn). Whether the fight loop becomes Decided is left for the second planning phase.
 
 **Concept:** a Severed born from the goblins the players killed in this dungeon: three goblin totem heads stacked on top of each other. This is the chalice idea that "enemies come back as one big dungeon monster at the end of each dungeon run" ([items.md](items.md#chalice-of-death)). Working name: **Severed Totem**.
 
@@ -163,22 +163,18 @@ Left open for now:
 - A scripted tutorial death at the boss (the chalice revives the players through the underworld)? Needs the death / revive loop first.
 - The reward for killing it with the chalice: an ability, an extra heart, nothing yet?
 
-### Implementation notes (for later)
+### Play the prototype
 
-Nothing is built yet. When it is, these can be reused:
-- the miniboss's weighted [StateThinking.gd](../../Scripts/StateMachine/StatesEnemy/MiniBossDeathHighPriest/StateThinking.gd) as the template for the boss's brain
-- `StateEnemyAnimated` for telegraphs and attacks, `DirectionalHitboxes` (the goblin's melee hitboxes, scaled up) for the close-quarter attacks, `Fireball.tscn` for the projectiles
-- `Enemy.onItemHit` as the place to check the whip window
-- the arena wiring of MiniBossRoom: `Room.wakeWhenBothPlayersInside`, a `DoorTrigger` gate on `bothPlayersEntered`, and an `EnemyCounter` whose `enemiesCleared` signal calls `Lever.appear()` and opens the gate
+Open [SeveredTotemPrototype.tscn](../../Scenes/World/Maps/SeveredTotemPrototype.tscn) in Godot and press **F6**. Move both hunters up through the entrance to close the gate and wake the totem. The stake stands at the left edge. The standalone scene starts both players with a whip and shares one healing potion.
 
-Things to watch:
-- **Pulling isn't built.** [items.md](items.md#whip-dungeon-1-item) lists it, but the whip's code only stuns enemies and triggers whippable objects. The topple needs the whip to pull the totem, too.
-- **New pieces needed:** growing-shadow boulders, a ring-shaped shockwave that can travel out and back, and head-count-dependent patterns.
-- **Fireball speed.** Fireballs move at 50 px/s, slower than the 125 px/s running speed, so the attacks need their own speeds.
-- **Unblockable attacks.** `Player._blocksHitFrom()` blocks any hit from the facing direction, so unblockable attacks need to be implemented.
-- **Whip reach.** The whip reaches about 186 px and its tip takes 0.5 s, which matters for hitting the rolling head.
-- **`EnemyCounter` only counts `died`.** An impaled head needs a way to count as dealt with.
+| Action | Sword hunter | Mage |
+|---|---|---|
+| Move | W A S D | I J K L |
+| Whip the wobbling stack, rolling last head, or a downed head | 1 | 7 |
+| Use chalice near a downed head, including during a drag | F | P |
+| Impale the head being dragged at the stake | E | O |
+| Drink from the shared bottle | 2 | 8 |
 
-Planned data:
-- `ChaliceChoice` (kill, entrap) in `GlobalConstants`
-- `GameSession.chaliceChoices` keyed by boss. Record entrap when all three heads were impaled. Any chalice kill gives the kill outcome.
+**Prototype tuning.** Each head starts with 4 HP. Attached hits deal 20% damage, with fractions carried forward, and each hit during Stomp cuts one remaining jump. The current jump always lands. A head worn down to 0 HP while attached still needs to be whipped free. The Chorus, Spin and Stomp weights are 4, 4 and 1, with the four-or-five attack guarantee. The wobble lasts 1.15 s. After landing, the damage window is 5 s and the remaining stack gets 1.2 s of stun. The chalice or stake window lasts 12 s. [Fight controller](../../Scripts/Enemies/SeveredTotem/SeveredTotem.gd)
+
+The encounter records one result in `GameSession.chaliceChoices` after all three heads are resolved. **R** starts a fresh attempt, including after either hunter falls. The arena uses placeholder art. Dungeon integration, rewards and the story ending are open.
