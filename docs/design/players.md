@@ -108,4 +108,4 @@ Both players use [PlayerSpriteSheet.png](../../Assets/PlayerSpriteSheet.png) (so
 
 The combo steps (`attack*1`, `attack*2`) and all heavy attacks (`attackHeavy*`) reuse the attack row of their direction for now.
 
-**Built:** the frames are set in [Player1Frames.tres](../../Resources/SpriteFrames/Player1Frames.tres) and [Player2Frames.tres](../../Resources/SpriteFrames/Player2Frames.tres), with the same layout in both. The frames are centered on the player's origin with no offset, and the collision shapes were not resized for the 128 px cells.
+**Built.** Only row 0 currently contains artwork. Both hunters use its five front-facing frames as placeholders for other directions and actions. When a row in the table is painted, set its five atlas regions to `y = row × 128` in both [Player1Frames.tres](../../Resources/SpriteFrames/Player1Frames.tres) and [Player2Frames.tres](../../Resources/SpriteFrames/Player2Frames.tres). The frames are centered on the player's origin with no offset, and the collision shapes were not resized for the 128 px cells.
