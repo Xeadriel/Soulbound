@@ -147,6 +147,10 @@ Point system: assign points to each action, then divide each action's points by 
 
 **Head identity (Decided).** Each head keeps its colour and original attack traits as positions change. The original bottom, middle and top heads retain their respective 3, 2 and 1 Chorus shots and their Spin patterns. Chorus fires in current bottom-to-top order. Any lone attached head rolls regardless of its original identity. Each loose head keeps its own damage and choice timers, and killed or impaled heads never rejoin.
 
+**Rolling collisions (Decided).** The rolling head moves through physics and reflects off actual walls, closed gates and solid world objects, including interior pillars. Each impact emits six projectiles, capped at one burst per physics tick for corners. Hunters receive contact damage through the fight's cooldown and do not redirect the head.
+
+**Arena setup (Built).** Assign the reusable boss's `arenaArea` to a room-owned `TotemArenaArea` Area2D with a rectangular child named `CollisionShape2D`. Keep the region unscaled and axis-aligned, with monitoring, monitorability, collision layer and collision mask disabled. It defines placement limits for loose heads, dragging and boulders with 28 pixels of inset, and the shockwave reaches its farthest corner plus a margin. Physical wall and object colliders define rolling impacts. Translating the encounter moves both the region and geometry. The prototype region measures 920 × 402 pixels.
+
 **What the choices mean:**
 - **Story:** the boss counts as trapped only if all three heads were impaled. If even one head is killed, it counts as the boss being killed for later story consequences.
 - **Gameplay:** a killed head just means less work for that head.

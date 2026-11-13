@@ -29,7 +29,7 @@ func _ready() -> void:
 	for p in [first, second]:
 		GlobalStates.session.assignQuickSlot(p.playerIndex, GlobalConstants.QuickSlotIndices.BOTTOM, GlobalConstants.ItemIndices.WHIP)
 		p.died.connect(_onDefeat)
-	# Inner wall edges are 28 px outside the rolling head's centre limits.
+	# Physical walls control rolling impacts; TotemArenaArea supplies placement limits.
 	_wall(Vector2(0, -213), Vector2(936, 24))
 	_wall(Vector2(-472, 0), Vector2(24, 450))
 	_wall(Vector2(472, 0), Vector2(24, 450))

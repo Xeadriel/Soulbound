@@ -7,8 +7,8 @@ signal completed(outcome: GlobalConstants.ChaliceChoice)
 const FIREBALL := preload("res://Scenes/Enemies/Fireball.tscn")
 const BOSS_ID := &"SeveredTotem"
 
-## World-space limits for a rolling head's centre, inset from the physical arena walls.
-@export var arenaBounds := Rect2(-432, -174, 864, 348)
+## Room-owned placement region. Physical colliders independently control rolling impacts.
+@export var arenaArea: Area2D
 @export var stake: WorldObject
 @export var headScene: PackedScene
 ## Accumulate fractional hits so light attacks can wear down an attached head.
@@ -33,9 +33,19 @@ var centre: Vector2
 var lift := 0.0
 var lean := 0.0
 var landingMarker := Vector2.INF
+var _arenaShape: CollisionShape2D
 @onready var hurtbox: CollisionShape2D = $CollisionShape2D
 
 func _ready() -> void:
+	_arenaShape = arenaArea.get_node_or_null("CollisionShape2D") as CollisionShape2D if arenaArea != null else null
+	if _arenaShape == null or not _arenaShape.shape is RectangleShape2D:
+		push_error("SeveredTotem requires a room-owned arenaArea with a rectangular CollisionShape2D.")
+		process_mode = Node.PROCESS_MODE_DISABLED
+		return
+	if not _arenaShape.global_transform.x.is_equal_approx(Vector2.RIGHT) or not _arenaShape.global_transform.y.is_equal_approx(Vector2.DOWN):
+		push_error("SeveredTotem arenaArea must be unscaled and axis-aligned.")
+		process_mode = Node.PROCESS_MODE_DISABLED
+		return
 	centre = global_position
 	super._ready()
 	for i in 3:
@@ -77,7 +87,9 @@ func hunter(index: int) -> Player:
 	return null
 
 func limitPoint(point: Vector2) -> Vector2:
-	return point.clamp(arenaBounds.position, arenaBounds.end)
+	var halfSize := (_arenaShape.shape as RectangleShape2D).size / 2
+	var inset := (halfSize - Vector2(28, 28)).max(Vector2.ZERO)
+	return _arenaShape.to_global(_arenaShape.to_local(point).clamp(-inset, inset))
 
 func isPulling(player: Player) -> bool:
 	for head in heads:
@@ -128,7 +140,11 @@ func spawnWave() -> void:
 	wave.fight = self
 	wave.wave = true
 	wave.returns = stack.size() == 2
-	wave.outerRadius = global_position.distance_to(arenaBounds.get_center()) + arenaBounds.size.length() / 2 + 48
+	var halfSize := (_arenaShape.shape as RectangleShape2D).size / 2
+	var radius := 0.0
+	for corner in [Vector2(-halfSize.x, -halfSize.y), Vector2(halfSize.x, -halfSize.y), halfSize, Vector2(-halfSize.x, halfSize.y)]:
+		radius = maxf(radius, centre.distance_to(_arenaShape.to_global(corner)))
+	wave.outerRadius = radius + 48
 	wave.top_level = true
 	add_child(wave)
 	wave.global_position = centre
