@@ -30,6 +30,9 @@ var phase: StringName:
 func _ready() -> void:
 	hp = maxHp
 	players = get_tree().get_nodes_in_group(&"Players")
+	# A dragged head stops at either hunter or a wall along the tether's path.
+	set_collision_mask_value(PhysicsLayers.PLAYER_PRESENCE, true)
+	set_collision_mask_value(PhysicsLayers.OBSTACLE, true)
 
 func _physics_process(delta: float) -> void:
 	# The fight positions stacked heads together. Loose heads move in their states.
