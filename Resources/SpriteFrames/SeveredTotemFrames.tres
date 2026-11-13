@@ -1,71 +1,171 @@
-[gd_resource type="SpriteFrames" load_steps=12 format=3]
+[gd_resource type="SpriteFrames" load_steps=22 format=3 uid="uid://dj6r7p5b3cmqm"]
 
-[ext_resource type="Texture2D" path="res://Assets/SeveredTotem/Masks.svg" id="sheet"]
+[ext_resource type="Texture2D" uid="uid://8envppy4dkhy" path="res://Assets/SeveredTotem/Masks.svg" id="sheet"]
 
-[sub_resource type="AtlasTexture" id="frame0"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="frame1"]
-atlas = ExtResource("sheet")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="frame2"]
+[sub_resource type="AtlasTexture" id="attack0"]
 atlas = ExtResource("sheet")
 region = Rect2(0, 32, 32, 32)
 
-[sub_resource type="AtlasTexture" id="frame3"]
+[sub_resource type="AtlasTexture" id="attack1"]
 atlas = ExtResource("sheet")
 region = Rect2(32, 32, 32, 32)
 
-[sub_resource type="AtlasTexture" id="frame4"]
+[sub_resource type="AtlasTexture" id="attack2"]
 atlas = ExtResource("sheet")
-region = Rect2(0, 64, 32, 32)
+region = Rect2(64, 32, 32, 32)
 
-[sub_resource type="AtlasTexture" id="frame5"]
+[sub_resource type="AtlasTexture" id="attack3"]
 atlas = ExtResource("sheet")
-region = Rect2(32, 64, 32, 32)
+region = Rect2(96, 32, 32, 32)
 
-[sub_resource type="AtlasTexture" id="frame6"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="frame7"]
-atlas = ExtResource("sheet")
-region = Rect2(32, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="frame8"]
+[sub_resource type="AtlasTexture" id="downed0"]
 atlas = ExtResource("sheet")
 region = Rect2(0, 128, 32, 32)
 
-[sub_resource type="AtlasTexture" id="frame9"]
+[sub_resource type="AtlasTexture" id="downed1"]
 atlas = ExtResource("sheet")
 region = Rect2(32, 128, 32, 32)
 
+[sub_resource type="AtlasTexture" id="downed2"]
+atlas = ExtResource("sheet")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="downed3"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="idle0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="idle1"]
+atlas = ExtResource("sheet")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="idle2"]
+atlas = ExtResource("sheet")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="idle3"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="stunned0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="stunned1"]
+atlas = ExtResource("sheet")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="stunned2"]
+atlas = ExtResource("sheet")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="stunned3"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="wobble0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="wobble1"]
+atlas = ExtResource("sheet")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="wobble2"]
+atlas = ExtResource("sheet")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="wobble3"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 64, 32, 32)
+
 [resource]
 animations = [{
-"frames": [{"duration": 1.0, "texture": SubResource("frame0")}, {"duration": 1.0, "texture": SubResource("frame1")}],
-"loop": true,
-"name": &"idle",
-"speed": 4.0
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("attack0")
 }, {
-"frames": [{"duration": 1.0, "texture": SubResource("frame2")}, {"duration": 1.0, "texture": SubResource("frame3")}],
+"duration": 1.0,
+"texture": SubResource("attack1")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack3")
+}],
 "loop": true,
 "name": &"attack",
-"speed": 4.0
-}, {
-"frames": [{"duration": 1.0, "texture": SubResource("frame4")}, {"duration": 1.0, "texture": SubResource("frame5")}],
-"loop": true,
-"name": &"wobble",
 "speed": 8.0
 }, {
-"frames": [{"duration": 1.0, "texture": SubResource("frame6")}, {"duration": 1.0, "texture": SubResource("frame7")}],
-"loop": true,
-"name": &"stunned",
-"speed": 4.0
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("downed0")
 }, {
-"frames": [{"duration": 1.0, "texture": SubResource("frame8")}, {"duration": 1.0, "texture": SubResource("frame9")}],
+"duration": 1.0,
+"texture": SubResource("downed1")
+}, {
+"duration": 1.0,
+"texture": SubResource("downed2")
+}, {
+"duration": 1.0,
+"texture": SubResource("downed3")
+}],
 "loop": true,
 "name": &"downed",
-"speed": 4.0
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stunned0")
+}, {
+"duration": 1.0,
+"texture": SubResource("stunned1")
+}, {
+"duration": 1.0,
+"texture": SubResource("stunned2")
+}, {
+"duration": 1.0,
+"texture": SubResource("stunned3")
+}],
+"loop": true,
+"name": &"stunned",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("wobble0")
+}, {
+"duration": 1.0,
+"texture": SubResource("wobble1")
+}, {
+"duration": 1.0,
+"texture": SubResource("wobble2")
+}, {
+"duration": 1.0,
+"texture": SubResource("wobble3")
+}],
+"loop": true,
+"name": &"wobble",
+"speed": 16.0
 }]
