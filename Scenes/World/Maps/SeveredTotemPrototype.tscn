@@ -1,28 +1,35 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=15 format=3 uid="uid://cfbk0u26st7qb"]
 
-[ext_resource type="Script" path="res://Scripts/World/TotemPrototypeArena.gd" id="arena"]
-[ext_resource type="PackedScene" path="res://Scenes/Players/Player.tscn" id="sword"]
-[ext_resource type="PackedScene" path="res://Scenes/Players/Player2.tscn" id="mage"]
-[ext_resource type="PackedScene" path="res://Scenes/Players/WhipAttack.tscn" id="whip"]
-[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Room.tscn" id="room"]
-[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Properties/PropertyDetectingPlayer.tscn" id="detect"]
+[ext_resource type="Script" uid="uid://u72xdyecw5ms" path="res://Scripts/World/TotemPrototypeArena.gd" id="arena"]
+[ext_resource type="PackedScene" uid="uid://jddgy55dplip" path="res://Scenes/World/WorldObjects/Properties/PropertyDetectingPlayer.tscn" id="detect"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/SeveredTotem.tscn" id="fight"]
-[ext_resource type="Script" path="res://Scripts/Enemies/SeveredTotem/TotemStake.gd" id="stake"]
-[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Properties/PropertyInteractable.tscn" id="interact"]
-
-[ext_resource type="Texture2D" path="res://Assets/SeveredTotem/Stake.svg" id="stakeArt"]
+[ext_resource type="PackedScene" uid="uid://cyck0cne5uii3" path="res://Scenes/World/WorldObjects/Properties/PropertyInteractable.tscn" id="interact"]
+[ext_resource type="PackedScene" uid="uid://ceausjasnh7kj" path="res://Scenes/Players/Player2.tscn" id="mage"]
+[ext_resource type="PackedScene" uid="uid://is8ua5vxs64a" path="res://Scenes/World/WorldObjects/Room.tscn" id="room"]
+[ext_resource type="Script" uid="uid://b6bd3s5gmgm6j" path="res://Scripts/Enemies/SeveredTotem/TotemStake.gd" id="stake"]
+[ext_resource type="Texture2D" uid="uid://d0oq6yuvohv3o" path="res://Assets/SeveredTotem/Stake.svg" id="stakeArt"]
+[ext_resource type="PackedScene" uid="uid://rafcdskaova5" path="res://Scenes/Players/Player.tscn" id="sword"]
+[ext_resource type="PackedScene" uid="uid://b6653e24vrnxw" path="res://Scenes/Players/WhipAttack.tscn" id="whip"]
 
 [sub_resource type="SpriteFrames" id="stakeFrames"]
-animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("stakeArt")}], "loop": true, "name": &"default", "speed": 1.0}]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("stakeArt")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.0
+}]
 
 [sub_resource type="RectangleShape2D" id="roomArea"]
-size = Vector2(920,342)
+size = Vector2(920, 342)
 
 [sub_resource type="LabelSettings" id="hudText"]
 font_size = 12
-font_color = Color(0.94,0.93,0.84,1)
+font_color = Color(0.94, 0.93, 0.84, 1)
 outline_size = 4
-outline_color = Color(0.1,0.14,0.12,1)
+outline_color = Color(0.1, 0.14, 0.12, 1)
 
 [sub_resource type="RectangleShape2D" id="arenaInterior"]
 size = Vector2(920, 402)
@@ -31,7 +38,7 @@ size = Vector2(920, 402)
 script = ExtResource("arena")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(0.64,0.64)
+zoom = Vector2(0.64, 0.64)
 
 [node name="Projectiles" type="Node2D" parent="." groups=["ProjectileNode"]]
 z_index = 8
@@ -40,29 +47,29 @@ z_index = 8
 z_index = 4
 
 [node name="Sword" parent="Hunters" instance=ExtResource("sword")]
-position = Vector2(-46,229)
+position = Vector2(-46, 229)
 whipAttackSpawner = ExtResource("whip")
 
 [node name="Mage" parent="Hunters" instance=ExtResource("mage")]
-position = Vector2(46,229)
-modulate = Color(0.72,0.92,1,1)
+modulate = Color(0.72, 0.92, 1, 1)
+position = Vector2(46, 229)
 whipAttackSpawner = ExtResource("whip")
 
 [node name="Stake" type="AnimatedSprite2D" parent="."]
-position = Vector2(-380,45)
+position = Vector2(-380, 45)
 sprite_frames = SubResource("stakeFrames")
 offset = Vector2(0, -17)
 script = ExtResource("stake")
 
 [node name="PropertyInteractable" parent="Stake" instance=ExtResource("interact")]
-scale = Vector2(2.5,2.5)
+scale = Vector2(2.5, 2.5)
 collision_layer = 0
 
 [node name="ChiefRoom" parent="." instance=ExtResource("room")]
 wakeWhenBothPlayersInside = true
 
 [node name="PropertyDetectingPlayer" parent="ChiefRoom" instance=ExtResource("detect")]
-position = Vector2(0,-30)
+position = Vector2(0, -30)
 
 [node name="CollisionShape2D" parent="ChiefRoom/PropertyDetectingPlayer" index="0"]
 shape = SubResource("roomArea")
@@ -89,16 +96,16 @@ offset_top = 4.0
 label_settings = SubResource("hudText")
 
 [node name="Controls" type="Label" parent="HUD"]
-offset_right = 632.0
 offset_top = 4.0
-horizontal_alignment = 2
+offset_right = 632.0
 text = "Whip  1 / 7     •     Retry  R"
 label_settings = SubResource("hudText")
+horizontal_alignment = 2
 
 [node name="Prompt" type="Label" parent="HUD"]
 offset_top = 316.0
 offset_right = 640.0
-horizontal_alignment = 1
 label_settings = SubResource("hudText")
+horizontal_alignment = 1
 
 [editable path="ChiefRoom/PropertyDetectingPlayer"]

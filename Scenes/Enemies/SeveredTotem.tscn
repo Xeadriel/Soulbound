@@ -1,21 +1,20 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=17 format=3 uid="uid://u34kilw7pml4"]
 
+[ext_resource type="Script" uid="uid://bn7cvu7u7npil" path="res://Scripts/Enemies/SeveredTotem/SeveredTotem.gd" id="boss"]
+[ext_resource type="Script" uid="uid://bfjx47m1fyxg2" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateChorus.gd" id="Chorus"]
+[ext_resource type="SpriteFrames" uid="uid://dj6r7p5b3cmqm" path="res://Resources/SpriteFrames/SeveredTotemFrames.tres" id="frames"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/TotemHead.tscn" id="head"]
-
-[ext_resource type="SpriteFrames" path="res://Resources/SpriteFrames/SeveredTotemFrames.tres" id="frames"]
-[ext_resource type="Texture2D" path="res://Assets/SeveredTotem/Veil.svg" id="veil"]
-[ext_resource type="Script" path="res://Scripts/Enemies/SeveredTotem/SeveredTotem.gd" id="boss"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StateMachine.gd" id="sm"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/StateEnemy.gd" id="inactive"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateThinking.gd" id="Thinking"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateChorus.gd" id="Chorus"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateSpin.gd" id="Spin"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateStomp.gd" id="Stomp"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateWobble.gd" id="Wobble"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRecoil.gd" id="Recoil"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateTopple.gd" id="Topple"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRecovery.gd" id="Recovery"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRoll.gd" id="Roll"]
+[ext_resource type="Script" uid="uid://cah0f0iky15bp" path="res://Scripts/StateMachine/StatesEnemy/StateEnemy.gd" id="inactive"]
+[ext_resource type="Script" uid="uid://dkva43200vcwy" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRecoil.gd" id="Recoil"]
+[ext_resource type="Script" uid="uid://hufy68v2axs4" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRecovery.gd" id="Recovery"]
+[ext_resource type="Script" uid="uid://cme8ntw8mykdj" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRoll.gd" id="Roll"]
+[ext_resource type="Script" uid="uid://c77840fmq6cp" path="res://Scripts/StateMachine/StateMachine.gd" id="sm"]
+[ext_resource type="Script" uid="uid://bvurpu28nah8w" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateSpin.gd" id="Spin"]
+[ext_resource type="Script" uid="uid://csvt7jx6j8igd" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateStomp.gd" id="Stomp"]
+[ext_resource type="Script" uid="uid://uo5gsnu6m2cv" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateThinking.gd" id="Thinking"]
+[ext_resource type="Script" uid="uid://1ssohakusf8b" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateTopple.gd" id="Topple"]
+[ext_resource type="Texture2D" uid="uid://dxf5ekuxyb04c" path="res://Assets/SeveredTotem/Veil.svg" id="veil"]
+[ext_resource type="Script" uid="uid://qupj2nqnmrsl" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateWobble.gd" id="Wobble"]
 
 [sub_resource type="CapsuleShape2D" id="body"]
 resource_local_to_scene = true
@@ -35,10 +34,10 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="Veil" type="Sprite2D" parent="AnimatedSprite2D"]
-texture = ExtResource("veil")
-centered = false
 position = Vector2(-32, -36)
 scale = Vector2(2, 2)
+texture = ExtResource("veil")
+centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("body")
