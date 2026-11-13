@@ -29,7 +29,7 @@ script = ExtResource("boss")
 headScene = ExtResource("head")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(1.6, 1.6)
+scale = Vector2(0.8, 0.8)
 sprite_frames = ExtResource("frames")
 animation = &"idle"
 autoplay = "idle"
@@ -37,7 +37,8 @@ autoplay = "idle"
 [node name="Veil" type="Sprite2D" parent="AnimatedSprite2D"]
 texture = ExtResource("veil")
 centered = false
-position = Vector2(-16, -18)
+position = Vector2(-32, -36)
+scale = Vector2(2, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("body")

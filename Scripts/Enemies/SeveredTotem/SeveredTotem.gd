@@ -237,7 +237,7 @@ func layoutStack() -> void:
 			animatedSprite.rotation = lean
 			animatedSprite.z_index = i + 1
 			animatedSprite.modulate = head.animatedSprite.modulate
-			$AnimatedSprite2D/Veil.scale.y = 1 + i * 0.6
+			$AnimatedSprite2D/Veil.scale.y = 2 * (1 + i * 0.6)
 			hurtbox.position.y = lift - i * 9
 			var capsule := hurtbox.shape as CapsuleShape2D
 			capsule.set_deferred("height", 48 + i * 18)
