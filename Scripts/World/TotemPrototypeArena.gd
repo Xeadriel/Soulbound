@@ -96,8 +96,8 @@ func _process(_delta: float) -> void:
 		elif head.phase == &"Fallen":
 			instruction = "Strike"
 		if not instruction.is_empty():
-			var tierName: String = ["Bottom", "Middle", "Top"][head.tier]
-			loose.append("%s: %s  %.1fs" % [tierName, instruction, head.remaining])
+			var headName: String = ["Green head", "Pale green head", "Gold head"][head.tier]
+			loose.append("%s: %s  %.1fs" % [headName, instruction, head.remaining])
 	if not loose.is_empty():
 		hints.append("      |      ".join(loose))
 	prompt.text = "\n".join(hints)

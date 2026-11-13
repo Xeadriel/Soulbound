@@ -152,6 +152,8 @@ func resumeState() -> String:
 	return "StateRoll" if stack.size() == 1 else "StateThinking"
 
 func regenerate(head: TotemHead) -> void:
+	if finished or head.fight != self or head not in heads or head in stack or head.phase not in [&"Fallen", &"Downed"]:
+		return
 	head.hp = head.maxHp
 	head.fractionDamage = 0
 	head.stateMachine.interrupt("Attached")
@@ -159,12 +161,13 @@ func regenerate(head: TotemHead) -> void:
 	if stack.is_empty():
 		global_position = head.global_position
 	stack.append(head)
-	stack.sort_custom(func(a: TotemHead, b: TotemHead): return a.tier < b.tier)
 	lift = 0
 	lean = 0
 	if stack.size() > 1:
 		global_position = centre
-	stateMachine.interrupt(resumeState(), {"pause": 0.6})
+	# A head still shedding owns the landing callback and the following grace period.
+	if stateMachine.currentState.name != &"StateTopple":
+		stateMachine.interrupt(resumeState(), {"pause": 0.6})
 	layoutStack()
 
 func useChalice(head: TotemHead, player: Player) -> void:
@@ -197,7 +200,7 @@ func _resolve(head: TotemHead, entrap: bool) -> void:
 		completed.emit(outcome)
 
 ## The root sprite represents the top attached head and owns the stack hurtbox.
-func spriteForTier(index: int) -> AnimatedSprite2D:
+func spriteForStackPosition(index: int) -> AnimatedSprite2D:
 	return animatedSprite if index == stack.size() - 1 else stack[index].animatedSprite
 
 func layoutStack() -> void:

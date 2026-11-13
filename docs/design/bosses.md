@@ -141,7 +141,11 @@ Point system: assign points to each action, then divide each action's points by 
      - The impaled head keeps healing because it is a Severed, but it stays too weak to do anything, stuck in a perpetual death-regeneration cycle ([story.md](../story.md#the-world-immortality-without-a-death-god)).
 5. The players repeat this with the next head. Each head gets its own choice.
 
-**Last head:** after the grace period it rolls around the arena, and each wall collision spawns projectiles. The whip works throughout its roll. The players predict its path, whip it, then follow the same damage and chalice or stake sequence. If either window expires while it is the last head, it regenerates on the spot and resumes rolling.
+**Last attached head (Decided):** after the grace period it rolls around the arena, and each wall collision spawns projectiles. The whip works throughout its roll, including while another detached head is still on the floor. The players predict its path, whip it, then follow the same damage and chalice or stake sequence.
+
+**Recovery order (Decided).** Heads rejoin in recovery order. The first head to recover into an empty stack becomes its base and rolls from its recovery location. Each later recovery adds that head on top and returns the assembled stack to the arena centre. For example, if the original middle and bottom heads are both loose and the middle recovers first, it becomes the rolling base. When the original bottom recovers, it joins above the middle. Whipping the stack always removes its current top. Recoveries in the same physics tick follow the heads' stable processing order. A recovery during another head's shedding preserves that landing and the following grace period.
+
+**Head identity (Decided).** Each head keeps its colour and original attack traits as positions change. The original bottom, middle and top heads retain their respective 3, 2 and 1 Chorus shots and their Spin patterns. Chorus fires in current bottom-to-top order. Any lone attached head rolls regardless of its original identity. Each loose head keeps its own damage and choice timers, and killed or impaled heads never rejoin.
 
 **What the choices mean:**
 - **Story:** the boss counts as trapped only if all three heads were impaled. If even one head is killed, it counts as the boss being killed for later story consequences.

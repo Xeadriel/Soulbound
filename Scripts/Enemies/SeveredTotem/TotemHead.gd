@@ -2,6 +2,7 @@ class_name TotemHead extends Enemy
 ## Each head keeps its own damage, recovery window and whip tether while the stack keeps attacking.
 
 var fight: SeveredTotem
+## Permanent identity for tint and attack traits; stack position changes with recovery order.
 var tier := 0
 var puller: Player
 var remaining := 0.0

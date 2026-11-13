@@ -15,7 +15,7 @@ func _onEnter(_data: Dictionary) -> void:
 func physicsProcess(delta: float) -> void:
 	remaining -= delta
 	for i in boss.stack.size():
-		boss.spriteForTier(i).rotation = sin((beat - remaining / 0.21) * 0.9 + i * PI / 2) * 0.45
+		boss.spriteForStackPosition(i).rotation = sin((beat - remaining / 0.21) * 0.9 + i * PI / 2) * 0.45
 	if remaining > 0:
 		return
 	for head in boss.stack:
