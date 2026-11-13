@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://Scripts/World/TotemPrototypeArena.gd" id="arena"]
 [ext_resource type="PackedScene" path="res://Scenes/Players/Player.tscn" id="sword"]
@@ -6,9 +6,14 @@
 [ext_resource type="PackedScene" path="res://Scenes/Players/WhipAttack.tscn" id="whip"]
 [ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Room.tscn" id="room"]
 [ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Properties/PropertyDetectingPlayer.tscn" id="detect"]
-[ext_resource type="Script" path="res://Scripts/Enemies/SeveredTotem/SeveredTotem.gd" id="fight"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/SeveredTotem.tscn" id="fight"]
 [ext_resource type="Script" path="res://Scripts/Enemies/SeveredTotem/TotemStake.gd" id="stake"]
 [ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Properties/PropertyInteractable.tscn" id="interact"]
+
+[ext_resource type="Texture2D" path="res://Assets/SeveredTotem/Stake.svg" id="stakeArt"]
+
+[sub_resource type="SpriteFrames" id="stakeFrames"]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("stakeArt")}], "loop": true, "name": &"default", "speed": 1.0}]
 
 [sub_resource type="RectangleShape2D" id="roomArea"]
 size = Vector2(920,342)
@@ -42,6 +47,8 @@ whipAttackSpawner = ExtResource("whip")
 
 [node name="Stake" type="AnimatedSprite2D" parent="."]
 position = Vector2(-380,45)
+sprite_frames = SubResource("stakeFrames")
+offset = Vector2(0, -17)
 script = ExtResource("stake")
 
 [node name="PropertyInteractable" parent="Stake" instance=ExtResource("interact")]
@@ -57,9 +64,8 @@ position = Vector2(0,-30)
 [node name="CollisionShape2D" parent="ChiefRoom/PropertyDetectingPlayer" index="0"]
 shape = SubResource("roomArea")
 
-[node name="SeveredTotem" type="Node2D" parent="ChiefRoom" node_paths=PackedStringArray("stake")]
+[node name="SeveredTotem" parent="ChiefRoom" node_paths=PackedStringArray("stake") instance=ExtResource("fight")]
 process_physics_priority = -1
-script = ExtResource("fight")
 stake = NodePath("../../Stake")
 
 [node name="HUD" type="CanvasLayer" parent="."]

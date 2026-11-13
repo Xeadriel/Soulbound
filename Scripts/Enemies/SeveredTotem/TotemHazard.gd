@@ -12,8 +12,19 @@ var struck: Array[Player] = []
 const FALL_TIME := 0.85
 const WAVE_TIME := 1.4
 
+var boulder: Sprite2D
+
+func _ready() -> void:
+	if not wave:
+		boulder = Sprite2D.new()
+		boulder.texture = preload("res://Assets/SeveredTotem/Boulder.svg")
+		boulder.position.y = -90
+		add_child(boulder)
+
 func _physics_process(delta: float) -> void:
 	age += delta
+	if boulder != null:
+		boulder.position.y = -90 * (1 - clampf(age / FALL_TIME, 0, 1))
 	if fight.finished:
 		queue_free()
 		return
@@ -50,5 +61,3 @@ func _draw() -> void:
 		var t := clampf(age / FALL_TIME, 0, 1)
 		draw_circle(Vector2.ZERO, 12 + 17 * t, Color("171621a0"))
 		draw_arc(Vector2.ZERO, 29, 0, TAU, 32, Color("c1a578"), 1)
-		var rock := Vector2(0, -90 * (1 - t))
-		draw_colored_polygon(PackedVector2Array([rock + Vector2(-13, -4), rock + Vector2(-6, -14), rock + Vector2(9, -11), rock + Vector2(15, 4), rock + Vector2(3, 11), rock + Vector2(-11, 8)]), Color("807771"))

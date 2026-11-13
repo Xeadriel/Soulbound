@@ -1,26 +1,26 @@
 extends Node2D
 ## Standalone playtest room. R resets the encounter so both chalice outcomes can be tried.
 
-@onready var fight: SeveredTotem = $ChiefRoom / SeveredTotem
-@onready var first: Player = $Hunters / Sword
-@onready var second: Player = $Hunters / Mage
-@onready var status: Label = $HUD / Status
-@onready var prompt: Label = $HUD / Prompt
+@onready var fight: SeveredTotem = $ChiefRoom/SeveredTotem
+@onready var first: Player = $Hunters/Sword
+@onready var second: Player = $Hunters/Mage
+@onready var status: Label = $HUD/Status
+@onready var prompt: Label = $HUD/Prompt
 
 var _gate: StaticBody2D
 var _closed := false
 var _ending := ""
 
 const HINTS := {
-	SeveredTotem.Phase.DORMANT: "Move both hunters up through the gate",
-	SeveredTotem.Phase.CHORUS: "Chorus  ·  block the volley",
-	SeveredTotem.Phase.SPIN: "Spin  ·  weave between shots",
-	SeveredTotem.Phase.STOMP: "Stomp  ·  hit the stack",
-	SeveredTotem.Phase.WOBBLE: "Wobbling  ·  whip now!",
-	SeveredTotem.Phase.RECOIL: "Shockwave  ·  dash through",
-	SeveredTotem.Phase.SHEDDING: "Toppling  ·  dodge the head",
-	SeveredTotem.Phase.GRACE: "Heads stunned",
-	SeveredTotem.Phase.ROLL: "Rolling  ·  intercept with the whip",
+	&"Dormant": "Move both hunters up through the gate",
+	&"StateChorus": "Chorus  ·  block the volley",
+	&"StateSpin": "Spin  ·  weave between shots",
+	&"StateStomp": "Stomp  ·  hit the stack",
+	&"StateWobble": "Wobbling  ·  whip now!",
+	&"StateRecoil": "Shockwave  ·  dash through",
+	&"StateTopple": "Toppling  ·  dodge the head",
+	&"StateRecovery": "Heads stunned",
+	&"StateRoll": "Rolling  ·  intercept with the whip",
 }
 
 func _ready() -> void:
@@ -84,7 +84,7 @@ func _process(_delta: float) -> void:
 		prompt.text = _ending + "     ·     R to play again"
 		return
 	var hints := PackedStringArray()
-	var attackHint: String = HINTS.get(fight.phase, "")
+	var attackHint: String = HINTS.get(fight.stateMachine.currentState.name if _closed else &"Dormant", "")
 	if not attackHint.is_empty():
 		hints.append(attackHint)
 	var loose := PackedStringArray()

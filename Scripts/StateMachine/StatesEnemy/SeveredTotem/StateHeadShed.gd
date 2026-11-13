@@ -13,19 +13,21 @@ func enter(_previous: String, data := {}) -> void:
 	goal = head.fight.limitPoint(start + data.direction * data.distance)
 	elapsed = 0
 	victims.clear()
-	head.graphicOffset = Vector2.ZERO
-	head.highlighted = false
-	head.veilLength = 1
+	head.set_deferred("collision_layer", PhysicsLayers.bit(PhysicsLayers.ENEMY))
+	head.animatedSprite.show()
+	head.animatedSprite.position = Vector2.ZERO
+	head.animatedSprite.play("stunned")
+	head.veil.show()
 
 func physicsProcess(delta: float) -> void:
 	elapsed += delta
 	var t := minf(elapsed / DURATION, 1.0)
 	head.global_position = start.lerp(goal, 1.0 - (1.0 - t) * (1.0 - t))
-	head.tilt = TAU * t
+	head.animatedSprite.rotation = TAU * t
 	for player: Player in head.players:
 		if not victims.has(player) and head.fight.contactHit(player, head.global_position, 38.0):
 			victims.append(player)
 	if t >= 1:
-		head.tilt = 0
+		head.animatedSprite.rotation = 0
 		head.fight.headLanded()
 		transition("Downed" if head.hp == 0 else "Fallen")

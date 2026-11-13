@@ -1,0 +1,80 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/TotemHead.tscn" id="head"]
+
+[ext_resource type="SpriteFrames" path="res://Resources/SpriteFrames/SeveredTotemFrames.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://Assets/SeveredTotem/Veil.svg" id="veil"]
+[ext_resource type="Script" path="res://Scripts/Enemies/SeveredTotem/SeveredTotem.gd" id="boss"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StateMachine.gd" id="sm"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/StateEnemy.gd" id="inactive"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateThinking.gd" id="Thinking"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateChorus.gd" id="Chorus"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateSpin.gd" id="Spin"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateStomp.gd" id="Stomp"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateWobble.gd" id="Wobble"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRecoil.gd" id="Recoil"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateTopple.gd" id="Topple"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRecovery.gd" id="Recovery"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRoll.gd" id="Roll"]
+
+[sub_resource type="CapsuleShape2D" id="body"]
+resource_local_to_scene = true
+radius = 24.0
+height = 84.0
+
+[node name="SeveredTotem" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("boss")
+headScene = ExtResource("head")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.6, 1.6)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Veil" type="Sprite2D" parent="AnimatedSprite2D"]
+texture = ExtResource("veil")
+centered = false
+position = Vector2(-16, -18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("currentState")]
+script = ExtResource("sm")
+currentState = NodePath("StateThinking")
+
+[node name="StateThinking" type="Node" parent="StateMachine"]
+script = ExtResource("Thinking")
+
+[node name="StateChorus" type="Node" parent="StateMachine"]
+script = ExtResource("Chorus")
+
+[node name="StateSpin" type="Node" parent="StateMachine"]
+script = ExtResource("Spin")
+
+[node name="StateStomp" type="Node" parent="StateMachine"]
+script = ExtResource("Stomp")
+
+[node name="StateWobble" type="Node" parent="StateMachine"]
+script = ExtResource("Wobble")
+
+[node name="StateRecoil" type="Node" parent="StateMachine"]
+script = ExtResource("Recoil")
+
+[node name="StateTopple" type="Node" parent="StateMachine"]
+script = ExtResource("Topple")
+
+[node name="StateRecovery" type="Node" parent="StateMachine"]
+script = ExtResource("Recovery")
+
+[node name="StateRoll" type="Node" parent="StateMachine"]
+script = ExtResource("Roll")
+
+[node name="StateLoose" type="Node" parent="StateMachine"]
+script = ExtResource("inactive")
+
+[node name="StateCleared" type="Node" parent="StateMachine"]
+script = ExtResource("inactive")
