@@ -84,7 +84,9 @@ Make interesting environments so that every attack can have an impact (knockback
 
 **Status:** Decided
 
-Both players use [PlayerSpriteSheet.png](../../Assets/PlayerSpriteSheet.png) (source: `PlayerSpriteSheet.ase`). The canvas is a grid of 128×128 cells, 5 columns by 120 rows. Each animation is one row with 5 frames, read left to right.
+Both players must follow the [project-wide 64 × 64 pixel sprite frame standard](../README.md#sprite-frame-standard).
+
+**Current implementation — migration needed:** both players use [PlayerSpriteSheet.png](../../Assets/PlayerSpriteSheet.png) (source: `PlayerSpriteSheet.ase`). The existing canvas is a grid of 128×128 cells, 5 columns by 120 rows. Each animation is one row with 5 frames, read left to right. These dimensions describe the existing asset, which must be migrated to 64 × 64 cells.
 
 | Row | Animation |
 |---|---|

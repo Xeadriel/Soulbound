@@ -48,6 +48,7 @@ Design and story live in `docs/` as Markdown. Start at [docs/README.md](docs/REA
 
 ## Conventions
 
+- **Sprite frames:** all sprites in this project use 64 × 64 pixel cells, including static sprites and every frame of an animation. Apply this project-wide standard to new and reworked artwork. Existing assets with other dimensions need migration; they do not define an alternative standard. See [docs/README.md](docs/README.md#sprite-frame-standard).
 - **Indentation:** tabs.
 - **Names:**
   - `camelCase` for functions, variables and signals; a leading `_` for private ones.

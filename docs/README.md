@@ -18,6 +18,14 @@ Soulbound is a local two-player co-op, top-down action adventure in the style of
 
 Concept sketches are in [images/](images/).
 
+## Sprite frame standard
+
+**Status:** Decided
+
+All sprites in the game use **64 × 64 pixel cells**. This applies project-wide, including players, enemies, bosses, world objects, items, effects, and UI sprites. Static sprites use one cell; sprite sheets use a 64 × 64 grid, with each animation frame occupying one cell. Frame dimensions describe the source artwork; scene scale determines its displayed size.
+
+New and reworked artwork must follow this standard. Existing assets with different cell dimensions need migration. The players' current 128 × 128 cells are one such outstanding migration; their current implementation is described in [players.md](design/players.md#sprite-sheet). This documentation decision does not resize existing assets by itself.
+
 ## How to write these docs
 
 - **Status tags.** Every section says how settled it is:
