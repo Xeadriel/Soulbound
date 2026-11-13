@@ -9,11 +9,13 @@ var fractionDamage := 0.0
 @onready var veil: Sprite2D = $AnimatedSprite2D/Veil
 @onready var tether: Line2D = $Tether
 @onready var bar: ProgressBar = $Status
+@onready var chaliceTarget: PropertyChaliceTarget = $PropertyChaliceTarget
 var phase: StringName:
 	get:
 		return stateMachine.currentState.name
 
 func _ready() -> void:
+	chaliceTarget.chaliceUsed.connect(_onChaliceUsed)
 	hp = maxHp
 	animatedSprite.modulate = [Color("9fd6b0"), Color("c7d894"), Color("ead198")][tier]
 	players = get_tree().get_nodes_in_group(&"Players")
@@ -55,6 +57,9 @@ func onItemHit(item: GlobalConstants.ItemIndices, playerIndex: int) -> void:
 
 func _dropOnDamage(_amount: int) -> void:
 	releaseTether()
+
+func _onChaliceUsed(player: Player) -> void:
+	fight.useChalice(self, player)
 
 func releaseTether() -> void:
 	if puller != null:

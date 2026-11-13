@@ -10,6 +10,7 @@ const TETHER_LENGTH := 55.0
 const PULL_SPEED := 240.0
 
 func enter(_previous: String, _data := {}) -> void:
+	head.chaliceTarget.eligible = downed
 	head.animatedSprite.play("downed" if downed else "stunned")
 	head.remaining = head.fight.choiceWindow if downed else head.fight.damageWindow
 
@@ -28,4 +29,5 @@ func physicsProcess(delta: float) -> void:
 				head.move_and_collide(motion)
 
 func exit() -> void:
+	head.chaliceTarget.eligible = false
 	head.releaseTether()

@@ -55,11 +55,8 @@ func playDirectional(base: String, _extra := "", _duration := 0.0) -> void:
 		head.animatedSprite.play(base)
 
 func _physics_process(_delta: float) -> void:
-	if finished or not _isAwake:
-		return
-	for p: Player in players:
-		if InputBuffer.consumePress(p.inputProfile.chalice):
-			useChalice(p)
+	# Stack states own movement; the ordinary enemy separation step would shift the stack.
+	pass
 
 func takeDamage(amount: int, _source: Node2D = null) -> void:
 	if _isAwake and not finished and not stack.is_empty():
@@ -170,16 +167,9 @@ func regenerate(head: TotemHead) -> void:
 	stateMachine.interrupt(resumeState(), {"pause": 0.6})
 	layoutStack()
 
-func useChalice(player: Player) -> void:
-	var nearest: TotemHead
-	var distance := 62.0
-	for head in heads:
-		var d := player.global_position.distance_to(head.global_position)
-		if head.phase == &"Downed" and d <= distance:
-			distance = d
-			nearest = head
-	if nearest != null:
-		_resolve(nearest, false)
+func useChalice(head: TotemHead, player: Player) -> void:
+	if _isAwake and not finished and head.fight == self and head.phase == &"Downed" and head.chaliceTarget.canUse(player):
+		_resolve(head, false)
 
 func useStake(playerIndex: int) -> void:
 	if finished:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Enemies/SeveredTotem/TotemHead.gd" id="1"]
 [ext_resource type="Script" path="res://Scripts/StateMachine/StateMachine.gd" id="2"]
@@ -8,6 +8,10 @@
 
 [ext_resource type="SpriteFrames" path="res://Resources/SpriteFrames/SeveredTotemFrames.tres" id="frames"]
 [ext_resource type="Texture2D" path="res://Assets/SeveredTotem/Veil.svg" id="veil"]
+[ext_resource type="Script" path="res://Scripts/World/WorldObjects/Properties/PropertyChaliceTarget.gd" id="chalice"]
+
+[sub_resource type="CircleShape2D" id="chaliceRange"]
+radius = 62.0
 
 [sub_resource type="CapsuleShape2D" id="body"]
 resource_local_to_scene = true
@@ -51,6 +55,14 @@ mouse_filter = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("body")
+
+[node name="PropertyChaliceTarget" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("chalice")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PropertyChaliceTarget"]
+shape = SubResource("chaliceRange")
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("currentState")]
 script = ExtResource("2")

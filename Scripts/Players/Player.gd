@@ -14,6 +14,7 @@ class_name Player extends Character
 # null means there is none right now
 # the state machine checks this when the interact button is pressed
 var interactableObject : WorldObject = null
+var _chaliceTargets: Array[PropertyChaliceTarget] = []
 var isBlocking : bool = false
 ## True while the partner's block protects this player (in the partner's facing direction).
 var isShielded : bool = false
@@ -36,6 +37,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	tryUseChalice()
 	# markers follow facing, not the attack pivot, which keeps turning while blocking
 	blockMarkerPivot.visible = isBlocking
 	blockMarkerPivot.rotation = Facing.toAngle(facing)
@@ -45,6 +47,30 @@ func _physics_process(delta: float) -> void:
 
 func _onDied() -> void:
 	EventBus.playerDied.emit(playerIndex)
+
+func registerChaliceTarget(target: PropertyChaliceTarget) -> void:
+	if not _chaliceTargets.has(target):
+		_chaliceTargets.append(target)
+
+func unregisterChaliceTarget(target: PropertyChaliceTarget) -> void:
+	_chaliceTargets.erase(target)
+
+## Read the buffered action only when a nearby target can accept it, including mid-drag.
+func tryUseChalice() -> void:
+	var nearest: PropertyChaliceTarget
+	var closestDistance := INF
+	for i in range(_chaliceTargets.size() - 1, -1, -1):
+		var target := _chaliceTargets[i]
+		if not is_instance_valid(target):
+			_chaliceTargets.remove_at(i)
+			continue
+		if target.canUse(self):
+			var distance := global_position.distance_squared_to(target.global_position)
+			if distance < closestDistance:
+				closestDistance = distance
+				nearest = target
+	if nearest != null and InputBuffer.consumePress(inputProfile.chalice):
+		nearest.chaliceUsed.emit(self)
 
 func getQuickSlotItemID(index : GlobalConstants.QuickSlotIndices) -> GlobalConstants.ItemIndices:
 	return GlobalStates.session.getQuickSlotItem(playerIndex, index)
