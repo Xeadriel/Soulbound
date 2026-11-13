@@ -23,6 +23,13 @@ const BOSS_ID := &"SeveredTotem"
 @export var gracePeriod := 1.2
 @export_range(0, 3, 1) var jumpsRemovedPerHit := 1
 
+## Warning time accommodates the hunter's remaining whip animation.
+@export_range(0.0, 3.0, 0.05) var fallWindupDuration := 0.65
+## Accelerating motion ends with the stack impact and head release.
+@export_range(0.01, 2.0, 0.01) var fallDuration := 0.25
+
+var fallDirection := Vector2.ZERO
+var fallProgress := 0.0
 var finished := false
 var heads: Array[TotemHead] = []
 var stack: Array[TotemHead] = []
@@ -176,13 +183,17 @@ func regenerate(head: TotemHead) -> void:
 	head.set_deferred("collision_layer", 0)
 	if stack.is_empty():
 		global_position = head.global_position
-	stack.append(head)
+	var toppling := stateMachine.currentState.name == &"StateTopple"
+	if toppling and not $StateMachine/StateTopple.released:
+		stack.insert(stack.size() - 1, head)
+	else:
+		stack.append(head)
 	lift = 0
 	lean = 0
-	if stack.size() > 1:
+	if stack.size() > 1 and not toppling:
 		global_position = centre
 	# A head still shedding owns the landing callback and the following grace period.
-	if stateMachine.currentState.name != &"StateTopple":
+	if stateMachine.currentState.name not in [&"StateTopple", &"StateRecovery"]:
 		stateMachine.interrupt(resumeState(), {"pause": 0.6})
 	layoutStack()
 
@@ -229,12 +240,15 @@ func layoutStack() -> void:
 		head.global_position = global_position
 		head.animatedSprite.visible = not top
 		head.animatedSprite.position = Vector2(-sin(lean) * i * 18, lift - i * 18)
-		head.animatedSprite.rotation = lean
+		if not fallDirection.is_zero_approx():
+			var positionRatio := float(i) / maxf(stack.size() - 1, 1)
+			head.animatedSprite.position = Vector2(0, -i * 18 * (1 - fallProgress)) + fallDirection * 46 * positionRatio * fallProgress
+		head.animatedSprite.rotation = lean + fallDirection.x * fallProgress * PI / 2
 		head.z_index = i + 1
 		head.veil.hide()
 		if top:
 			animatedSprite.position = head.animatedSprite.position
-			animatedSprite.rotation = lean
+			animatedSprite.rotation = head.animatedSprite.rotation
 			animatedSprite.z_index = i + 1
 			animatedSprite.modulate = head.animatedSprite.modulate
 			$AnimatedSprite2D/Veil.scale.y = 2 * (1 + i * 0.6)
@@ -245,6 +259,13 @@ func layoutStack() -> void:
 func _draw() -> void:
 	if stack.is_empty():
 		return
+	if not fallDirection.is_zero_approx():
+		var tip := fallDirection * 46
+		var shade := Color(0.08, 0.07, 0.09, 0.25 + fallProgress * 0.4)
+		draw_line(Vector2.ZERO, tip, shade, 54, true)
+		draw_circle(Vector2.ZERO, 27, shade)
+		draw_circle(tip, 27, shade)
+		draw_arc(tip, 27, 0, TAU, 48, Color("dcc489"), 1, true)
 	draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.48))
 	draw_circle(Vector2.ZERO, 24, Color("1b2426aa"))
 	if landingMarker.is_finite():

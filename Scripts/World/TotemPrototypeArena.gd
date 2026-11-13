@@ -18,7 +18,7 @@ const HINTS := {
 	&"StateStomp": "Stomp  ·  hit the stack",
 	&"StateWobble": "Wobbling  ·  whip now!",
 	&"StateRecoil": "Shockwave  ·  dash through",
-	&"StateTopple": "Toppling  ·  dodge the head",
+	&"StateTopple": "Toppling  ·  dodge the marked fall, then the head",
 	&"StateRecovery": "Heads stunned",
 	&"StateRoll": "Rolling  ·  intercept with the whip",
 }
