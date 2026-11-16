@@ -159,6 +159,14 @@ Point system: assign points to each action, then divide each action's points by 
 - **Story:** the boss counts as trapped only if all three heads were impaled. If even one head is killed, it counts as the boss being killed for later story consequences.
 - **Gameplay:** a killed head just means less work for that head.
 
+### Implementation TODOs
+
+**Status:** Decided requested behavior; all three TODOs below are pending implementation. These describe future changes, not the current prototype.
+
+1. **TODO 1 — Speed burst after a wall bounce.** When the last attached head is roaming and bounces off a wall, give it a burst of bonus movement speed. The bonus should decay over **1–2 seconds** until the head returns to its normal roaming speed. The bonus amount and exact decay duration still need tuning.
+2. **TODO 2 — Full rotation during the spiral attack.** Replace the Sprinkler Spin's small left/right head wiggle with an animation in which the heads visibly rotate through a full **360 degrees**. This TODO concerns the head animation; it does not request a change to the projectile pattern.
+3. **TODO 3 — Keep the whipped stack lying on the ground during stun.** The totem should visibly fall all the way onto the ground in the whipping player's direction. The remaining attached stack must stay horizontal in that direction throughout its post-whip stun/grace period, rather than immediately standing upright when the top head detaches. For example, a whip from the left makes the stack fall left and the detached top head roll left; the remaining stack stays lying to the left while stunned. It should stand back up when that stun ends, before resuming its next action.
+
 ### Ending
 
 **Status:** Open. What happens once all three heads are dealt with: the gate, the exit lever, whether impaled heads stay in the arena, and rewards.
