@@ -47,8 +47,6 @@ func _prepareHead(warning: float) -> void:
 	direction = sprite.global_position.direction_to(aim.global_position)
 	if direction.is_zero_approx():
 		direction = Vector2.DOWN
-	boss.shotWarnings = [{"origin": sprite.global_position, "direction": direction}]
-	boss.queue_redraw()
 
 func physicsProcess(delta: float) -> void:
 	remaining -= delta
@@ -74,8 +72,6 @@ func _onExit() -> void:
 	remaining = 0
 	aim = null
 	firstTarget = null
-	boss.shotWarnings.clear()
-	boss.queue_redraw()
 
 ## Attack timing comes from the encounter, independently of replacement animations.
 func _onAnimationDone() -> void:

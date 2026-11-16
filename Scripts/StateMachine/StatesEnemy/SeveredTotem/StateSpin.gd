@@ -22,12 +22,6 @@ func _angle(head: TotemHead) -> float:
 func _onEnter(_data: Dictionary) -> void:
 	beat = 0
 	remaining = openingWarning
-	boss.shotWarnings.clear()
-	for head in boss.stack:
-		var origin := boss.spriteForStackPosition(boss.stack.find(head)).global_position
-		for side in 2:
-			boss.shotWarnings.append({"origin": origin, "direction": Vector2.from_angle(_angle(head) + side * PI)})
-	boss.queue_redraw()
 
 func physicsProcess(delta: float) -> void:
 	remaining -= delta
@@ -35,8 +29,6 @@ func physicsProcess(delta: float) -> void:
 		boss.spriteForStackPosition(i).rotation = sin((beat - remaining / beatInterval) * 0.9 + i * PI / 2) * 0.45
 	if remaining > 0:
 		return
-	boss.shotWarnings.clear()
-	boss.queue_redraw()
 	for head in boss.stack:
 		var origin := boss.spriteForStackPosition(boss.stack.find(head)).global_position
 		for side in 2:
@@ -48,7 +40,6 @@ func physicsProcess(delta: float) -> void:
 
 func _onExit() -> void:
 	remaining = 0
-	boss.shotWarnings.clear()
 	boss.lean = 0
 	boss.layoutStack()
 

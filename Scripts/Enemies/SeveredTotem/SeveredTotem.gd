@@ -49,7 +49,6 @@ var impaled := 0
 var killed := 0
 var stagger := 0
 var _staggerTime := 0.0
-var shotWarnings: Array[Dictionary] = []
 var waveWarning := false
 
 var centre: Vector2
@@ -229,8 +228,8 @@ func regenerate(head: TotemHead) -> void:
 	lean = 0
 	if stack.size() > 1 and not toppling:
 		global_position = centre
-	# A head still shedding owns the landing callback and the following grace period.
-	if stateMachine.currentState.name not in [&"StateTopple", &"StateRecovery"]:
+	# Preserve committed shedding, grace periods and shockwave passes during recovery.
+	if stateMachine.currentState.name not in [&"StateTopple", &"StateRecovery", &"StateRecoil"]:
 		stateMachine.interrupt(resumeState(), {"pause": 0.6})
 	layoutStack()
 
@@ -299,9 +298,6 @@ func layoutStack() -> void:
 func _draw() -> void:
 	if stack.is_empty():
 		return
-	for warning in shotWarnings:
-		var origin := to_local(warning.origin)
-		draw_line(origin, origin + warning.direction * 110, Color("efd18caa"), 2, true)
 	if waveWarning:
 		draw_arc(Vector2.ZERO, 40 + 8 * sin(_staggerTime * 25), 0, TAU, 64, Color("f5dbab"), 3, true)
 	if not fallDirection.is_zero_approx():
