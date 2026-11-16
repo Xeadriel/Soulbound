@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://u72xdyecw5ms" path="res://Scripts/World/TotemPrototypeArena.gd" id="arena"]
 [ext_resource type="PackedScene" uid="uid://jddgy55dplip" path="res://Scenes/World/WorldObjects/Properties/PropertyDetectingPlayer.tscn" id="detect"]
-[ext_resource type="PackedScene" path="res://Scenes/Enemies/SeveredTotem.tscn" id="fight"]
+[ext_resource type="PackedScene" uid="uid://u34kilw7pml4" path="res://Scenes/Enemies/SeveredTotem.tscn" id="fight"]
 [ext_resource type="PackedScene" uid="uid://cyck0cne5uii3" path="res://Scenes/World/WorldObjects/Properties/PropertyInteractable.tscn" id="interact"]
 [ext_resource type="PackedScene" uid="uid://ceausjasnh7kj" path="res://Scenes/Players/Player2.tscn" id="mage"]
 [ext_resource type="PackedScene" uid="uid://is8ua5vxs64a" path="res://Scenes/World/WorldObjects/Room.tscn" id="room"]
@@ -25,14 +25,14 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="roomArea"]
 size = Vector2(920, 342)
 
+[sub_resource type="RectangleShape2D" id="arenaInterior"]
+size = Vector2(920, 402)
+
 [sub_resource type="LabelSettings" id="hudText"]
 font_size = 12
 font_color = Color(0.94, 0.93, 0.84, 1)
 outline_size = 4
 outline_color = Color(0.1, 0.14, 0.12, 1)
-
-[sub_resource type="RectangleShape2D" id="arenaInterior"]
-size = Vector2(920, 402)
 
 [node name="SeveredTotemPrototype" type="Node2D"]
 script = ExtResource("arena")
@@ -83,10 +83,10 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChiefRoom/TotemArenaArea"]
 shape = SubResource("arenaInterior")
 
-[node name="SeveredTotem" parent="ChiefRoom" node_paths=PackedStringArray("stake", "arenaArea") instance=ExtResource("fight")]
+[node name="SeveredTotem" parent="ChiefRoom" node_paths=PackedStringArray("arenaArea", "stake") instance=ExtResource("fight")]
 process_physics_priority = -1
-stake = NodePath("../../Stake")
 arenaArea = NodePath("../TotemArenaArea")
+stake = NodePath("../../Stake")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
