@@ -13,14 +13,14 @@ var _ending := ""
 
 const HINTS := {
 	&"Dormant": "Move both hunters up through the gate",
-	&"StateChorus": "Chorus  ·  block the volley",
-	&"StateSpin": "Spin  ·  weave between shots",
-	&"StateStomp": "Stomp  ·  hit the stack",
+	&"StateChorus": "Chorus  ·  two volleys, move between shots",
+	&"StateSpin": "Spin  ·  follow the lanes, punish the pause",
+	&"StateStomp": "Stomp  ·  dodge the marks, strike between jumps",
 	&"StateWobble": "Wobbling  ·  whip now!",
-	&"StateRecoil": "Shockwave  ·  dash through",
+	&"StateRecoil": "Shockwave  ·  dash through, watch for the return",
 	&"StateTopple": "Toppling  ·  dodge the marked fall, then the head",
 	&"StateRecovery": "Heads stunned",
-	&"StateRoll": "Rolling  ·  intercept with the whip",
+	&"StateRoll": "Rolling  ·  dodge ricochets, intercept with the whip",
 }
 
 func _ready() -> void:

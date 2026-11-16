@@ -1,5 +1,7 @@
 class_name TotemHazard extends Node2D
-## The shadow and ring use the same geometry for warning and damage. A dash clears either.
+## Warnings match damage geometry. The returning wave pauses harmlessly for dash recovery.
+
+signal completed
 
 var fight: SeveredTotem
 var wave := false
@@ -8,11 +10,14 @@ var radius := 0.0
 var outerRadius := 0.0
 var age := 0.0
 var inward := false
+var turning := false
 var struck: Array[Player] = []
-const FALL_TIME := 0.85
-const WAVE_TIME := 1.4
-
+@export var fallTime := 0.7
+@export var impactRadius := 33.0
+@export var waveTime := 1.1
+@export var turnaroundTime := 0.75
 var boulder: Sprite2D
+var _complete := false
 
 func _ready() -> void:
 	if not wave:
@@ -22,42 +27,57 @@ func _ready() -> void:
 		add_child(boulder)
 
 func _physics_process(delta: float) -> void:
-	age += delta
-	if boulder != null:
-		boulder.position.y = -90 * (1 - clampf(age / FALL_TIME, 0, 1))
+	if _complete or is_queued_for_deletion():
+		return
 	if fight.finished:
 		queue_free()
 		return
+	age += delta
+	if boulder != null:
+		boulder.position.y = -90 * (1 - clampf(age / fallTime, 0, 1))
 	if wave:
-		var progress := minf(age / WAVE_TIME, 1)
-		var eased := 1 - pow(1 - progress, 1.65)
-		var oldRadius := radius
-		radius = outerRadius * (1 - eased if inward else eased)
-		for p: Player in fight.players:
-			var distance := global_position.distance_to(p.global_position)
-			if distance >= minf(radius, oldRadius) - 15 and distance <= maxf(radius, oldRadius) + 15 and not struck.has(p):
-				# Crossing the ring during a dash clears this pass even if the dash ends inside its rim.
-				struck.append(p)
-				if p.get_collision_layer_value(PhysicsLayers.PLAYER):
-					p.takeDamage(1)
-		if progress >= 1:
-			if returns and not inward:
+		if turning:
+			if age >= turnaroundTime:
+				turning = false
 				inward = true
 				age = 0
 				struck.clear()
+			queue_redraw()
+			return
+		var progress := minf(age / waveTime, 1)
+		var eased := 1 - pow(1 - progress, 1.65)
+		var oldRadius := radius
+		radius = outerRadius * (1 - eased if inward else eased)
+		for player: Player in fight.players:
+			var distance := global_position.distance_to(player.global_position)
+			if distance >= minf(radius, oldRadius) - 15 and distance <= maxf(radius, oldRadius) + 15 and not struck.has(player):
+				# A dash clears this pass even if it ends inside the ring's rim.
+				struck.append(player)
+				if player.get_collision_layer_value(PhysicsLayers.PLAYER):
+					player.takeDamage(1)
+		if progress >= 1:
+			if returns and not inward:
+				turning = true
+				age = 0
 			else:
+				_complete = true
+				completed.emit()
 				queue_free()
-	elif age >= FALL_TIME:
-		for p: Player in fight.players:
-			fight.contactHit(p, global_position, 33)
+	elif age >= fallTime:
+		for player: Player in fight.players:
+			fight.contactHit(player, global_position, impactRadius)
+		_complete = true
 		queue_free()
 	queue_redraw()
 
 func _draw() -> void:
 	if wave:
 		if radius > 1:
-			draw_arc(Vector2.ZERO, radius, 0, TAU, 128, Color("f5dbab"), 4, true)
+			var tint := Color("f5dbab")
+			if turning:
+				tint.a = 0.35 + 0.35 * (0.5 + 0.5 * sin(age * 24))
+			draw_arc(Vector2.ZERO, radius, 0, TAU, 128, tint, 4, true)
 	else:
-		var t := clampf(age / FALL_TIME, 0, 1)
-		draw_circle(Vector2.ZERO, 12 + 17 * t, Color("171621a0"))
-		draw_arc(Vector2.ZERO, 29, 0, TAU, 32, Color("c1a578"), 1)
+		var t := clampf(age / fallTime, 0, 1)
+		draw_circle(Vector2.ZERO, lerpf(12, impactRadius, t), Color("171621a0"))
+		draw_arc(Vector2.ZERO, impactRadius, 0, TAU, 32, Color("c1a578"), 1)

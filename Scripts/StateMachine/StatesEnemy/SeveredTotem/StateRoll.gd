@@ -1,13 +1,20 @@
 extends StateEnemy
 
+@export var rollSpeed := 210.0
+@export var burstCount := 8
+@export var burstSpeed := 210.0
+@export var burstRotationStep := PI / 8
+@export var contactCooldown := 0.75
 @onready var boss := owner as SeveredTotem
 var direction: Vector2
 var cooldown: Dictionary[Player, float] = {}
 var _previousMask := 0
 var _addedExceptions: Array[PhysicsBody2D] = []
+var _burstAngle := 0.0
 
 func enter(_previous: String, _data := {}) -> void:
 	cooldown.clear()
+	_burstAngle = 0
 	_previousMask = boss.collision_mask
 	boss.collision_mask = PhysicsLayers.bit(PhysicsLayers.OBSTACLE) | PhysicsLayers.bit(PhysicsLayers.PLAYER)
 	_addedExceptions.clear()
@@ -20,7 +27,7 @@ func enter(_previous: String, _data := {}) -> void:
 	boss.layoutStack()
 
 func physicsProcess(delta: float) -> void:
-	var motion := direction * 154 * delta
+	var motion := direction * rollSpeed * delta
 	var burst := false
 	for impact in 3:
 		var collision := boss.move_and_collide(motion)
@@ -32,8 +39,9 @@ func physicsProcess(delta: float) -> void:
 		direction = direction.bounce(normal).normalized()
 		motion = collision.get_remainder().bounce(normal)
 		if not burst:
-			for i in 6:
-				boss.shoot(boss.global_position, Vector2.from_angle(i * TAU / 6))
+			for i in burstCount:
+				boss.shoot(boss.global_position, Vector2.from_angle(_burstAngle + i * TAU / burstCount), burstSpeed)
+			_burstAngle = wrapf(_burstAngle + burstRotationStep, 0, TAU)
 			burst = true
 		if motion.is_zero_approx():
 			break
@@ -42,9 +50,11 @@ func physicsProcess(delta: float) -> void:
 	for p: Player in boss.players:
 		cooldown[p] = maxf(0, cooldown.get(p, 0.0) - delta)
 		if cooldown[p] <= 0 and boss.contactHit(p, boss.global_position, 37):
-			cooldown[p] = 0.75
+			cooldown[p] = contactCooldown
 
 func exit() -> void:
+	cooldown.clear()
+	_burstAngle = 0
 	boss.collision_mask = _previousMask
 	for body in _addedExceptions:
 		if is_instance_valid(body):

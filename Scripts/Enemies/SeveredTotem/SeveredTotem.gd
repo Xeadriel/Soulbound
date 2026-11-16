@@ -24,6 +24,16 @@ const BOSS_ID := &"SeveredTotem"
 ## Gives the hunters a free moment after landing, even when the base is about to start rolling.
 @export var gracePeriod := 1.2
 @export_range(0, 3, 1) var jumpsRemovedPerHit := 1
+## Boulder routes leave room around both hunters and other impacts.
+@export var boulderWarningTime := 0.7
+@export var singleBoulderChance := 0.2
+@export var doubleBoulderChance := 0.65
+@export var boulderSeparation := 72.0
+@export var boulderHunterClearance := 60.0
+@export var boulderRouteMinimum := 72.0
+@export var boulderRouteMaximum := 150.0
+@export var wavePassTime := 1.1
+@export var waveTurnaroundTime := 0.75
 
 ## Warning time accommodates the hunter's remaining whip animation.
 @export_range(0.0, 3.0, 0.05) var fallWindupDuration := 0.65
@@ -39,6 +49,8 @@ var impaled := 0
 var killed := 0
 var stagger := 0
 var _staggerTime := 0.0
+var shotWarnings: Array[Dictionary] = []
+var waveWarning := false
 
 var centre: Vector2
 var lift := 0.0
@@ -116,49 +128,63 @@ func isPulling(player: Player) -> bool:
 			return true
 	return false
 
-func shoot(origin: Vector2, direction: Vector2) -> void:
+func shoot(origin: Vector2, direction: Vector2, shotSpeed := 158.0) -> void:
 	var fireball: Fireball = FIREBALL.instantiate()
-	fireball.speed = 158
+	fireball.speed = shotSpeed
 	fireball.damage = 1
 	fireball.launch(direction)
 	var parent := Projectile.spawnParent(get_tree())
 	parent.add_child(fireball)
 	fireball.global_position = origin
 
-func dropBoulders() -> void:
+func dropBoulders() -> Array[TotemHazard]:
 	var roll := randf()
-	var count := 1 if roll < 0.55 else (2 if roll < 0.91 else 3)
+	var count := 1 if roll < singleBoulderChance else (2 if roll < singleBoulderChance + doubleBoulderChance else 3)
+	var snapshots: Array[Vector2] = []
+	for player: Player in players:
+		snapshots.append(player.global_position)
+	var target: Vector2 = snapshots.pick_random()
+	var placements: Array[Vector2] = [limitPoint(target)]
+	var rocks: Array[TotemHazard] = []
 	for i in count:
-		var p: Player = players.pick_random()
-		var point := limitPoint(p.global_position)
-		if i > 0 or randf() > 0.45:
-			point = _nearbyBoulderPoint(point)
+		var point := placements[0]
+		if i > 0:
+			point = _nearbyBoulderPoint(target, snapshots, placements)
+			if not point.is_finite():
+				continue
+			placements.append(point)
 		var rock := TotemHazard.new()
 		rock.fight = self
+		rock.fallTime = boulderWarningTime
 		rock.top_level = true
 		add_child(rock)
 		rock.global_position = point
+		rocks.append(rock)
+	return rocks
 
-func _nearbyBoulderPoint(centre: Vector2) -> Vector2:
-	# Near a wall, projecting a random offset back into the room can put it on a hunter.
-	var direction := Vector2.from_angle(randf() * TAU) * randf_range(62, 98)
-	var best := centre
-	var clearance := -1.0
-	for i in 8:
-		var point := limitPoint(centre + direction.rotated(i * TAU / 8))
-		var distance := minf(point.distance_to(players[0].global_position), point.distance_to(players[1].global_position))
-		if distance >= 36:
+func _nearbyBoulderPoint(target: Vector2, snapshots: Array[Vector2], placements: Array[Vector2]) -> Vector2:
+	var angle := randf() * TAU
+	for i in 32:
+		var distance := lerpf(boulderRouteMinimum, boulderRouteMaximum, float(i / 8) / 3.0)
+		var point := limitPoint(target + Vector2.from_angle(angle + i * TAU / 8) * distance)
+		var clear := true
+		for hunterPosition in snapshots:
+			if point.distance_to(hunterPosition) < boulderHunterClearance:
+				clear = false
+		for placed in placements:
+			if point.distance_to(placed) < boulderSeparation:
+				clear = false
+		if clear:
 			return point
-		if distance > clearance:
-			best = point
-			clearance = distance
-	return best
+	return Vector2.INF
 
-func spawnWave() -> void:
+func spawnWave() -> TotemHazard:
 	var wave := TotemHazard.new()
 	wave.fight = self
 	wave.wave = true
 	wave.returns = stack.size() == 2
+	wave.waveTime = wavePassTime
+	wave.turnaroundTime = waveTurnaroundTime
 	var halfSize := (_arenaShape.shape as RectangleShape2D).size / 2
 	var radius := 0.0
 	for corner in [Vector2(-halfSize.x, -halfSize.y), Vector2(halfSize.x, -halfSize.y), halfSize, Vector2(-halfSize.x, halfSize.y)]:
@@ -167,6 +193,7 @@ func spawnWave() -> void:
 	wave.top_level = true
 	add_child(wave)
 	wave.global_position = centre
+	return wave
 
 func contactHit(player: Player, point: Vector2, radius: float) -> bool:
 	if not player.get_collision_layer_value(PhysicsLayers.PLAYER) or point.distance_to(player.global_position) > radius:
@@ -272,6 +299,11 @@ func layoutStack() -> void:
 func _draw() -> void:
 	if stack.is_empty():
 		return
+	for warning in shotWarnings:
+		var origin := to_local(warning.origin)
+		draw_line(origin, origin + warning.direction * 110, Color("efd18caa"), 2, true)
+	if waveWarning:
+		draw_arc(Vector2.ZERO, 40 + 8 * sin(_staggerTime * 25), 0, TAU, 64, Color("f5dbab"), 3, true)
 	if not fallDirection.is_zero_approx():
 		var tip := fallDirection * 46
 		var shade := Color(0.08, 0.07, 0.09, 0.25 + fallProgress * 0.4)
@@ -282,5 +314,5 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.48))
 	draw_circle(Vector2.ZERO, 24, Color("1b2426aa"))
 	if landingMarker.is_finite():
-		draw_set_transform(to_local(landingMarker), 0, Vector2(1, 0.55))
-		draw_arc(Vector2.ZERO, 34, 0, TAU, 32, Color("dcc489"), 2)
+		draw_set_transform(to_local(landingMarker))
+		draw_arc(Vector2.ZERO, 44, 0, TAU, 32, Color("dcc489"), 2)
