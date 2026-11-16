@@ -175,6 +175,8 @@ Left open for now:
 
 Open [SeveredTotemPrototype.tscn](../../Scenes/World/Maps/SeveredTotemPrototype.tscn) in Godot and press **F6**. Move both hunters up through the entrance to close the gate and wake the totem. The stake stands at the left edge. The standalone scene starts both players with a whip and shares one healing potion.
 
+For playtesting, both hunters survive at a minimum of 1 HP in this standalone scene. Hits still register and interrupt head dragging. Other scenes retain normal player deaths.
+
 | Action | Sword hunter | Mage |
 |---|---|---|
 | Move | W A S D | I J K L |

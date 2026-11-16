@@ -27,6 +27,7 @@ func _ready() -> void:
 	GlobalStates.startNewGame()
 	GlobalStates.session.setItemCount(GlobalConstants.ItemIndices.WHIP, 1)
 	for p in [first, second]:
+		p.canDie = false
 		GlobalStates.session.assignQuickSlot(p.playerIndex, GlobalConstants.QuickSlotIndices.BOTTOM, GlobalConstants.ItemIndices.WHIP)
 		p.died.connect(_onDefeat)
 	# Physical walls control rolling impacts; TotemArenaArea supplies placement limits.

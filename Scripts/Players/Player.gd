@@ -20,6 +20,8 @@ var isBlocking : bool = false
 var isShielded : bool = false
 ## The other player.
 var partner : Player = null
+## Playtest arenas can prevent death while preserving damage reactions.
+var canDie: bool = true
 
 @onready var blockMarkerPivot : Node2D = $BlockMarkerPivot
 @onready var shieldMarkerPivot : Node2D = $ShieldMarkerPivot
@@ -82,7 +84,7 @@ func canQuickSlotItemBeUsed(index : GlobalConstants.QuickSlotIndices) -> bool:
 func takeDamage(amount: int, source: Node2D = null) -> void:
 	if source != null and _blocksHitFrom(source):
 		return
-	hp = clamp(hp - amount, 0, maxHp)
+	hp = clamp(hp - amount, 0 if canDie else 1, maxHp)
 	if hp <= 0:
 		died.emit()
 	damaged.emit(amount)
