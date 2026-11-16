@@ -14,7 +14,7 @@ const BOSS_ID := &"SeveredTotem"
 ## Accumulate fractional hits so light attacks can wear down an attached head.
 @export_range(0.01, 1.0, 0.01) var attachedDamageScale := 0.2
 ## Raw attack damage needed to earn an earlier Stomp, even against a zero-HP head.
-@export_range(1, 50, 1) var staggerThreshold := 8
+@export_range(1, 50, 1) var staggerThreshold := 12
 ## Time to get into whip range and topple the stack after its last stomp.
 @export var wobbleDuration := 2.5
 ## Starts only once a shed head comes to rest.
