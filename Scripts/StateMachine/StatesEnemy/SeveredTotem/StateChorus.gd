@@ -1,7 +1,7 @@
 extends StateEnemyAnimated
 ## Each warning commits its aim, rewarding movement between the two volleys.
 
-@export var shotSpeed := 230.0
+@export var shotSpeed := 190.0
 @export var coneSpacing := 0.24
 @export var openingWarning := 0.5
 @export var headInterval := 0.24

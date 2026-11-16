@@ -1,7 +1,7 @@
 extends StateEnemyAnimated
 ## Opposing streams sweep continuously across a short midpoint attack opening.
 
-@export var shotSpeed := 205.0
+@export var shotSpeed := 180.0
 @export var openingWarning := 0.6
 @export var beatInterval := 0.16
 @export var beatCount := 18

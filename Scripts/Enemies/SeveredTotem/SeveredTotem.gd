@@ -25,7 +25,7 @@ const BOSS_ID := &"SeveredTotem"
 @export var gracePeriod := 1.2
 @export_range(0, 3, 1) var jumpsRemovedPerHit := 1
 ## Boulder routes leave room around both hunters and other impacts.
-@export var boulderWarningTime := 0.7
+@export var boulderWarningTime := 0.85
 @export var singleBoulderChance := 0.2
 @export var doubleBoulderChance := 0.65
 @export var boulderSeparation := 72.0
