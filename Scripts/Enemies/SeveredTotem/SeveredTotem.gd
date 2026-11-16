@@ -34,6 +34,11 @@ const BOSS_ID := &"SeveredTotem"
 @export var boulderRouteMaximum := 150.0
 @export var wavePassTime := 1.1
 @export var waveTurnaroundTime := 0.75
+## Faster than the roaming base so a returning head can catch it.
+@export var headReturnSpeed := 300.0
+@export var reattachDistance := 50.0
+## Gives the joining head time to rise visibly into its new stack position.
+@export var reattachDuration := 0.6
 
 ## Warning time accommodates the hunter's remaining whip animation.
 @export_range(0.0, 3.0, 0.05) var fallWindupDuration := 0.65
@@ -50,6 +55,8 @@ var killed := 0
 var stagger := 0
 var _staggerTime := 0.0
 var waveWarning := false
+var reattachmentWave := false
+var _returnQueue: Array[TotemHead] = []
 
 var centre: Vector2
 var lift := 0.0
@@ -89,6 +96,7 @@ func playDirectional(base: String, _extra := "", _duration := 0.0) -> void:
 func _physics_process(delta: float) -> void:
 	# Stack states own movement; the ordinary enemy separation step would shift the stack.
 	_staggerTime += delta
+	_tryBeginReattachment()
 	if canBuildStagger():
 		layoutStack()
 
@@ -212,26 +220,38 @@ func resumeState() -> String:
 		return "StateLoose"
 	return "StateRoll" if stack.size() == 1 else "StateThinking"
 
-func regenerate(head: TotemHead) -> void:
+## Expiry closes the interaction window; physical arrival starts reattachment later.
+func beginHeadReturn(head: TotemHead) -> void:
 	if finished or head.fight != self or head not in heads or head in stack or head.phase not in [&"Fallen", &"Downed"]:
 		return
-	head.stateMachine.interrupt("Attached")
-	head.set_deferred("collision_layer", 0)
-	if stack.is_empty():
-		global_position = head.global_position
-	var toppling := stateMachine.currentState.name == &"StateTopple"
-	if toppling and not $StateMachine/StateTopple.released:
-		stack.insert(stack.size() - 1, head)
-	else:
-		stack.append(head)
-	lift = 0
-	lean = 0
-	if stack.size() > 1 and not toppling:
-		global_position = centre
-	# Preserve committed shedding, grace periods and shockwave passes during recovery.
-	if stateMachine.currentState.name not in [&"StateTopple", &"StateRecovery", &"StateRecoil"]:
-		stateMachine.interrupt(resumeState(), {"pause": 0.6})
-	layoutStack()
+	head.remaining = 0
+	head.stateMachine.interrupt("Returning")
+
+## An empty stack reforms at the arena centre rather than teleporting to a loose head.
+func headReturnTarget() -> Vector2:
+	return centre if stack.is_empty() else global_position
+
+## Arrival order determines stack order; queued arrivals wait for the preceding shockwave.
+func requestReattachment(head: TotemHead) -> void:
+	if finished or head.fight != self or head not in heads or head.phase != &"Returning" or head in stack:
+		return
+	if not _returnQueue.has(head):
+		_returnQueue.append(head)
+	_tryBeginReattachment()
+
+func _tryBeginReattachment() -> void:
+	if finished or stateMachine.currentState.name == &"StateReattach" or reattachmentWave:
+		return
+	while not _returnQueue.is_empty():
+		var head: TotemHead = _returnQueue[0]
+		if not is_instance_valid(head) or head.phase != &"Returning" or head in stack:
+			_returnQueue.pop_front()
+			continue
+		if head.global_position.distance_to(headReturnTarget()) > reattachDistance + 0.01:
+			return
+		_returnQueue.pop_front()
+		stateMachine.interrupt("StateReattach", {"head": head})
+		return
 
 func useChalice(head: TotemHead, player: Player) -> void:
 	if _isAwake and not finished and head.fight == self and head.phase == &"Downed" and head.chaliceTarget.canUse(player):
@@ -257,6 +277,7 @@ func _resolve(head: TotemHead, entrap: bool) -> void:
 		killed += 1
 	if killed + impaled == heads.size():
 		finished = true
+		_returnQueue.clear()
 		stateMachine.interrupt("StateCleared")
 		var outcome := GlobalConstants.ChaliceChoice.ENTRAP if killed == 0 else GlobalConstants.ChaliceChoice.KILL
 		GlobalStates.session.chaliceChoices[BOSS_ID] = outcome

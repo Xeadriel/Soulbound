@@ -8,10 +8,11 @@ var start: Vector2
 var elapsed := 0.0
 var wave: TotemHazard
 
-func enter(_previous: String, _data := {}) -> void:
+func enter(_previous: String, data := {}) -> void:
 	start = boss.global_position
 	elapsed = 0
 	wave = null
+	boss.reattachmentWave = data.get("reattachment", false)
 	boss.waveWarning = true
 	boss.playDirectional("attack")
 
@@ -32,7 +33,7 @@ func physicsProcess(delta: float) -> void:
 		wave.completed.connect(_onWaveCompleted, CONNECT_ONE_SHOT)
 
 func _onWaveCompleted() -> void:
-	transition("StateThinking", {"pause": recoveryPause})
+	transition(boss.resumeState(), {"pause": recoveryPause})
 
 func exit() -> void:
 	elapsed = 0
@@ -41,6 +42,7 @@ func exit() -> void:
 			wave.completed.disconnect(_onWaveCompleted)
 		wave.queue_free()
 	wave = null
+	boss.reattachmentWave = false
 	boss.waveWarning = false
 	boss.lift = 0
 	boss.layoutStack()

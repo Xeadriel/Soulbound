@@ -1,5 +1,5 @@
 extends StateEnemy
-## Both windows expire into rejoining the stack without healing, including during a drag.
+## Expired windows release a drag and start the physical return without healing.
 
 @export var downed := false
 @onready var head := owner as TotemHead
@@ -17,7 +17,7 @@ func enter(_previous: String, _data := {}) -> void:
 func physicsProcess(delta: float) -> void:
 	head.remaining -= delta
 	if head.remaining <= 0:
-		head.fight.regenerate(head)
+		head.fight.beginHeadReturn(head)
 		return
 	if head.puller != null:
 		var offset := head.global_position - head.puller.global_position

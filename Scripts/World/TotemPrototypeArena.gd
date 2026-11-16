@@ -20,6 +20,7 @@ const HINTS := {
 	&"StateRecoil": "Shockwave  ·  dash through, watch for the return",
 	&"StateTopple": "Toppling  ·  dodge the marked fall, then the head",
 	&"StateRecovery": "Heads stunned",
+	&"StateReattach": "Reattaching  ·  prepare for the shockwave",
 	&"StateRoll": "Rolling  ·  dodge ricochets, intercept with the whip",
 }
 
@@ -99,9 +100,14 @@ func _process(_delta: float) -> void:
 			instruction += " or F/P chalice"
 		elif head.phase == &"Fallen":
 			instruction = "Strike"
+		elif head.phase == &"Returning":
+			instruction = "Rolling back"
+		elif head.phase == &"Rejoining":
+			instruction = "Reattaching"
 		if not instruction.is_empty():
 			var headName: String = ["Green head", "Pale green head", "Gold head"][head.tier]
-			loose.append("%s: %s  %.1fs" % [headName, instruction, head.remaining])
+			var timer := "  %.1fs" % head.remaining if head.phase in [&"Fallen", &"Downed"] else ""
+			loose.append("%s: %s%s" % [headName, instruction, timer])
 	if not loose.is_empty():
 		hints.append("      |      ".join(loose))
 	prompt.text = "\n".join(hints)

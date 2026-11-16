@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Enemies/SeveredTotem/TotemHead.gd" id="1"]
 [ext_resource type="Script" path="res://Scripts/StateMachine/StateMachine.gd" id="2"]
 [ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/StateEnemy.gd" id="3"]
 [ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateHeadShed.gd" id="4"]
 [ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateHeadWindow.gd" id="5"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateHeadReturning.gd" id="return"]
 
 [ext_resource type="SpriteFrames" path="res://Resources/SpriteFrames/SeveredTotemFrames.tres" id="frames"]
 [ext_resource type="Texture2D" path="res://Assets/SeveredTotem/Veil.svg" id="veil"]
@@ -69,6 +70,10 @@ shape = SubResource("chaliceRange")
 script = ExtResource("2")
 currentState = NodePath("Attached")
 
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 8.0
+target_desired_distance = 40.0
+
 [node name="Attached" type="Node" parent="StateMachine"]
 script = ExtResource("3")
 
@@ -83,4 +88,10 @@ script = ExtResource("5")
 downed = true
 
 [node name="Resolved" type="Node" parent="StateMachine"]
+script = ExtResource("3")
+
+[node name="Returning" type="Node" parent="StateMachine"]
+script = ExtResource("return")
+
+[node name="Rejoining" type="Node" parent="StateMachine"]
 script = ExtResource("3")

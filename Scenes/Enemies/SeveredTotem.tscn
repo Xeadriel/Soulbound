@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://u34kilw7pml4"]
+[gd_scene load_steps=18 format=3 uid="uid://u34kilw7pml4"]
 
 [ext_resource type="Script" uid="uid://bn7cvu7u7npil" path="res://Scripts/Enemies/SeveredTotem/SeveredTotem.gd" id="boss"]
 [ext_resource type="Script" uid="uid://bfjx47m1fyxg2" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateChorus.gd" id="Chorus"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://1ssohakusf8b" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateTopple.gd" id="Topple"]
 [ext_resource type="Texture2D" uid="uid://dxf5ekuxyb04c" path="res://Assets/SeveredTotem/Veil.svg" id="veil"]
 [ext_resource type="Script" uid="uid://qupj2nqnmrsl" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateWobble.gd" id="Wobble"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateReattach.gd" id="Reattach"]
 
 [sub_resource type="CapsuleShape2D" id="body"]
 resource_local_to_scene = true
@@ -75,6 +76,9 @@ script = ExtResource("Roll")
 
 [node name="StateLoose" type="Node" parent="StateMachine"]
 script = ExtResource("inactive")
+
+[node name="StateReattach" type="Node" parent="StateMachine"]
+script = ExtResource("Reattach")
 
 [node name="StateCleared" type="Node" parent="StateMachine"]
 script = ExtResource("inactive")
