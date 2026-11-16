@@ -12,7 +12,8 @@ func enter(_previous: String, data := {}) -> void:
 	start = head.global_position
 	goal = head.fight.limitPoint(start + data.direction * data.distance)
 	elapsed = 0
-	victims.assign(data.get("victims", []))
+	# Rolling is a separate hit from the stack impact, once per hunter per roll.
+	victims.clear()
 	head.set_deferred("collision_layer", PhysicsLayers.bit(PhysicsLayers.ENEMY))
 	head.animatedSprite.show()
 	head.animatedSprite.position = Vector2.ZERO
