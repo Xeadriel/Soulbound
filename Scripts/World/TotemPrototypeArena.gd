@@ -85,6 +85,9 @@ func _process(_delta: float) -> void:
 		prompt.text = _ending + "     ·     R to play again"
 		return
 	var hints := PackedStringArray()
+	if fight.canBuildStagger():
+		var filled := roundi(10.0 * fight.stagger / fight.staggerThreshold)
+		hints.append("Stagger [%s%s] %d/%d  ·  %s" % ["|".repeat(filled), ".".repeat(10 - filled), fight.stagger, fight.staggerThreshold, "Stomp next!" if fight.stagger >= fight.staggerThreshold else "Attack the stack to earn Stomp"])
 	var attackHint: String = HINTS.get(fight.stateMachine.currentState.name if _closed else &"Dormant", "")
 	if not attackHint.is_empty():
 		hints.append(attackHint)

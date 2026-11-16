@@ -7,6 +7,7 @@ var elapsed := 0.0
 var start: Vector2
 
 func enter(_previous: String, _data := {}) -> void:
+	boss.stagger = 0
 	boss.playDirectional("attack")
 	jumpsLeft = randi_range(5, 10)
 	_nextJump()

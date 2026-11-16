@@ -13,6 +13,8 @@ const BOSS_ID := &"SeveredTotem"
 @export var headScene: PackedScene
 ## Accumulate fractional hits so light attacks can wear down an attached head.
 @export_range(0.01, 1.0, 0.01) var attachedDamageScale := 0.2
+## Raw attack damage needed to earn an earlier Stomp, even against a zero-HP head.
+@export_range(1, 50, 1) var staggerThreshold := 8
 ## Time to get into whip range and topple the stack after its last stomp.
 @export var wobbleDuration := 2.5
 ## Starts only once a shed head comes to rest.
@@ -35,6 +37,8 @@ var heads: Array[TotemHead] = []
 var stack: Array[TotemHead] = []
 var impaled := 0
 var killed := 0
+var stagger := 0
+var _staggerTime := 0.0
 
 var centre: Vector2
 var lift := 0.0
@@ -71,13 +75,21 @@ func playDirectional(base: String, _extra := "", _duration := 0.0) -> void:
 	for head in stack:
 		head.animatedSprite.play(base)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# Stack states own movement; the ordinary enemy separation step would shift the stack.
-	pass
+	_staggerTime += delta
+	if canBuildStagger():
+		layoutStack()
+
+## Loose heads already give the hunters an objective; a lone head is always whippable.
+func canBuildStagger() -> bool:
+	return _isAwake and not finished and stack.size() > 1 and not hasLooseHead() and stateMachine.currentState.name in [&"StateThinking", &"StateChorus", &"StateSpin"]
 
 func takeDamage(amount: int, _source: Node2D = null) -> void:
-	if _isAwake and not finished and not stack.is_empty():
+	if amount > 0 and _isAwake and not finished and not stack.is_empty():
 		stack.back().damageAttached(amount)
+		if canBuildStagger():
+			stagger = mini(stagger + amount, staggerThreshold)
 		if stateMachine.currentState == $StateMachine/StateStomp:
 			$StateMachine/StateStomp.shorten()
 
@@ -232,16 +244,19 @@ func layoutStack() -> void:
 	queue_redraw()
 	animatedSprite.visible = not stack.is_empty()
 	hurtbox.set_deferred("disabled", stack.is_empty())
+	var displayLean := lean
+	if canBuildStagger():
+		displayLean += sin(_staggerTime * 16) * 0.16 * float(stagger) / staggerThreshold
 	for i in stack.size():
 		var head := stack[i]
 		var top := i == stack.size() - 1
 		head.global_position = global_position
 		head.animatedSprite.visible = not top
-		head.animatedSprite.position = Vector2(-sin(lean) * i * 18, lift - i * 18)
+		head.animatedSprite.position = Vector2(-sin(displayLean) * i * 18, lift - i * 18)
 		if not fallDirection.is_zero_approx():
 			var positionRatio := float(i) / maxf(stack.size() - 1, 1)
 			head.animatedSprite.position = Vector2(0, -i * 18 * (1 - fallProgress)) + fallDirection * 46 * positionRatio * fallProgress
-		head.animatedSprite.rotation = lean + fallDirection.x * fallProgress * PI / 2
+		head.animatedSprite.rotation = displayLean + fallDirection.x * fallProgress * PI / 2
 		head.z_index = i + 1
 		head.veil.hide()
 		if top:
