@@ -177,8 +177,6 @@ func resumeState() -> String:
 func regenerate(head: TotemHead) -> void:
 	if finished or head.fight != self or head not in heads or head in stack or head.phase not in [&"Fallen", &"Downed"]:
 		return
-	head.hp = head.maxHp
-	head.fractionDamage = 0
 	head.stateMachine.interrupt("Attached")
 	head.set_deferred("collision_layer", 0)
 	if stack.is_empty():

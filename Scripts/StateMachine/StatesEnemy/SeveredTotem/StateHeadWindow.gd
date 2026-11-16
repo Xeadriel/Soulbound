@@ -1,5 +1,5 @@
 extends StateEnemy
-## Both the damage and choice windows expire into full regeneration, including during a drag.
+## Both windows expire into rejoining the stack without healing, including during a drag.
 
 @export var downed := false
 @onready var head := owner as TotemHead
