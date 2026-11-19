@@ -23,6 +23,8 @@ const BOSS_ID := &"SeveredTotem"
 @export var choiceWindow := 12.0
 ## Gives the hunters a free moment after landing, even when the base is about to start rolling.
 @export var gracePeriod := 1.2
+## Keep the full grace period grounded, then rise before the next action.
+@export_range(0.01, 1.0, 0.01) var standUpDuration := 0.25
 @export_range(0, 3, 1) var jumpsRemovedPerHit := 1
 ## Boulder routes leave room around both hunters and other impacts.
 @export var boulderWarningTime := 0.85
@@ -47,6 +49,8 @@ const BOSS_ID := &"SeveredTotem"
 
 var fallDirection := Vector2.ZERO
 var fallProgress := 0.0
+var fallSpacing := 0.0
+var fallWarning := false
 var finished := false
 var heads: Array[TotemHead] = []
 var stack: Array[TotemHead] = []
@@ -211,9 +215,16 @@ func contactHit(player: Player, point: Vector2, radius: float) -> bool:
 func hasLooseHead() -> bool:
 	return stack.size() + impaled + killed < heads.size()
 
-func headLanded() -> void:
-	if stateMachine.currentState.name == &"StateTopple":
+func headLanded(head: TotemHead) -> void:
+	if stateMachine.currentState == $StateMachine/StateTopple and $StateMachine/StateTopple.head == head:
 		stateMachine.interrupt("StateRecovery")
+
+## Pose survives head release; only the impact warning ends at that point.
+func clearFallPose() -> void:
+	fallDirection = Vector2.ZERO
+	fallProgress = 0
+	fallSpacing = 0
+	fallWarning = false
 
 func resumeState() -> String:
 	if stack.is_empty():
@@ -277,6 +288,7 @@ func _resolve(head: TotemHead, entrap: bool) -> void:
 		killed += 1
 	if killed + impaled == heads.size():
 		finished = true
+		clearFallPose()
 		_returnQueue.clear()
 		stateMachine.interrupt("StateCleared")
 		var outcome := GlobalConstants.ChaliceChoice.ENTRAP if killed == 0 else GlobalConstants.ChaliceChoice.KILL
@@ -294,6 +306,9 @@ func layoutStack() -> void:
 	var displayLean := lean
 	if canBuildStagger():
 		displayLean += sin(_staggerTime * 16) * 0.16 * float(stagger) / staggerThreshold
+	var basePosition := Vector2(0, lift)
+	var topPosition := basePosition
+	var fallAngle := wrapf(fallDirection.angle() + PI / 2, -PI, PI) if not fallDirection.is_zero_approx() else 0.0
 	for i in stack.size():
 		var head := stack[i]
 		var top := i == stack.size() - 1
@@ -301,27 +316,35 @@ func layoutStack() -> void:
 		head.animatedSprite.visible = not top
 		head.animatedSprite.position = Vector2(-sin(displayLean) * i * 18, lift - i * 18)
 		if not fallDirection.is_zero_approx():
-			var positionRatio := float(i) / maxf(stack.size() - 1, 1)
-			head.animatedSprite.position = Vector2(0, -i * 18 * (1 - fallProgress)) + fallDirection * 46 * positionRatio * fallProgress
-		head.animatedSprite.rotation = displayLean + fallDirection.x * fallProgress * PI / 2
+			head.animatedSprite.position = Vector2(0, -i * 18).lerp(fallDirection * fallSpacing * i, fallProgress) + Vector2(0, lift)
+		head.animatedSprite.rotation = displayLean + fallAngle * fallProgress
 		head.z_index = i + 1
 		head.veil.hide()
 		if top:
+			topPosition = head.animatedSprite.position
 			animatedSprite.position = head.animatedSprite.position
 			animatedSprite.rotation = head.animatedSprite.rotation
 			animatedSprite.z_index = i + 1
 			animatedSprite.modulate = head.animatedSprite.modulate
 			$AnimatedSprite2D/Veil.scale.y = 2 * (1 + i * 0.6)
-			hurtbox.position.y = lift - i * 9
-			var capsule := hurtbox.shape as CapsuleShape2D
-			capsule.set_deferred("height", 48 + i * 18)
+	var axis := topPosition - basePosition
+	hurtbox.position = (basePosition + topPosition) / 2
+	hurtbox.rotation = wrapf(axis.angle() + PI / 2, -PI, PI) if not axis.is_zero_approx() else 0.0
+	var capsule := hurtbox.shape as CapsuleShape2D
+	capsule.set_deferred("height", 48 + axis.length())
+	if stack.is_empty():
+		animatedSprite.position = Vector2.ZERO
+		animatedSprite.rotation = 0
 
 func _draw() -> void:
 	if stack.is_empty():
 		return
 	if waveWarning:
 		draw_arc(Vector2.ZERO, 40 + 8 * sin(_staggerTime * 25), 0, TAU, 64, Color("f5dbab"), 3, true)
-	if not fallDirection.is_zero_approx():
+	if not fallDirection.is_zero_approx() and fallProgress > 0:
+		var groundedEnd := fallDirection * fallSpacing * (stack.size() - 1) * fallProgress
+		draw_line(Vector2.ZERO, groundedEnd, Color("1b242688"), 36, true)
+	if fallWarning:
 		var tip := fallDirection * 46
 		var shade := Color(0.08, 0.07, 0.09, 0.25 + fallProgress * 0.4)
 		draw_line(Vector2.ZERO, tip, shade, 54, true)

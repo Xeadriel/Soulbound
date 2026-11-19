@@ -7,10 +7,13 @@ var direction: Vector2
 var origin: Vector2
 var elapsed := 0.0
 var released := false
+var _preservePose := false
 const REACH := 46.0
 const RADIUS := 27.0
 
 func enter(_previous: String, data := {}) -> void:
+	boss.clearFallPose()
+	_preservePose = false
 	var player: Player = data.player
 	direction = boss.global_position.direction_to(player.global_position)
 	if direction.is_zero_approx():
@@ -24,7 +27,9 @@ func enter(_previous: String, data := {}) -> void:
 		_release()
 	else:
 		boss.fallDirection = direction
+		boss.fallSpacing = REACH / (boss.stack.size() - 1)
 		boss.fallProgress = 0
+		boss.fallWarning = true
 		boss.layoutStack()
 
 func physicsProcess(delta: float) -> void:
@@ -50,13 +55,18 @@ func _release() -> void:
 	boss.stack.erase(head)
 	released = true
 	head.global_position = origin + direction * REACH if stacked else origin
-	boss.fallDirection = Vector2.ZERO
-	boss.fallProgress = 0
+	boss.fallWarning = false
+	if boss.stack.is_empty():
+		boss.clearFallPose()
 	head.stateMachine.interrupt("Shed", {"direction": direction, "distance": 114 if stacked else 28})
 	boss.layoutStack()
 
+func getInterrupted(newState: String) -> void:
+	_preservePose = newState in ["StateRecovery", "StateReattach"]
+
 func exit() -> void:
-	boss.fallDirection = Vector2.ZERO
-	boss.fallProgress = 0
+	boss.fallWarning = false
+	if not _preservePose:
+		boss.clearFallPose()
 	boss.lean = 0
 	boss.layoutStack()

@@ -30,5 +30,5 @@ func physicsProcess(delta: float) -> void:
 			victims.append(player)
 	if t >= 1:
 		head.animatedSprite.rotation = 0
-		head.fight.headLanded()
+		head.fight.headLanded(head)
 		transition("Downed" if head.hp == 0 else "Fallen")
