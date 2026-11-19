@@ -2,61 +2,63 @@
 
 **Status:** Draft. Proposed environment and layout only; not implemented in Godot.
 
-The final roofed chamber before the hunters leave the goblin jungle dungeon. Daylight and jungle are visible beyond the far exit arch. A substantial cracked stone vault remains over the combat floor, giving the falling boulders a visible architectural source. Roots and restrained goblin-carved masonry connect this room to the dungeon; it is an exit atrium rather than a throne or chief's hall.
+The final roofed chamber before the hunters leave the goblin jungle dungeon. Daylight and jungle remain visible beyond the top exit arch; the bottom entrance gate is retained. A substantial cracked stone vault explains the falling boulders, while grass replaces missing paving tiles across the room.
 
-![Revised Draft arena: three stakes, four pillars and a greener grass-and-tile floor](../images/vaulted-exit-atrium-concept-v2.png)
+![Revision 3: taller columns, one fallen column, a deliberate impaling rack and a low Totem pedestal](../images/vaulted-exit-atrium-concept-v3.png)
 
-**Revision 2:** retain the top daylight exit and bottom entrance, increase the layout to three stakes and four pillars, and make the floor greener with flush grass patches replacing roughly one-third of the tiles. [Previous sketch](../images/vaulted-exit-atrium-concept.png).
+**Revision 3:** three columns now read as tall roof supports, the fourth lies collapsed near the right edge, and the three stakes form one deliberate wall-side impaling rack. A low central pedestal gives the Totem an architectural place in the room. [Revision 2](../images/vaulted-exit-atrium-concept-v2.png) · [Original sketch](../images/vaulted-exit-atrium-concept.png).
 
-The illustration is a concept reference, not a tile map or collision asset. The dimensions and coordinates below are authoritative; illustrated linework is approximate. [Boss fight rules](bosses.md#fight) remain unchanged.
+The illustration is a concept reference, not a tile map or collision asset. Coordinates below are authoritative; drawn linework and apparent height are approximate. The rack's warning/trophy role is a proposed environmental interpretation, not established story lore. Existing [boss fight rules](bosses.md#fight) and scenes are unchanged.
 
 ## Proposed layout
 
-Coordinates use the floor centre as `(0, 0)`, with positive x to the right and positive y down.
+Coordinates use the floor centre as `(0, 0)`, with positive x right and positive y down.
 
 | Element | Placement / size | Purpose |
 |---|---|---|
 | Fighting floor | 920 × 402 px; x from −460 to 460, y from −201 to 201 | Retain the prototype's tuned combat footprint and straight boundaries |
-| Entrance gate | South wall, centre x = 0; approximately 160 px wide | Admit both hunters; close when both enter |
-| Exit gate and arch | North wall, centre x = 0; approximately 160 px wide | Show daylight and the destination beyond the closed gate |
-| Severed Totem | (0, 0) | Clear central silhouette over a faint worn architectural ring |
-| Stake 1 | (−380, 60) | Original left-side impaling point, accessible via the west-side lane |
-| Stake 2 | (380, −60) | Right-side alternative, accessible via the east-side lane |
-| Stake 3 | (−150, 150) | Lower-left alternative with a direct central approach, away from the entrance axis |
-| Pillar A | (−280, −70); 48 × 48 px solid footprint | Limited projectile cover and an upper-left ricochet surface |
-| Pillar B | (280, 70); 48 × 48 px solid footprint | Limited projectile cover and a lower-right ricochet surface |
-| Pillar C | (280, −70); 48 × 48 px solid footprint | Matching upper-right cover and ricochet surface |
-| Pillar D | (−280, 70); 48 × 48 px solid footprint | Matching lower-left cover and ricochet surface |
+| Entrance gate | South wall, centre x = 0; approximately 160 px wide | Preserve the approved entrance and gate behind both hunters |
+| Exit gate and arch | North wall, centre x = 0; approximately 160 px wide | Preserve daylight and the destination beyond the closed gate |
+| Totem and low pedestal | (0, 0); octagonal top about 160 px across, height about 12 px; shallow apron about 240 px across | Give the boss a clear central base without creating an inaccessible altar or safe high ground |
+| Impaling rack | Flush with west wall; shared backing spans x −460 to −420, y approximately −85 to 85 | One purposeful goblin warning/trophy fixture, approached from its room-facing east side |
+| Stake 1 / 2 / 3 | Mountings at (−420, −52), (−420, 0), (−420, 52); points project roughly 40 px east into the room | Three regularly spaced horizontal impaling points on the rack, replacing scattered floor spikes |
+| Standing column A | (−280, −70); 48 × 48 px solid footprint | Upper-left roof support and cover |
+| Standing column C | (280, −70); 48 × 48 px solid footprint | Upper-right roof support and cover |
+| Standing column D | (−280, 70); 48 × 48 px solid footprint | Lower-left roof support and cover |
+| Fallen column B | Broken base near (280, 70); shaft lies toward (380, −40), approximately 150 px long and 40 px thick | One coherent collapsed column, providing an angled solid surface near the right edge |
 
-Entry at the bottom and exit at the top are drawing conventions. Connection to the existing dungeon map is a separate design/integration task; this does not relocate its current exit or lever.
+The three standing columns have visible slender shafts, bases and capitals, approximately 3.5 times their width in apparent architectural height. The roof is cut away only in the overhead drawing; the section inset shows its remaining support structure. Do not add a fourth standing column in addition to the fallen one.
+
+The selected sketch turns the three stakes into horizontal points projecting into the room from one narrow stone-and-timber backing, rather than scattered upright floor posts. Their regular mounting gives them an architectural purpose: a proposed warning/trophy fixture associated with this old goblin-controlled exit. Hunters bring a head toward the room-facing points. This is an impaling objective, not a proposed passive player-damage trap; it introduces no gore or established story decision.
+
+Entry/exit orientation is a drawing convention. Connecting the atrium to the existing dungeon map is a separate task; this does not relocate the current exit or lever.
 
 ## Relationship to the fight
 
-- **Chorus:** four edge pillars offer projectile cover and encourage partners to reposition.
-- **Spin:** a broad, quiet central floor keeps the sweeping lanes and counterattack opportunities legible.
-- **Stomp and boulders:** cracked vault ribs, damaged capitals and loose overhead masonry explain the rocks. Keep floor textures subdued so landing shadows remain clear.
-- **Shockwave:** the floor is continuous and flat. Pillars block projectiles, not the shockwave; there are no raised safe platforms.
-- **Roaming head:** simple boundary walls keep reflections readable, while the four pillars create additional deliberate bounce and speed-burst opportunities.
-- **Dragging and protection:** the primary illustrated route runs directly from the centre toward Stake 3 below-left, with room for the partner to intercept fire. Side stakes give alternative destinations through the gaps between each pillar pair and the outer lanes.
-- **Grounded stun and reattachment:** no central structures obscure the lying stack, incoming heads or standing-up sequence.
+- **Chorus:** three upright supports and one fallen shaft provide deliberate projectile cover. Tall art must not hide the boss or interaction points; future gameplay art may need occlusion handling.
+- **Spin:** the centre and north–south approach remain open. Low, quiet grass and muted green paving keep projectiles readable.
+- **Stomp and boulders:** the cracked vault and broken column visually explain falling masonry. The 96 px landing-centre range fits within the pedestal's 120 px apron radius.
+- **Shockwave:** the shallow pedestal/apron is walkable floor, not a protected high platform. Neither columns, grass nor the pedestal stop the ring.
+- **Roaming head:** straight walls and upright columns retain readable reflections; the fallen shaft adds an angled surface. Its future collider should follow the shaft rather than remain a square standing-column footprint.
+- **Dragging:** the primary route runs west from the boss/apron through the gap between A and D to the room-facing side of the rack. Hunters have a reason to bring a head to a recognizable fixture rather than an arbitrary spike.
+- **Grounded stun and reattachment:** the 46 px fall segment plus its 27 px damage radius fits within the pedestal top's approximate 80 px radius. A shallow bevel lets detached heads visibly roll onto the surrounding floor without a cliff. No central railings or walls obstruct returning heads.
 
-There are no new hazards, enemy waves, pits, water crossings or arena puzzles. Masonry decoration, roots and loose rubble stay outside movement lanes. The floor itself is moss-green paving interspersed with irregular patches of low grass and earth where tiles are missing. Grass replaces roughly one-third of the paving and is flush with surviving tiles: no pits, raised islands, movement penalty or new collision is proposed. Keep central paving strips and gate approaches legible. Do not draw decorative rubble as if it offers solid cover.
+The pedestal is a visual height treatment and proposed walkable terrain, not a new obstacle or jump requirement. There are no new hazards, pits, raised safe islands, enemy waves or arena puzzles. Grass replaces roughly one-third of the tiles at the same walking level, with no movement penalty or extra collision. Preserve clear paving around gates and the central apron.
 
 ## Space and readability checks
 
-- Each pillar leaves **107 px** behind it to the nearest north/south wall and **156 px** to the nearest side wall.
-- The pillars stand outside the central Stomp envelope: the nearest footprint edge is 256 px horizontally from the centre, beyond the 96 px landing range plus the 44 px landing-damage radius.
-- The centre-to-Stake-3 line avoids all four pillar footprints. Side stakes can be approached through the gaps between pillar pairs and the outside lanes. The sketch also shows a route from Stake 3 around the south/west of Pillar D to Stake 1. The old curved route immediately below Pillar A would run through the new Pillar D and is superseded.
-- Each left/right pillar pair leaves **92 px** between their solid footprints across the central horizontal lane. This is a narrower passage than the previous two-pillar draft and needs actual carrying/co-op collision tests before integration.
-- The two 160 px gates and the pillar bypasses accommodate the hunters without forcing a single tight central choke point.
-- Muted green stone, low grass patches, restrained olive moss and dark perimeter roots leave stronger contrast for hunters, the boss, the stake and attack effects.
-- The ceiling section inset shows the roof that is cut away only in the overhead drawing. Daylight comes through the exit, not an open combat ceiling.
+- Standing footprints retain 107 px to the nearest north/south wall; the right standing column retains its 156 px side bypass. The west rack intentionally occupies the old wall-side strip: no passage behind the rack is implied.
+- The left column pair leaves 92 px across the central horizontal gap. Their west faces are 116 px from the rack backing, or approximately 76 px from its projecting tips. The approach terminates at the rack; no bypass behind the spikes is implied. These are concept clearances, requiring actual carrying/co-op tests before integration.
+- The fallen shaft remains outside the central 140 px Stomp envelope. With a 20 px half-width around its indicated endpoint, it leaves approximately 60 px toward the east wall; routes around its ends need collision and navigation checks, rather than assuming the previous square-column clearance.
+- Keep the fallen shaft as one coherent body with a broken base, not scattered rubble that obscures collision boundaries.
+- Keep column silhouettes and labels clear of the Totem and rack. The inset communicates full height without putting opaque roof geometry over the playfield.
+- Keep greens subdued enough for fireballs and boulder shadows to stand out.
 
-These are geometric concept checks, not collision tests or co-op playtesting. Implementing pillars later requires navigation obstacles and checks for rolling reflections, boulder placement, return-head paths and the actual camera framing.
+These are geometric and visual concept checks, not Godot collision tests or co-op playtesting. Integration later must verify return-head navigation, reflections from the fallen column, player/carrying paths, boulder placement, pedestal transitions and camera/column occlusion.
 
 ## Undecided and unchanged
 
-The boss formation/intro, exit-unlocking sequence, rewards and dungeon-map connection remain open. This sketch proposes no kill-versus-entrap reward difference. The existing `ChiefRoom` node name and prototype are unchanged. Three usable stake locations will require later gameplay integration; the current boss controller still references one stake, and this sketch changes documentation only.
+Boss formation/intro, exit unlocking, rewards and dungeon-map connection remain open. The warning/trophy interpretation remains Draft. Whether the three posts use a single rack interaction or separate interaction points is a later integration decision; the current boss controller references one stake. Existing `ChiefRoom` nodes, the prototype and boss mechanics are unchanged.
 
 ## Image provenance
 
@@ -91,6 +93,25 @@ Replace the entire Pillar A legend line with exactly: "Pillar A: 48 x 48 px at (
 Replace the entire Pillar B legend line with exactly: "Pillar B: 48 x 48 px at (280, 70)"
 Do not use the floor-relative values (180,131) or (740,271). All other illustration, object positions, colours, labels, dimensions, ceiling inset, title and notes must remain unchanged. This is strictly a legend-text correction.
 ```
+
+</details>
+
+<details>
+<summary>Revision 3 image-edit prompt (built-in ImageGen)</summary>
+
+```text
+Edit this Vaulted Exit Atrium concept sheet while preserving its ink/watercolor style, greener mossy grass-and-missing-tile floor, rectangle footprint, upper daylight exit arch and gate, lower entrance gate, two hunter figures, roofed ceiling inset and DRAFT status. Keep the approved top and bottom gates unchanged.
+Revise these environmental details:
+COLUMNS: The previous columns read like short blocks. Make the THREE upright columns substantially TALLER, with visible slender shafts, bases and capitals, roughly 3.5 times their 48-unit width in apparent architectural height. They should read as roof-support columns, not squat plinths. Keep upright Pillar A upper-left, Pillar C upper-right, Pillar D lower-left at their prior floor locations. Do not move them into the central combat area.
+FALLEN COLUMN: Convert Pillar B, the lower-right column, into ONE collapsed column LYING ON THE FLOOR, with a broken base stump and its long shaft, column drums and capital resting diagonally toward the upper-right. The shaft lies from floor coordinate (280,70) toward (380,-40), about 150 units long and 40 units thick. It must be clearly horizontally grounded, not another upright column. Exactly THREE standing columns plus ONE fallen column in the main plan, FOUR column locations total. Keep the fallen shaft near the right edge, away from the central boss and north-south entrance/exit lane, with a bypass around its ends. One coherent fallen column, not a rubble field.
+LOGICAL STAKES: REMOVE all three existing scattered spike/stake placements, including the isolated lower-left and right-side stakes. Instead build a single DELIBERATE GOBLIN TROPHY / IMPALING RACK AGAINST THE WEST/LEFT WALL. Three identical upright pointed stakes, evenly spaced along one continuous narrow stone-and-timber wall-side mounting, as an architectural warning/trophy fixture. Their shared base and regular spacing must make their purpose and placement feel intentional. Floor-centre coordinates for the three stake tips: (-420,-52), (-420,0), (-420,52). Shared mounting flush against west wall, not a large room-blocking platform. Hunters approach it from the room-facing east side via the gap between the two left columns. Keep enough floor in front to drag heads to it. Label "Impaling rack - 3 stakes", not random spikes. Do not add skulls, impaled bodies, gore or extra floor traps.
+TOTEM PEDESTAL: Add a clear low, worn octagonal stone pedestal under the central three-head Totem, replacing its plain floor ring. Top platform about 160 units across, only about 12 units high, with a broad shallow bevel/apron blending back to floor level (overall apron about 240 across). Show a visible low step/beveled lip so it reads as a real pedestal, but no towering altar, pit, walls, railings or inaccessible island. Totem stands on top at exact centre. The pedestal is broad enough for the existing jump and fall animations, and the detached heads can roll off its shallow apron. The pedestal is NOT a shockwave-safe raised platform. The surrounding main central lane remains clear.
+ANNOTATIONS: Retain the upper and lower gate labels, dimensions, main Totem label and roof inset. Label the three tall upright columns A/C/D, lower-right fallen column B, the deliberate west-wall impaling rack, and "Low Totem pedestal". Replace the old drag-route arrows with ONE short blue dashed route from the central apron leftward through the gap between A and D to the room-facing side of the impaling rack; do not pass through any columns. Keep a restrained ricochet example near the right perimeter. Update the legend to "3 standing columns + 1 fallen", "3 stakes on one wall-mounted rack", "Low walkable pedestal", and keep grass, flat-floor and shockwave notes. Remove obsolete random stake labels and old 3 scattered stakes legend.
+CEILING INSET: Preserve the substantial cracked vaulted roof explaining falling rocks. Make its visible supporting shafts taller/slender, include the small central pedestal on the floor, and retain grass patches. No roof removal or outdoor conversion.
+All coordinates are room-centre origin x right/y down. This remains an illustrative Draft, not implemented gameplay. Do not modify the overall colour palette or add other obstacles.
+```
+
+The selected output interprets the shared rack as horizontal, room-facing impaling points rather than upright posts. The current layout above records that choice; earlier prompts describe the design history.
 
 </details>
 
