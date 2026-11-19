@@ -52,6 +52,8 @@
 
 The [Severed Totem prototype](bosses.md#play-the-prototype) has its own playable ChiefRoom arena.
 
+**New environment proposal (Draft):** the [Vaulted Exit Atrium concept](vaulted-exit-atrium.md) sketches a final roofed chamber before the hunters leave the dungeon. Daylight is visible beyond the far exit, while the remaining stone vault explains the Totem's falling rocks. Its entrance/exit orientation is illustrative; connecting it to this map is a separate task. The built map and existing exit lever are unchanged.
+
 Systems the rooms use:
 - **Rooms** ([Room.gd](../../Scripts/World/WorldObjects/Room.gd)): enemies idle until the room wakes up; boss rooms wake only when both players are inside.
 - **Doors:** `Door` (interact, optionally locked with a key) and `DoorTrigger` (opened by signals from levers, puzzles and cleared rooms).

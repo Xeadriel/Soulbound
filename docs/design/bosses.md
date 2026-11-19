@@ -104,6 +104,10 @@ Point system: assign points to each action, then divide each action's points by 
 - The exit lever stays hidden until the boss is dealt with.
 - A stake stands at the edge of the arena (see [Fight](#fight)).
 
+**New environment proposal (Draft):** the [Vaulted Exit Atrium](vaulted-exit-atrium.md) places the fight in the dungeon's final roofed chamber, with daylight beyond the exit, a cracked stone vault to explain falling rocks, two edge pillars and a clear stake route. It reinterprets the chief-room setting as an exit atrium; existing `ChiefRoom` nodes, the playable prototype and the current dungeon map are unchanged. Gate-unlocking behavior and rewards remain open.
+
+![Draft Vaulted Exit Atrium concept sketch](../images/vaulted-exit-atrium-concept.png)
+
 ### Fight
 
 **Status:** Draft overall. The combat rules marked Decided below are agreed for the first playtest. Times and damage values are tunable.
