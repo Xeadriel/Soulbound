@@ -1,6 +1,8 @@
-[gd_resource type="SpriteFrames" load_steps=22 format=3 uid="uid://dj6r7p5b3cmqm"]
+[gd_resource type="SpriteFrames" load_steps=31 format=3 uid="uid://dj6r7p5b3cmqm"]
 
 [ext_resource type="Texture2D" uid="uid://8envppy4dkhy" path="res://Assets/SeveredTotem/Masks.svg" id="sheet"]
+
+[ext_resource type="Texture2D" path="res://Assets/SeveredTotem/SpinTurns.svg" id="spinSheet"]
 
 [sub_resource type="AtlasTexture" id="attack0"]
 atlas = ExtResource("sheet")
@@ -82,8 +84,69 @@ region = Rect2(128, 128, 64, 64)
 atlas = ExtResource("sheet")
 region = Rect2(192, 128, 64, 64)
 
+[sub_resource type="AtlasTexture" id="spin0"]
+atlas = ExtResource("spinSheet")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="spin1"]
+atlas = ExtResource("spinSheet")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="spin2"]
+atlas = ExtResource("spinSheet")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="spin3"]
+atlas = ExtResource("spinSheet")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="spin4"]
+atlas = ExtResource("spinSheet")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="spin5"]
+atlas = ExtResource("spinSheet")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="spin6"]
+atlas = ExtResource("spinSheet")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="spin7"]
+atlas = ExtResource("spinSheet")
+region = Rect2(448, 0, 64, 64)
+
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("spin0")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin1")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin2")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin3")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin4")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin5")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin6")
+}, {
+"duration": 1.0,
+"texture": SubResource("spin7")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 6.25
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("attack0")

@@ -22,12 +22,31 @@ func _angle(head: TotemHead) -> float:
 func _onEnter(_data: Dictionary) -> void:
 	beat = 0
 	remaining = openingWarning
+	_updateTurnFrames()
+
+func _updateTurnFrames() -> void:
+	var half := beatCount / 2
+	var progress := 0.0
+	if beat > 0 and beat < half:
+		progress = (beat - 1 + clampf(1 - remaining / beatInterval, 0, 1)) / maxf(half - 1, 1)
+	elif beat > half:
+		progress = (beat - half - 1 + clampf(1 - remaining / beatInterval, 0, 1)) / maxf(beatCount - half - 1, 1)
+	for i in boss.stack.size():
+		var head := boss.stack[i]
+		var sprite := boss.spriteForStackPosition(i)
+		var frameCount := sprite.sprite_frames.get_frame_count(&"spin")
+		var frame := floori(progress * frameCount) % frameCount
+		if head.tier % 2 == 1:
+			frame = (frameCount - frame) % frameCount
+		# Explicit frames stay synchronized with firing, including the midpoint pause.
+		sprite.animation = &"spin"
+		sprite.stop()
+		sprite.frame = frame
 
 func physicsProcess(delta: float) -> void:
 	remaining -= delta
-	for i in boss.stack.size():
-		boss.spriteForStackPosition(i).rotation = sin((beat - remaining / beatInterval) * 0.9 + i * PI / 2) * 0.45
 	if remaining > 0:
+		_updateTurnFrames()
 		return
 	for head in boss.stack:
 		var origin := boss.spriteForStackPosition(boss.stack.find(head)).global_position
@@ -37,10 +56,13 @@ func physicsProcess(delta: float) -> void:
 	remaining = midpointPause if beat == beatCount / 2 else beatInterval
 	if beat >= beatCount:
 		transition("StateThinking", {"pause": recoveryPause})
+	else:
+		_updateTurnFrames()
 
 func _onExit() -> void:
 	remaining = 0
 	boss.lean = 0
+	boss.playDirectional("idle")
 	boss.layoutStack()
 
 ## Attack timing comes from the encounter, independently of replacement animations.
