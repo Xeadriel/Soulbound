@@ -108,6 +108,8 @@ Point system: assign points to each action, then divide each action's points by 
 
 ![Revised Draft Vaulted Exit Atrium concept sketch](../images/vaulted-exit-atrium-concept-v4.png)
 
+**Approved boss-room sketch:** revision 4 above is the selected visual reference. Godot implementation is explicitly deferred until separately requested; this approval does not settle the remaining Draft layout or integration details.
+
 ### Fight
 
 **Status:** Draft overall. The combat rules marked Decided below are agreed for the first playtest. Times and damage values are tunable.

@@ -2,6 +2,8 @@
 
 **Status:** Draft. Proposed environment and layout only; not implemented in Godot.
 
+**Approved visual reference:** revision 4 below is the selected sketch for the boss room. Keep it as documentation only for now; do not implement the room in Godot until separately requested. Exact layout, collision and integration details remain Draft.
+
 The final roofed chamber before the hunters leave the goblin jungle dungeon. Daylight and jungle remain visible beyond the top exit arch; the bottom entrance gate is retained. A substantial cracked stone vault explains the falling boulders, while grass replaces missing paving tiles across the room.
 
 ![Revision 4: three separate impaling stakes, one on each standing pillar](../images/vaulted-exit-atrium-concept-v4.png)
