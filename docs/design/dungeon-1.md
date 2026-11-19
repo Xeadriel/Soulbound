@@ -48,11 +48,11 @@
 | RuinedDormitoryHallway | goblins, wizards; leads to 4 small dormitory rooms |
 | RuinedDormitoryTopLeft / TopRight / BotLeft / BotRight | empty so far |
 | RuinedDormitoryBig | elite wizard; small key chest appears when it is defeated |
-| Area behind MainHallway's 2nd locked door | the lever that opens `DungeonExit`. Planned (not built): becomes its own room **ChiefRoom**, the end boss arena. It wakes when both players are inside, a gate closes behind them, and the lever stays hidden until the boss is dealt with ([bosses.md](bosses.md#arena)) |
+| Area behind MainHallway's 2nd locked door | the lever that opens `DungeonExit`. Legacy layout. The decided boss-room connection is the next room south of the giant door in the Main Hallway corridor: enter from the north and leave outside through the south gate, which unlocks on boss defeat. Room geometry and map integration are not built ([bosses.md](bosses.md#arena)) |
 
 The [Severed Totem prototype](bosses.md#play-the-prototype) has its own playable ChiefRoom arena.
 
-**New environment proposal (Draft):** the [Vaulted Exit Atrium concept](vaulted-exit-atrium.md) sketches a final roofed chamber before the hunters leave the dungeon. Daylight is visible beyond the far exit, while the remaining stone vault explains the Totem's falling rocks. Its entrance/exit orientation is illustrative; connecting it to this map is a separate task. The built map and existing exit lever are unchanged.
+**New environment proposal (Draft):** the [Vaulted Exit Atrium concept](vaulted-exit-atrium.md) sketches a final roofed chamber before the hunters leave the dungeon. The room is directly south of the Main Hallway corridor's giant door (Decided): the top/north gate is the entrance, the bottom/south gate leads outside and unlocks on boss defeat. Daylight is visible beyond that south exit; the remaining stone vault explains falling rocks. Exact geometry remains Draft and Godot integration is deferred. The built map and legacy exit lever are unchanged.
 
 Systems the rooms use:
 - **Rooms** ([Room.gd](../../Scripts/World/WorldObjects/Room.gd)): enemies idle until the room wakes up; boss rooms wake only when both players are inside.

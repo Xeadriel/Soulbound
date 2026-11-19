@@ -98,17 +98,17 @@ Point system: assign points to each action, then divide each action's points by 
 
 **Status:** Draft
 
-- **"ChiefRoom"**: the area behind MainHallway's 2nd locked door (the chief room from the concept sketch: "chief room, bossfight?"). The exit lever is already there.
+- **Location (Decided):** the next room south of the giant door in the Main Hallway corridor. The north/top gate is the entrance from that corridor; the south/bottom gate leads outside. Existing `ChiefRoom` names are retained until integration.
 - The room wakes only when both players are inside. Then a gate closes behind them.
 - The totem sits in the middle of the room.
-- The exit lever stays hidden until the boss is dealt with.
+- **Exit unlock (Decided):** the south outside gate unlocks when the boss is defeated, after all three heads have been killed or impaled. This supersedes the earlier planned exit-lever requirement; it is not implemented in the dungeon map yet.
 - A stake stands at the edge of the arena (see [Fight](#fight)).
 
-**New environment proposal (Draft):** the [Vaulted Exit Atrium](vaulted-exit-atrium.md) places the fight in the dungeon's final roofed chamber, with daylight beyond the exit, a cracked stone vault to explain falling rocks, three tall columns and one fallen column, three separate centre-facing stakes mounted one per standing column, a low Totem pedestal, and green paving with flush grass patches replacing missing tiles. It reinterprets the chief-room setting as an exit atrium; existing `ChiefRoom` nodes, the playable prototype and the current dungeon map are unchanged. Gate-unlocking behavior and rewards remain open.
+**New environment proposal (Draft):** the [Vaulted Exit Atrium](vaulted-exit-atrium.md) places the fight in the dungeon's final roofed chamber, with daylight beyond the exit, a cracked stone vault to explain falling rocks, three tall columns and one fallen column, three separate centre-facing stakes mounted one per standing column, a low Totem pedestal, and green paving with flush grass patches replacing missing tiles. It reinterprets the chief-room setting as an exit atrium; existing `ChiefRoom` nodes, the playable prototype and the current dungeon map are unchanged. The south outside gate unlocks on boss defeat (Decided); rewards and other ending details remain open.
 
-![Revised Draft Vaulted Exit Atrium concept sketch](../images/vaulted-exit-atrium-concept-v4.png)
+![Approved Vaulted Exit Atrium sketch with north entrance and south outside exit](../images/vaulted-exit-atrium-concept-v5.png)
 
-**Approved boss-room sketch:** revision 4 above is the selected visual reference. Godot implementation is explicitly deferred until separately requested; this approval does not settle the remaining Draft layout or integration details.
+**Approved boss-room sketch:** revision 5 above preserves revision 4's selected visual layout and corrects its entrance/exit labels to the decided connection. Godot implementation remains explicitly deferred until separately requested. Detailed geometry and collision remain Draft.
 
 ### Fight
 
@@ -175,7 +175,9 @@ Point system: assign points to each action, then divide each action's points by 
 
 ### Ending
 
-**Status:** Open. What happens once all three heads are dealt with: the gate, the exit lever, whether impaled heads stay in the arena, and rewards.
+**Status:** Decided for the outside exit unlock; other ending details remain Open.
+
+Once all three heads have been killed or impaled, the boss is defeated and the south gate to the outside unlocks. This applies to all-killed, all-impaled and mixed outcomes. An exit lever is not required to unlock that gate. What happens to the north entrance gate after victory, whether impaled heads stay in the arena, and rewards remain Open.
 
 ### Open questions
 
@@ -183,7 +185,7 @@ For the second planning phase:
 - Should the fight loop be tagged Decided?
 
 Left open for now:
-- The ending: what happens once all three heads are dealt with (see [Ending](#ending)).
+- The remaining ending details: north entrance-gate behavior after victory, whether impaled heads stay in the arena, and rewards (see [Ending](#ending)). The south outside gate's boss-defeat unlock is Decided.
 - Are the heads flesh or carved?
 - How the boss is created or appears (see [Appearance](#appearance)).
 - A scripted tutorial death at the boss (the chalice revives the players through the underworld)? Needs the death / revive loop first.

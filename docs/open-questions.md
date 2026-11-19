@@ -31,14 +31,14 @@ Undecided things from all docs, in one place. When one gets decided, update the 
 - Miniboss: make him flee in the game instead of dying (the design says he flees and survives). ([bosses.md](design/bosses.md#miniboss-death-high-priest-dungeon-1))
 - End boss, left open for now ([bosses.md](design/bosses.md#open-questions)):
   - How it is created or appears, a scripted death at the boss, and the reward for killing it with the chalice.
-  - The ending: what happens once all three heads are dealt with.
+  - After victory: north entrance-gate behavior, whether impaled heads stay in the arena, and rewards. The south outside gate unlocks on boss defeat (Decided).
   - Are the heads flesh or carved?
 - End boss, for the second planning phase ([bosses.md](design/bosses.md#open-questions)):
   - Should the fight loop be tagged Decided?
 
 ## Dungeon 1
 
-- What happens when the players walk through the dungeon exit (end screen, next area)?
+- Which scene/transition loads when the players walk through the dungeon exit to the outside? The boss-room connection and boss-defeat exit unlock are Decided.
 - Contents of the four small dormitory rooms and of `HiddenChest`.
 
 ## UI

@@ -2,13 +2,13 @@
 
 **Status:** Draft. Proposed environment and layout only; not implemented in Godot.
 
-**Approved visual reference:** revision 4 below is the selected sketch for the boss room. Keep it as documentation only for now; do not implement the room in Godot until separately requested. Exact layout, collision and integration details remain Draft.
+**Approved visual reference:** revision 5 below preserves the selected revision-4 layout and corrects the entrance/exit orientation. Keep it as documentation only for now; do not implement the room in Godot until separately requested. The room connection and exit-unlock rule below are Decided; exact geometry, collision and implementation details remain Draft.
 
-The final roofed chamber before the hunters leave the goblin jungle dungeon. Daylight and jungle remain visible beyond the top exit arch; the bottom entrance gate is retained. A substantial cracked stone vault explains the falling boulders, while grass replaces missing paving tiles across the room.
+The final roofed chamber before the hunters leave the goblin jungle dungeon. The north/top gate is the entrance from the giant door in the Main Hallway corridor. The south/bottom gate leads outside, with daylight and jungle beyond it. A substantial cracked stone vault explains the falling boulders, while grass replaces missing paving tiles across the room.
 
-![Revision 4: three separate impaling stakes, one on each standing pillar](../images/vaulted-exit-atrium-concept-v4.png)
+![Revision 5: approved pillar-stake arena with north entrance and south outside exit](../images/vaulted-exit-atrium-concept-v5.png)
 
-**Revision 4:** the three stakes are now three separate destinations: one low, centre-facing impaling point on each standing column A, C and D. The rejected shared wall rack is removed. The fallen column B, pedestal, grass, top exit and bottom entrance remain. [Revision 3](../images/vaulted-exit-atrium-concept-v3.png) · [Revision 2](../images/vaulted-exit-atrium-concept-v2.png) · [Original sketch](../images/vaulted-exit-atrium-concept.png).
+**Revision 5 (orientation correction):** keep the approved three separate pillar stakes, fallen column, pedestal and green floor. The top gate is now correctly labelled as the entrance from the Main Hallway; the bottom gate is the outside exit, unlocked on boss defeat. [Approved visual layout, revision 4](../images/vaulted-exit-atrium-concept-v4.png) · [Revision 3](../images/vaulted-exit-atrium-concept-v3.png) · [Revision 2](../images/vaulted-exit-atrium-concept-v2.png) · [Original sketch](../images/vaulted-exit-atrium-concept.png).
 
 The illustration is a concept reference, not a tile map or collision asset. Coordinates below are authoritative; drawn linework and apparent height are approximate. The pillar stakes are proposed goblin-installed fittings, not a new story decision. Existing [boss fight rules](bosses.md#fight) and scenes are unchanged.
 
@@ -19,8 +19,8 @@ Coordinates use the floor centre as `(0, 0)`, with positive x right and positive
 | Element | Placement / size | Purpose |
 |---|---|---|
 | Fighting floor | 920 × 402 px; x from −460 to 460, y from −201 to 201 | Retain the prototype's tuned combat footprint and straight boundaries |
-| Entrance gate | South wall, centre x = 0; approximately 160 px wide | Preserve the approved entrance and gate behind both hunters |
-| Exit gate and arch | North wall, centre x = 0; approximately 160 px wide | Preserve daylight and the destination beyond the closed gate |
+| Entrance gate | North wall, centre x = 0; approximately 160 px wide | Connect to the giant door in the Main Hallway corridor to the north |
+| Outside exit gate | South wall, centre x = 0; approximately 160 px wide | Lead outside; unlock when the boss is defeated |
 | Totem and low pedestal | (0, 0); octagonal top about 160 px across, height about 12 px; shallow apron about 240 px across | Give the boss a clear central base without creating an inaccessible altar or safe high ground |
 | Stake 1 | Lower east face of column A, near (−256, −70); point projects toward (−220, −70) | Upper-left impaling destination approached from the arena centre |
 | Stake 2 | Lower west face of column C, near (256, −70); point projects toward (220, −70) | Upper-right impaling destination approached from the arena centre |
@@ -34,7 +34,7 @@ The three standing columns have visible slender shafts, bases and capitals, appr
 
 Each standing column has exactly one horizontal point on its lower, centre-facing side, attached with a visible iron collar, bracket or binding. Place the point roughly at hunter waist height, about 24–32 px above the floor in the concept scale. The fittings look deliberately installed by the goblins, and hunters can approach them from the central arena without squeezing behind columns. These are three separate impaling objectives, not a shared rack or passive player-damage traps. Column B has no stake. Remove every old wall-rack and freestanding floor-stake location.
 
-Entry/exit orientation is a drawing convention. Connecting the atrium to the existing dungeon map is a separate task; this does not relocate the current exit or lever.
+**Connection and exit rule (Decided):** this is the next room south of the giant door in the Main Hallway corridor. Enter through the north/top gate and leave through the south/bottom gate to the outside. The outside gate unlocks when all three Totem heads have been killed or impaled, completing the fight, regardless of the kill/entrap mixture. No exit lever is required. Map integration remains deferred; the built map and its legacy lever are unchanged.
 
 ## Relationship to the fight
 
@@ -61,7 +61,7 @@ These are geometric and visual concept checks, not Godot collision tests or co-o
 
 ## Undecided and unchanged
 
-Boss formation/intro, exit unlocking, rewards and dungeon-map connection remain open. The pillar-mounted fittings remain Draft, but they must be three independently usable impaling locations rather than one shared rack interaction. Supporting multiple stake references is a future integration task; the current boss controller references one stake. Existing `ChiefRoom` nodes, the prototype and boss mechanics are unchanged.
+Boss formation/intro, rewards, the north entrance-gate behavior after victory and the exact outside scene/transition remain open. The room connection and the south exit gate unlocking on boss defeat are Decided. The pillar-mounted fittings remain Draft, but they must be three independently usable impaling locations rather than one shared rack interaction. Supporting multiple stake references is a future integration task; the current boss controller references one stake. Existing `ChiefRoom` nodes, the prototype and boss mechanics are unchanged.
 
 ## Image provenance
 
@@ -95,6 +95,24 @@ Make ONLY two text corrections in the lower-left LEGEND / NOTES of this concept 
 Replace the entire Pillar A legend line with exactly: "Pillar A: 48 x 48 px at (-280, -70)"
 Replace the entire Pillar B legend line with exactly: "Pillar B: 48 x 48 px at (280, 70)"
 Do not use the floor-relative values (180,131) or (740,271). All other illustration, object positions, colours, labels, dimensions, ceiling inset, title and notes must remain unchanged. This is strictly a legend-text correction.
+```
+
+</details>
+
+<details>
+<summary>Revision 5 orientation and exit-rule correction prompt (built-in ImageGen)</summary>
+
+```text
+Correct the approved Vaulted Exit Atrium concept sheet to reflect DECIDED room orientation and exit behavior. Preserve the room geometry, title/Draft label, four column locations (three standing and one fallen), three separate pillar-mounted stakes, central pedestal/Totem, grass patches, hunters, arrows, dimensions and ink/watercolor style. Do NOT mirror or rotate the room or move any pillars/stakes.
+1. TOP / NORTH GATE IS THE ENTRANCE FROM THE DUNGEON: replace the top label "Daylight / exit gate" with "Entrance from Main Hallway". The room is directly SOUTH of the giant door in the Main Hallway corridor. Keep the beautiful existing upper stone arch and gate exactly where they are, but replace jungle/outdoor scenery behind that TOP arch with a dim stone dungeon corridor continuing north. It must not show the outside jungle at the entrance. Subtle interior light is fine.
+2. BOTTOM / SOUTH GATE IS THE OUTSIDE EXIT: replace bottom label "Entrance gate" with "Outside exit". Keep the existing lower gate and 160 px dimension at the same position. Show a restrained hint of daylight and green outdoor vegetation just beyond the BOTTOM opening, not all over the floor. Preserve the room's roofed interior.
+3. REMOVE the obsolete bottom-left note "Map connection and exit unlock remain undecided." Replace it with these readable lines:
+"North entrance: Main Hallway's giant door"
+"South exit: outside"
+"Exit unlocks when the boss is defeated"
+Do not say that these facts are undecided. Do not add a lever or switch requirement.
+4. The ceiling inset can still show daylight beyond its distant arch: label its viewing direction "CEILING SECTION - LOOKING SOUTH TO OUTSIDE EXIT", while retaining the statement that the roof remains over the arena. This makes its daylight correspond to the bottom outside exit of the plan. Do not remove the vault or other ceiling/falling-rock explanations.
+All other labels and visual elements stay unchanged. This is a documentation-only correction, not implemented Godot gameplay.
 ```
 
 </details>
