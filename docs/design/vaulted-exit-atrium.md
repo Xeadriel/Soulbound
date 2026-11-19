@@ -4,7 +4,9 @@
 
 The final roofed chamber before the hunters leave the goblin jungle dungeon. Daylight and jungle are visible beyond the far exit arch. A substantial cracked stone vault remains over the combat floor, giving the falling boulders a visible architectural source. Roots and restrained goblin-carved masonry connect this room to the dungeon; it is an exit atrium rather than a throne or chief's hall.
 
-![Draft top-down arena sketch with vaulted ceiling section](../images/vaulted-exit-atrium-concept.png)
+![Revised Draft arena: three stakes, four pillars and a greener grass-and-tile floor](../images/vaulted-exit-atrium-concept-v2.png)
+
+**Revision 2:** retain the top daylight exit and bottom entrance, increase the layout to three stakes and four pillars, and make the floor greener with flush grass patches replacing roughly one-third of the tiles. [Previous sketch](../images/vaulted-exit-atrium-concept.png).
 
 The illustration is a concept reference, not a tile map or collision asset. The dimensions and coordinates below are authoritative; illustrated linework is approximate. [Boss fight rules](bosses.md#fight) remain unchanged.
 
@@ -18,38 +20,43 @@ Coordinates use the floor centre as `(0, 0)`, with positive x to the right and p
 | Entrance gate | South wall, centre x = 0; approximately 160 px wide | Admit both hunters; close when both enter |
 | Exit gate and arch | North wall, centre x = 0; approximately 160 px wide | Show daylight and the destination beyond the closed gate |
 | Severed Totem | (0, 0) | Clear central silhouette over a faint worn architectural ring |
-| Stake | (−380, 60) | Distinct silhouette with a broad, unobstructed approach |
+| Stake 1 | (−380, 60) | Original left-side impaling point, accessible via the west-side lane |
+| Stake 2 | (380, −60) | Right-side alternative, accessible via the east-side lane |
+| Stake 3 | (−150, 150) | Lower-left alternative with a direct central approach, away from the entrance axis |
 | Pillar A | (−280, −70); 48 × 48 px solid footprint | Limited projectile cover and an upper-left ricochet surface |
 | Pillar B | (280, 70); 48 × 48 px solid footprint | Limited projectile cover and a lower-right ricochet surface |
+| Pillar C | (280, −70); 48 × 48 px solid footprint | Matching upper-right cover and ricochet surface |
+| Pillar D | (−280, 70); 48 × 48 px solid footprint | Matching lower-left cover and ricochet surface |
 
 Entry at the bottom and exit at the top are drawing conventions. Connection to the existing dungeon map is a separate design/integration task; this does not relocate its current exit or lever.
 
 ## Relationship to the fight
 
-- **Chorus:** two diagonally separated pillars offer limited projectile cover and encourage partners to reposition.
+- **Chorus:** four edge pillars offer projectile cover and encourage partners to reposition.
 - **Spin:** a broad, quiet central floor keeps the sweeping lanes and counterattack opportunities legible.
 - **Stomp and boulders:** cracked vault ribs, damaged capitals and loose overhead masonry explain the rocks. Keep floor textures subdued so landing shadows remain clear.
 - **Shockwave:** the floor is continuous and flat. Pillars block projectiles, not the shockwave; there are no raised safe platforms.
-- **Roaming head:** simple boundary walls keep reflections readable, while the two pillars create additional deliberate bounce and speed-burst opportunities.
-- **Dragging and protection:** a broad route runs from the centre toward the stake below Pillar A, with space for the partner to intercept fire.
+- **Roaming head:** simple boundary walls keep reflections readable, while the four pillars create additional deliberate bounce and speed-burst opportunities.
+- **Dragging and protection:** the primary illustrated route runs directly from the centre toward Stake 3 below-left, with room for the partner to intercept fire. Side stakes give alternative destinations through the gaps between each pillar pair and the outer lanes.
 - **Grounded stun and reattachment:** no central structures obscure the lying stack, incoming heads or standing-up sequence.
 
-There are no new hazards, enemy waves, pits, water crossings or arena puzzles. Decoration is concentrated on perimeter masonry, with roots and loose rubble outside movement lanes. Do not draw decorative rubble as if it offers solid cover.
+There are no new hazards, enemy waves, pits, water crossings or arena puzzles. Masonry decoration, roots and loose rubble stay outside movement lanes. The floor itself is moss-green paving interspersed with irregular patches of low grass and earth where tiles are missing. Grass replaces roughly one-third of the paving and is flush with surviving tiles: no pits, raised islands, movement penalty or new collision is proposed. Keep central paving strips and gate approaches legible. Do not draw decorative rubble as if it offers solid cover.
 
 ## Space and readability checks
 
 - Each pillar leaves **107 px** behind it to the nearest north/south wall and **156 px** to the nearest side wall.
 - The pillars stand outside the central Stomp envelope: the nearest footprint edge is 256 px horizontally from the centre, beyond the 96 px landing range plus the 44 px landing-damage radius.
-- The centre-to-stake line passes below Pillar A. Its nearest clearance to the square pillar footprint is approximately **85 px**, keeping the dragging approach open.
+- The centre-to-Stake-3 line avoids all four pillar footprints. Side stakes can be approached through the gaps between pillar pairs and the outside lanes. The sketch also shows a route from Stake 3 around the south/west of Pillar D to Stake 1. The old curved route immediately below Pillar A would run through the new Pillar D and is superseded.
+- Each left/right pillar pair leaves **92 px** between their solid footprints across the central horizontal lane. This is a narrower passage than the previous two-pillar draft and needs actual carrying/co-op collision tests before integration.
 - The two 160 px gates and the pillar bypasses accommodate the hunters without forcing a single tight central choke point.
-- Muted grey-green stone, restrained olive moss and dark perimeter roots leave stronger contrast for hunters, the boss, the stake and attack effects.
+- Muted green stone, low grass patches, restrained olive moss and dark perimeter roots leave stronger contrast for hunters, the boss, the stake and attack effects.
 - The ceiling section inset shows the roof that is cut away only in the overhead drawing. Daylight comes through the exit, not an open combat ceiling.
 
 These are geometric concept checks, not collision tests or co-op playtesting. Implementing pillars later requires navigation obstacles and checks for rolling reflections, boulder placement, return-head paths and the actual camera framing.
 
 ## Undecided and unchanged
 
-The boss formation/intro, exit-unlocking sequence, rewards and dungeon-map connection remain open. This sketch proposes no kill-versus-entrap reward difference. The existing `ChiefRoom` node name and prototype are unchanged.
+The boss formation/intro, exit-unlocking sequence, rewards and dungeon-map connection remain open. This sketch proposes no kill-versus-entrap reward difference. The existing `ChiefRoom` node name and prototype are unchanged. Three usable stake locations will require later gameplay integration; the current boss controller still references one stake, and this sketch changes documentation only.
 
 ## Image provenance
 
@@ -83,6 +90,21 @@ Make ONLY two text corrections in the lower-left LEGEND / NOTES of this concept 
 Replace the entire Pillar A legend line with exactly: "Pillar A: 48 x 48 px at (-280, -70)"
 Replace the entire Pillar B legend line with exactly: "Pillar B: 48 x 48 px at (280, 70)"
 Do not use the floor-relative values (180,131) or (740,271). All other illustration, object positions, colours, labels, dimensions, ceiling inset, title and notes must remain unchanged. This is strictly a legend-text correction.
+```
+
+</details>
+
+<details>
+<summary>Revision 2 image-edit prompt (built-in ImageGen)</summary>
+
+```text
+Edit the referenced Vaulted Exit Atrium game-arena concept sheet. Preserve its hand-inked watercolor style, paper, overall composition, 920 x 402 room, upper DAYLIGHT EXIT ARCH AND GATE, lower ENTRANCE GATE, central three-headed Severed Totem, two hunters, substantial cracked vaulted roof and ceiling section. The top exit and bottom entrance are especially liked and must remain unchanged.
+Make exactly these three design revisions:
+1) THREE TOTAL IMPALING STAKES, not one: keep the existing stake at centre-origin (-380,60) on the left, add an equally recognizable stake at (380,-60) on the right, and a third at (-150,150), below-left of centre but well to the left of the entrance lane. All three stakes should have the same distinct pointed silhouette and modest size. Label them "Stake 1", "Stake 2", "Stake 3" with unobtrusive callouts. These are the only stakes on the main floor.
+2) FOUR TOTAL FREESTANDING SOLID PILLARS, not two: keep Pillar A upper-left (-280,-70) and Pillar B lower-right (280,70), add matching Pillar C upper-right (280,-70) and Pillar D lower-left (-280,70). Small 48 x 48 collision footprints; preserve an open centre and clear central entrance/exit axis. EXACTLY four columns on the MAIN OVERHEAD PLAN. Do not confuse wall pilasters or the separate section inset with floor columns. Label A B C D accurately.
+3) A visibly GREENER FLOOR: muted moss-green paving rather than predominantly grey, with approximately one-third of the tiles missing in irregular organic PATCHES OF LOW GRASS AND EARTH at the same walking level. Broad soft green grass patches interrupt the stone grid, particularly between perimeter and centre and near the sides. Keep surviving paving strips legible through the centre and from the entrance toward the exit. Missing tiles are FLUSH grass, NOT pits, craters or raised islands. Grass must remain short and low contrast so projectiles and landing shadows remain readable. No new rocks, shrubs, trees or solid floor clutter. Retain the roof: no open-air conversion. Add matching small grass patches on the FLOOR in the ceiling section inset; leave its stone vault intact.
+Revise blue "Drag route" annotation to use a broad route from boss to Stake 3 below-left, avoiding all pillars and avoiding the bottom gate lane. A short secondary route can pass between the left pillar pair toward Stake 1, but do not draw it through a column. Keep one restrained ricochet example at the right wall.
+Update lower-left legend succinctly to list "3 stakes / 4 pillars"; "Grass replaces missing tiles - flat, walkable"; "Pillars block projectiles, not shockwaves". Remove obsolete single-stake or two-pillar notes. Keep DRAFT status, dimension labels, ceiling explanation and note that map connection/exit unlocking are undecided. Coordinates always use room centre (0,0), x right, y down. Do not invent new mechanics; this is a revised Draft environment sketch, not implemented gameplay.
 ```
 
 </details>
