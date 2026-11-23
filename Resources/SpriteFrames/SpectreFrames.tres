@@ -1,0 +1,77 @@
+[gd_resource type="SpriteFrames" load_steps=14 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/DeathWorld/Spectre.svg" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="idle0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="idle1"]
+atlas = ExtResource("sheet")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="run0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="run1"]
+atlas = ExtResource("sheet")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="prepare0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="prepare1"]
+atlas = ExtResource("sheet")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="charge0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="charge1"]
+atlas = ExtResource("sheet")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="recover0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="recover1"]
+atlas = ExtResource("sheet")
+region = Rect2(64, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="stunned0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="stunned1"]
+atlas = ExtResource("sheet")
+region = Rect2(64, 320, 64, 64)
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("idle0")}, {"duration": 1.0, "texture": SubResource("idle1")}], "loop": true, "name": &"idleFront", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("idle0")}, {"duration": 1.0, "texture": SubResource("idle1")}], "loop": true, "name": &"idleBack", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("idle0")}, {"duration": 1.0, "texture": SubResource("idle1")}], "loop": true, "name": &"idleLeft", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("idle0")}, {"duration": 1.0, "texture": SubResource("idle1")}], "loop": true, "name": &"idleRight", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("run0")}, {"duration": 1.0, "texture": SubResource("run1")}], "loop": true, "name": &"runFront", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("run0")}, {"duration": 1.0, "texture": SubResource("run1")}], "loop": true, "name": &"runBack", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("run0")}, {"duration": 1.0, "texture": SubResource("run1")}], "loop": true, "name": &"runLeft", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("run0")}, {"duration": 1.0, "texture": SubResource("run1")}], "loop": true, "name": &"runRight", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("prepare0")}, {"duration": 1.0, "texture": SubResource("prepare1")}], "loop": false, "name": &"prepareFront", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("prepare0")}, {"duration": 1.0, "texture": SubResource("prepare1")}], "loop": false, "name": &"prepareBack", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("prepare0")}, {"duration": 1.0, "texture": SubResource("prepare1")}], "loop": false, "name": &"prepareLeft", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("prepare0")}, {"duration": 1.0, "texture": SubResource("prepare1")}], "loop": false, "name": &"prepareRight", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("charge0")}, {"duration": 1.0, "texture": SubResource("charge1")}], "loop": false, "name": &"chargeFront", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("charge0")}, {"duration": 1.0, "texture": SubResource("charge1")}], "loop": false, "name": &"chargeBack", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("charge0")}, {"duration": 1.0, "texture": SubResource("charge1")}], "loop": false, "name": &"chargeLeft", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("charge0")}, {"duration": 1.0, "texture": SubResource("charge1")}], "loop": false, "name": &"chargeRight", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("recover0")}, {"duration": 1.0, "texture": SubResource("recover1")}], "loop": false, "name": &"recoverFront", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("recover0")}, {"duration": 1.0, "texture": SubResource("recover1")}], "loop": false, "name": &"recoverBack", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("recover0")}, {"duration": 1.0, "texture": SubResource("recover1")}], "loop": false, "name": &"recoverLeft", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("recover0")}, {"duration": 1.0, "texture": SubResource("recover1")}], "loop": false, "name": &"recoverRight", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("stunned0")}, {"duration": 1.0, "texture": SubResource("stunned1")}], "loop": true, "name": &"stunnedFront", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("stunned0")}, {"duration": 1.0, "texture": SubResource("stunned1")}], "loop": true, "name": &"stunnedBack", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("stunned0")}, {"duration": 1.0, "texture": SubResource("stunned1")}], "loop": true, "name": &"stunnedLeft", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("stunned0")}, {"duration": 1.0, "texture": SubResource("stunned1")}], "loop": true, "name": &"stunnedRight", "speed": 4.0}]

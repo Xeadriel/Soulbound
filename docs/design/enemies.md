@@ -2,7 +2,7 @@
 
 Bosses are in [bosses.md](bosses.md).
 
-**Death-world monsters (Decided):** soul-like shadows, darkness, ghosts, spectres and similar incorporeal beings, rather than physical undead such as skeletons or zombies. Specific types and attacks remain Open. See [death-world design](death-world.md#monsters).
+**Death-world monsters (Decided):** soul-like shadows, darkness, ghosts, spectres and similar incorporeal beings, rather than physical undead such as skeletons or zombies. The standalone prototype includes `GraspingShadow` (stacking slows, then immobilization and damage) and `DashingSpectre` (a warned, committed charge). Shadow core rules are Decided; initial tuning and the spectre are Draft for playtest. See [death-world design](death-world.md#first-visit-combat-prototype) for behavior and how to play.
 
 ## Overview (built)
 

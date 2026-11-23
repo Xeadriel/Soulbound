@@ -30,7 +30,7 @@ Undecided things from all docs, in one place. When one gets decided, update the 
 - Who is the quest NPC, and what quests and optional rewards does he offer?
 - What happens on a later visit if the previous quest is unfinished, and how are quests completed and rewards claimed?
 - Does the realm's completion stage affect which quests are available?
-- What specific monsters and encounters inhabit the realm?
+- Which further monsters and encounters inhabit later stages, and how should the first combat prototype's Draft tuning change after playtesting? The shadow's stacking grab rules are Decided; see [prototype](design/death-world.md#first-visit-combat-prototype).
 
 See [death-world design](design/death-world.md#open-questions). Skipping content by avoiding the chalice and the optional nature of the quests are intentional, Decided behavior.
 

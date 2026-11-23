@@ -23,10 +23,25 @@ var partner : Player = null
 ## Playtest arenas can prevent death while preserving damage reactions.
 var canDie: bool = true
 
+## Signals attached enemies to release before an encounter is frozen or removed.
+signal grabsReleased
+
+const MAX_GRABS := 3
+const GRAB_SPEEDS := [1.0, 0.7, 0.4, 0.0]
+var _grabbers: Array[Node2D] = [null, null, null]
+var _grabDamageTime := 0.0
+
+## Movement is scaled once, after the active state has supplied its intended velocity.
+var grabMovementMultiplier: float:
+	get:
+		return GRAB_SPEEDS[getGrabCount()]
+
 @onready var blockMarkerPivot : Node2D = $BlockMarkerPivot
 @onready var shieldMarkerPivot : Node2D = $ShieldMarkerPivot
 
 func _ready() -> void:
+	# State physics must supply this tick's velocity before the body moves.
+	$StateMachine.process_physics_priority = process_physics_priority - 1
 	assert(inputProfile != null, "inputProfile should not be null")
 	set_collision_layer_value(PhysicsLayers.PLAYER_PRESENCE, true)
 	assert(whipAttackSpawner != null, "WhipAttackSpawner should not be null" )
@@ -38,7 +53,16 @@ func _ready() -> void:
 			partner = other
 
 func _physics_process(delta: float) -> void:
-	super._physics_process(delta)
+	_updateGrabDamage(delta)
+	var multiplier := grabMovementMultiplier
+	if multiplier == 1.0:
+		super._physics_process(delta)
+	else:
+		var intendedVelocity := velocity
+		velocity *= multiplier
+		super._physics_process(delta)
+		# Preserve collision sliding without feeding reduced speed back into dash/idle.
+		velocity = velocity / multiplier if multiplier > 0.0 else intendedVelocity
 	tryUseChalice()
 	# markers follow facing, not the attack pivot, which keeps turning while blocking
 	blockMarkerPivot.visible = isBlocking
@@ -48,7 +72,53 @@ func _physics_process(delta: float) -> void:
 		shieldMarkerPivot.rotation = Facing.toAngle(partner.facing)
 
 func _onDied() -> void:
+	releaseGrabs()
 	EventBus.playerDied.emit(playerIndex)
+
+## Reserves a visible attachment slot; -1 means full, dead or currently dashing.
+func registerGrab(grabber: Node2D) -> int:
+	if hp <= 0 or not get_collision_layer_value(PhysicsLayers.PLAYER):
+		return -1
+	for i in MAX_GRABS:
+		if _grabbers[i] == grabber:
+			return i
+	for i in MAX_GRABS:
+		if not is_instance_valid(_grabbers[i]):
+			_grabbers[i] = grabber
+			return i
+	return -1
+
+## Releases only this source, preserving the other shadows' attachment slots.
+func unregisterGrab(grabber: Node2D) -> void:
+	for i in MAX_GRABS:
+		if _grabbers[i] == grabber:
+			_grabbers[i] = null
+	if getGrabCount() < MAX_GRABS:
+		_grabDamageTime = 0.0
+
+## Ignore enemies queued for removal so their slow ends in the same frame as death.
+func getGrabCount() -> int:
+	var count := 0
+	for grabber in _grabbers:
+		if is_instance_valid(grabber) and not grabber.is_queued_for_deletion():
+			count += 1
+	return count
+
+## Encounter controllers call this before stopping processing, so no status survives.
+func releaseGrabs() -> void:
+	grabsReleased.emit()
+	_grabbers.assign([null, null, null])
+	_grabDamageTime = 0.0
+
+func _updateGrabDamage(delta: float) -> void:
+	if getGrabCount() < MAX_GRABS or hp <= 0:
+		_grabDamageTime = 0.0
+		return
+	_grabDamageTime += delta
+	while _grabDamageTime >= 2.0 and hp > 0 and getGrabCount() == MAX_GRABS:
+		_grabDamageTime -= 2.0
+		# No directional source: surrounding shadows cannot be blocked.
+		takeDamage(1)
 
 func registerChaliceTarget(target: PropertyChaliceTarget) -> void:
 	if not _chaliceTargets.has(target):
@@ -82,6 +152,8 @@ func canQuickSlotItemBeUsed(index : GlobalConstants.QuickSlotIndices) -> bool:
 	return GlobalStates.session.getItemCount(getQuickSlotItemID(index)) >= 1
 
 func takeDamage(amount: int, source: Node2D = null) -> void:
+	if hp <= 0:
+		return
 	if source != null and _blocksHitFrom(source):
 		return
 	hp = clamp(hp - amount, 0 if canDie else 1, maxHp)

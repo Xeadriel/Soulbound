@@ -1,0 +1,53 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/DeathWorld/GraspingShadow.gd" id="enemy"]
+[ext_resource type="SpriteFrames" path="res://Resources/SpriteFrames/ShadowFrames.tres" id="frames"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StateMachine.gd" id="machine"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/StateStunned.gd" id="stunned"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/DeathWorld/StateShadowPursue.gd" id="StatePursue"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/DeathWorld/StateShadowReach.gd" id="StateReach"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/DeathWorld/StateShadowAttached.gd" id="StateAttached"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/DeathWorld/StateSpiritRecovery.gd" id="StateRecovery"]
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 12.0
+
+[node name="GraspingShadow" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 8
+motion_mode = 1
+script = ExtResource("enemy")
+maxHp = 1
+separationSpeed = 12.0
+separationRadius = 30.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("frames")
+animation = &"idleFront"
+autoplay = "idleFront"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("currentState")]
+script = ExtResource("machine")
+currentState = NodePath("StatePursue")
+
+[node name="StatePursue" type="Node" parent="StateMachine"]
+script = ExtResource("StatePursue")
+
+[node name="StateReach" type="Node" parent="StateMachine"]
+script = ExtResource("StateReach")
+
+[node name="StateAttached" type="Node" parent="StateMachine"]
+script = ExtResource("StateAttached")
+
+[node name="StateRecovery" type="Node" parent="StateMachine"]
+script = ExtResource("StateRecovery")
+duration = 0.8
+
+[node name="StateStunned" type="Node" parent="StateMachine"]
+script = ExtResource("stunned")
+
+[node name="StateIdle" type="Node" parent="StateMachine"]
+script = ExtResource("StatePursue")
