@@ -5,7 +5,7 @@
 [ext_resource type="SpriteFrames" uid="uid://dj6r7p5b3cmqm" path="res://Resources/SpriteFrames/SeveredTotemFrames.tres" id="frames"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/TotemHead.tscn" id="head"]
 [ext_resource type="Script" uid="uid://cah0f0iky15bp" path="res://Scripts/StateMachine/StatesEnemy/StateEnemy.gd" id="inactive"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateReattach.gd" id="Reattach"]
+[ext_resource type="Script" uid="uid://x8c71hi6idq3" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateReattach.gd" id="Reattach"]
 [ext_resource type="Script" uid="uid://dkva43200vcwy" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRecoil.gd" id="Recoil"]
 [ext_resource type="Script" uid="uid://hufy68v2axs4" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRecovery.gd" id="Recovery"]
 [ext_resource type="Script" uid="uid://cme8ntw8mykdj" path="res://Scripts/StateMachine/StatesEnemy/SeveredTotem/StateRoll.gd" id="Roll"]
