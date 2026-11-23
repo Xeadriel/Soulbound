@@ -2,6 +2,8 @@
 
 Bosses are in [bosses.md](bosses.md).
 
+**Death-world monsters (Decided):** soul-like shadows, darkness, ghosts, spectres and similar incorporeal beings, rather than physical undead such as skeletons or zombies. Specific types and attacks remain Open. See [death-world design](death-world.md#monsters).
+
 ## Overview (built)
 
 Values from the enemy scenes in `Scenes/Enemies/`. Rooms in the map can override them (for example, most wizards in the first dungeon have `atkRange = 500`).

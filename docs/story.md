@@ -92,6 +92,14 @@ How Ideas A and B fit together is still open (see [open-questions.md](open-quest
 - **The more bosses the players permanently kill, the more powerful the underworld becomes**, and so does the last boss fight if they don't side with the god at the end.
 - Gameplay use: dying sends the players to the underworld, and fighting their way out revives them. The tutorial should show this by having the players die (see [design/items.md](design/items.md#chalice-of-death)).
 
+### Death-world progression
+
+**Status:** Decided (the surrounding death-god lore remains Draft)
+
+The death world starts as a barren, empty wasteland. Each use of the chalice option in the real world makes it more complete. Avoiding those uses intentionally means missing the completion stages and their content. A male NPC offers one optional quest when spoken to on each visit reached by dying; quests are completed only in the real world and always reward optional items or power-ups. Death-world monsters are soul-like shadows, darkness, ghosts or spectres, rather than physical undead such as skeletons or zombies.
+
+See [death-world design](design/death-world.md) for the decisions, built status and remaining questions. These decisions do not settle the ending structure or the death/escape/revival rules.
+
 ## Ending ideas
 
 **Status:** Idea.

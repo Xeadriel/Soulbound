@@ -21,7 +21,18 @@ Undecided things from all docs, in one place. When one gets decided, update the 
 
 - Player 2's projectiles vs. player 1: no collision, collision without damage, or collision with damage? Needs playtesting. ([players.md](design/players.md#friendly-fire))
 - Blocking is held in the game, but the design says "block only via timing". Keep the held block, or add the timed / quick-time block idea? ([players.md](design/players.md#combat-mechanic-idea-timed-block))
-- Player death: how dying, the underworld and reviving work, and the scripted tutorial death. ([items.md](design/items.md#chalice-of-death))
+- Player death: how dying, co-op travel, escape, reviving and failure within the death world work, and the scripted tutorial death. The realm's completion, optional quest loop and monster direction are Decided; see [death-world design](design/death-world.md).
+
+## Death world
+
+- What appears at each completion stage, and how does each chalice use advance it? How do multiple uses within one boss encounter count?
+- How do completion stages affect encounters and difficulty?
+- Who is the quest NPC, and what quests and optional rewards does he offer?
+- What happens on a later visit if the previous quest is unfinished, and how are quests completed and rewards claimed?
+- Does the realm's completion stage affect which quests are available?
+- What specific monsters and encounters inhabit the realm?
+
+See [death-world design](design/death-world.md#open-questions). Skipping content by avoiding the chalice and the optional nature of the quests are intentional, Decided behavior.
 
 ## Enemies and bosses
 
