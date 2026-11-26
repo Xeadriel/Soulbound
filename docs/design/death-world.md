@@ -2,16 +2,17 @@
 
 The realm the players visit when they die. The existing death-god and escape-to-revive lore is in [story.md](../story.md#the-blood-chalice-and-the-death-god); that broader lore remains Draft. The decisions below establish the realm's progression, optional quests and monster direction.
 
-## Starting state and completion
+## Spawn depth and enemy progression
 
 **Status:** Decided
 
 - The death world is the **humongous, enclosed temple of the death god**. Players spawn inside it. This supersedes the earlier open-wasteland setting: initial emptiness now means sparse, quiet temple interiors.
-- Only a couple of rooms are open at first. The temple is relevant throughout the whole game and must be much larger than the jungle dungeon, mixing large enclosed halls and small rooms with space for future obstacles.
-- Every time the players use the chalice option in the real world, more temple rooms unlock, step by step. This refers to choosing to use the chalice, not merely visiting the death world by dying. Exact unlock groups and thresholds remain Open.
-- The [temple sketch](death-temple.md) proposes architecture, a three-room starting area and wing/obstacle ideas. Those details remain Draft; this design update does not modify a Godot scene.
-- If the players avoid the chalice whenever they have the option, they skip this gradual completion and the content it would reveal. This loss of content is intentional game design; players are allowed to miss it.
-- This builds on the existing Draft that feeding the chalice strengthens the death god and the underworld. The exact completion stages and their relationship to combat difficulty remain Open.
+- The temple is **linear, with one fixed exit**. It is relevant throughout the whole game and much larger than the jungle dungeon, mixing large enclosed halls and small rooms with space for obstacles.
+- **Each successive death places the players deeper inside the temple.** The first death starts near the exit with only a few rooms to traverse. Players must fight their way back through the earlier rooms to reach the same exit.
+- On the **fifth death**, the escape route includes all rooms visited on the previous four deaths, plus the newly encountered deeper section. Repeating earlier rooms is intentional; shortcuts must not bypass those required rooms.
+- **Chalice use affects enemies only:** each use of the chalice option in the real world makes death-world enemies more powerful and introduces new, harder types as progression advances. It does not unlock rooms, expand the temple or alter its architecture. Exact scaling and enemy-tier thresholds remain Open.
+- Death count determines spawn depth and route length; chalice use determines enemy power and roster. Avoiding the chalice does not skip temple rooms. The older chalice-gated room/content rule is superseded.
+- The [linear temple sketch](death-temple.md) illustrates this sequence and proposes architecture and obstacles. The art's room counts, NPC placement and architectural details remain Draft; this update does not modify a Godot scene.
 
 ## Quest NPC and optional progression
 
@@ -23,7 +24,7 @@ The realm the players visit when they die. The existing death-god and escape-to-
 - Rewards are always optional items or power-ups. Neither the quests nor their rewards are required to progress through or finish the game.
 - Players can ignore the NPC and this progression if they want to.
 
-The NPC's identity, quest objectives, individual rewards, and completion/turn-in rules remain Open. Whether quest availability depends on the realm's completion stage is also Open.
+The NPC's identity, quest objectives, individual rewards, and completion/turn-in rules remain Open. Whether quest availability depends on death count or chalice-driven enemy progression is also Open.
 
 ## Monsters
 
@@ -37,7 +38,7 @@ The first prototype's two types are described below. Further types and later enc
 
 **Status:** Draft for playtest, except the shadow rules marked Decided below.
 
-Open [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn) in Godot and press **F6**. This is a standalone, temporary scene retained for iteration. It does not replace the main scene or implement dungeon death travel, revival, the NPC, quests or chalice-driven expansion. Repeated deaths/restarts do not enlarge the realm; its documented completion trigger remains real-world chalice use.
+Open [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn) in Godot and press **F6**. This is a standalone, temporary scene retained for enemy iteration. It does not replace the main scene or implement dungeon death travel, revival, the NPC, quests, death-count spawn depth or chalice-driven enemy scaling. Its fixed clearing and always-open return light are earlier prototype behavior, not the full linear temple escape design.
 
 ### Layout and objective
 
@@ -70,17 +71,19 @@ Both enemies use reusable `Enemy` scenes/state machines and SVG placeholder shee
 **Built:** Standalone combat prototype only; the current supporting code is noted below.
 
 - [Player.gd](../../Scripts/Players/Player.gd) implements shadow attachment slots, movement scaling and periodic grab damage. It emits `EventBus.playerDied`, but there is no listener implementing dungeon-to-death-world travel or revival.
-- [GameSession.gd](../../Scripts/Session/GameSession.gd) records completed boss kill/entrap outcomes in `chaliceChoices`. It does not yet track individual chalice uses, death-world completion stages or NPC quests.
-- The standalone first-visit environment, escape objective and both prototype enemies are implemented in [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn). The NPC, quests, completion stages and full death/revival loop are not implemented.
+- [GameSession.gd](../../Scripts/Session/GameSession.gd) records completed boss kill/entrap outcomes in `chaliceChoices`. It does not yet track individual chalice uses, death-count spawn depth, enemy tiers or NPC quests.
+- The standalone first-visit environment, escape objective and both prototype enemies are implemented in [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn). The linear temple, NPC, quests, depth progression, enemy scaling and full death/revival loop are not implemented.
 
 ## Open questions
 
 **Status:** Open
 
-- What appears at each completion stage, and how does each chalice use advance it? How do multiple chalice uses within one boss encounter count?
-- How do completion stages affect encounters and difficulty?
+- How many rooms or room groups does each death add before the earlier escape route? What is the maximum supported depth, and what happens after reaching it?
+- Which co-op death events advance the shared depth counter? Do defeats inside the death world count, and how are simultaneous player deaths handled?
+- How do enemies and encounter states reset between visits, and which individual rooms require combat completion before proceeding?
+- Which enemy attributes scale with chalice use, and which harder types appear at each tier? How do multiple chalice uses within one boss encounter count?
 - Who is the NPC, and what quests and optional rewards does he offer?
 - What happens on a later visit if the previous quest is unfinished, and how are quests completed and rewards claimed?
-- Does the realm's completion stage affect which quests are available?
+- Do death count or chalice-driven enemy tiers affect which quests are available?
 - Which further monsters and encounters inhabit later stages, and how should the first prototype's Draft tuning change after playtesting?
-- How do death, co-op travel, escape, revival and failure within the death world work? The scripted tutorial death also remains Open.
+- What are the remaining co-op travel, revival and death-world failure rules? Deeper spawns, fighting back through all earlier rooms and one fixed exit are Decided. The scripted tutorial death also remains Open.

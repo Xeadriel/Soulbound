@@ -21,18 +21,20 @@ Undecided things from all docs, in one place. When one gets decided, update the 
 
 - Player 2's projectiles vs. player 1: no collision, collision without damage, or collision with damage? Needs playtesting. ([players.md](design/players.md#friendly-fire))
 - Blocking is held in the game, but the design says "block only via timing". Keep the held block, or add the timed / quick-time block idea? ([players.md](design/players.md#combat-mechanic-idea-timed-block))
-- Player death: how dying, co-op travel, escape, reviving and failure within the death world work, and the scripted tutorial death. The realm's completion, optional quest loop and monster direction are Decided; see [death-world design](design/death-world.md).
+- Player death: remaining co-op travel, revival, death-world failure and scripted tutorial death rules. Deeper spawns on successive deaths, fighting through earlier rooms to one fixed exit, chalice-driven enemy scaling, optional quests and spirit-like monsters are Decided; see [death-world design](design/death-world.md).
 
 ## Death world
 
-- Which temple room clusters open at each completion stage, and how does each chalice use advance it? How do multiple uses within one boss encounter count? The enclosed temple setting and small initially accessible section are Decided; the [layout sketch](design/death-temple.md) is Draft.
-- How do completion stages affect encounters and difficulty?
+- How many rooms or groups does each death add to the return route? What is the maximum supported depth, and what happens after it? The linear route, deeper spawns and required traversal of all earlier rooms are Decided; the [layout sketch](design/death-temple.md) has Draft architecture.
+- Which co-op death events advance depth, including simultaneous deaths and defeats inside the death world?
+- Which enemy attributes scale with chalice use, and which harder types appear at each tier? How do multiple uses within one boss encounter count?
+- How do enemies and encounter states reset between visits, and which individual rooms require combat completion before proceeding?
 - Who is the quest NPC, and what quests and optional rewards does he offer?
 - What happens on a later visit if the previous quest is unfinished, and how are quests completed and rewards claimed?
-- Does the realm's completion stage affect which quests are available?
+- Do death count or chalice-driven enemy tiers affect which quests are available?
 - Which further monsters and encounters inhabit later stages, and how should the first combat prototype's Draft tuning change after playtesting? The shadow's stacking grab rules are Decided; see [prototype](design/death-world.md#first-visit-combat-prototype).
 
-See [death-world design](design/death-world.md#open-questions). Skipping content by avoiding the chalice and the optional nature of the quests are intentional, Decided behavior.
+See [death-world design](design/death-world.md#open-questions). Chalice use affects enemies only; the earlier architectural content-skipping rule is superseded. Quests and their rewards remain optional.
 
 ## Enemies and bosses
 

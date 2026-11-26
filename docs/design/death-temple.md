@@ -1,116 +1,146 @@
-# Temple of the death god — layout concept
+# Temple of the death god — linear ascent concept
 
-**Status:** Draft architecture and gameplay proposals, except the setting decisions below.
+**Status:** Decided progression rules; Draft architecture, room counts and encounter placement.
 
-![Death-god temple concept: three starting rooms within an immense sealed temple](../images/death-temple-concept.png)
+![Linear death temple: deeper spawns return through all earlier rooms to one fixed exit](../images/death-temple-linear-concept.png)
 
-## Setting decisions
+## Current design decisions
 
 **Status:** Decided
 
 - The death world is an enormous enclosed temple of the death god, relevant throughout the campaign and much larger than the jungle dungeon. Players spawn inside it.
-- Only a couple of rooms are accessible at the start. Using the chalice when offered the option in the real world unlocks additional temple rooms step by step. Dying alone does not advance this progression.
-- This replaces the former open-wasteland concept. Sparse, empty temple interiors preserve the initial barrenness.
-- Avoiding the chalice intentionally misses the gated content. Optional NPC quests and rewards remain as described in [death-world.md](death-world.md).
-- This deliverable is a sketch and documentation; no Godot scene changes are part of it.
+- The temple has a **linear route to one fixed exit**. Its sequence may bend, ascend stairs and alternate huge halls with small chambers, but it must preserve the same ordered return route.
+- **Each successive death places the players deeper inside the temple.** The first death starts near the exit with only a few rooms to traverse. Subsequent visits add earlier, deeper sections to the escape journey.
+- The fifth death starts deep enough that the players must fight through **all rooms visited on the previous four deaths**, as well as the newly encountered deeper section.
+- **Chalice use changes enemies only:** using the chalice in the real world makes death-world enemies more powerful and introduces new, harder enemy types. It does not unlock rooms, expand the temple or change its architecture.
+- Death count increases spawn depth and return-route length; it does not independently increase enemy power. Chalice progression changes enemy strength and roster, not spawn depth.
+- This replaces both the open-wasteland concept and the later chalice-gated branching temple. No shortcut may bypass earlier rooms required by the deeper escape journey.
+- The existing optional NPC quests and rewards remain as described in [death-world.md](death-world.md). The full quest system and exact death/return rules remain unimplemented.
+- This deliverable is artwork and documentation only. It does not change Godot scenes or scripts.
 
-## Scale and structure
+## Repeated escape route
 
-**Status:** Draft
+**Status:** Decided sequence; letters are illustrative room groups, not individual rooms.
 
-The current jungle map has **18 room nodes directly under `2DObjects/Rooms`**. Use **90–120 temple rooms across a main level, upper galleries and deep sanctums** as a provisional scope target, roughly five to seven times that room count. Several truly vast enclosed halls would make the floor-area difference greater. This is a sketch target, not a finalized room budget or a requirement for that many unique encounters.
+| Death | Route to the fixed exit |
+|---|---|
+| First | A → exit |
+| Second | B → A → exit |
+| Third | C → B → A → exit |
+| Fourth | D → C → B → A → exit |
+| Fifth | E → D → C → B → A → exit |
 
-Organize the temple around one monumental central nave and six branching wings. Mix a few enormous clear floor plates with medium halls, small chapels, galleries and connecting rooms. Closed monumental gates, upper openings and a consistent architectural language convey a single immense building. All halls are roofed; the sketch removes roofs only to show the interior.
+Each earlier group remains part of every deeper return route. A includes every room crossed on the first escape; B is the extra section preceding A on the second, and so on. Traversing the previous rooms again is an intended part of the design.
 
-The image is schematic, not a tile plan. Stairs and smaller level insets communicate future depth, not finalized connections. Do not derive room counts, collision sizes, exact doorway geometry or unlock thresholds from individual drawn symbols.
+The fifth death is an example, not the maximum depth. The full temple extends beyond the excerpt shown in the sketch. The room increment per death, maximum supported depth and handling of deaths inside the death world remain Open.
 
-## First visit
-
-**Status:** Draft
-
-Only the three gold rooms in the sketch are traversable:
-
-1. **Awakening:** a small, sparse chamber where both sisters appear inside the temple.
-2. **Threshold Hall:** a modest, open encounter space with clear routes for two players. A huge sealed arch reveals the scale of the central nave beyond it.
-3. **Quiet Sanctuary:** a small protected chamber proposed for the existing male quest NPC and a return aperture. Talking and accepting an optional real-world quest are separate from escaping.
-
-Keep this initial route short and legible. The huge nave is a future destination, not the first playable arena. Initial rooms need only restrained sacred stonework, perimeter supports and a few empty fixtures; detailed furnishing can wait.
-
-Keep a short return route near the arrival section as the temple grows. New wings offer optional exploration rather than forcing players through the entire unlocked temple after every death. This is a new recommendation, not a settled death/escape rule.
-
-## Wing ideas
-
-**Status:** Idea (new proposals)
-
-| Wing | Spatial identity | Obstacle and encounter opportunities |
-|---|---|---|
-| Hall of Veils | One vast vaulted hall and its side galleries | Perimeter columns and optional low plinth groups create broad loops. Shadows spread around cover; keep fabrics decorative so they do not hide attack warnings. |
-| Gallery of Echoes | Small linked chambers, niches and gallery loops | Offset fixtures create alternating flank routes and short pauses between pressure areas. Several doorways keep co-op movement fluid. |
-| Hall of Still Waters | Broad enclosed ceremonial hall with indoor basins | Clearly bounded basins and dry paving divide optional routes. Keep wide crossings; whether water has any gameplay effect is undecided. |
-| Processional Halls | Long enclosed naves connected by transverse passages | Spectre charge lanes with visible preparation and generous side refuges. Offset columns break sight lines without creating unavoidable grab-and-charge traps. |
-| Chapels of Names | Many intimate shrine rooms branching from looped galleries | Small optional encounters and exploration spaces. Low plinths create compact flanking paths; no settled quest objectives or rewards yet. |
-| Inner Sanctum | An immense distant sacred chamber with layered vestibules | A major late reveal and a contrasting open arena floor. Its contents, narrative role and any boss association remain undecided. |
-
-Wing names describe functions and atmosphere, not new settled lore. Keep monsters soul-like: darkness, shadows, ghosts and spectres.
-
-## Obstacles without losing openness
+## Scale and architectural rhythm
 
 **Status:** Draft
 
-Treat the dashed marks in the sketch as **possible obstacle placements**, not objects already placed or promises of movable-object mechanics. Each room should support a clear floor version before optional fixtures are added.
+The jungle map currently has **18 room nodes directly under `2DObjects/Rooms`**. Retain **90–120 rooms across the temple** as a provisional scale exploration, roughly five to seven times that room count, with much larger floor areas in its monumental halls. This is not a settled production budget, number of deaths or maximum-depth rule.
 
-- **Large halls:** put larger groups near edges or in separated islands, leaving a broad central path and at least two generous bypasses.
-- **Medium rooms:** use two or three offset supports or low plinth groups to produce a loop and a diagonal route.
-- **Small chapels:** use one offset fixture or a small edge cluster; maintain room to pass the partner and turn toward attached shadows.
-- **Charge encounters:** telegraphs must remain readable across the whole dangerous lane. Give players a reachable refuge or a way to block; do not combine a tight forced doorway with unavoidable immobilization.
-- **Shadow encounters:** keep rescue access around both players. Avoid pockets that let three attached shadows occupy inaccessible sides of a victim.
-- Fixed columns, low ritual plinths, short partitions and broken stone fixtures are potential obstacle families. Collision, destructibility and movement rules are not decided by the sketch.
+Use one long procession of connected indoor spaces, folded across terraces or levels to keep the building compact enough to understand. A staircase changes elevation without changing the linear sequence. Every inter-room connection must preserve that sequence. Do not reinterpret the folded drawing as optional wings, parallel paths, a hub or multiple exits.
 
-## Chalice progression
+Alternate expansive enclosed halls with smaller transition rooms. Architectural themes can appear one after another along the procession:
 
-**Status:** Draft grouping; the chalice trigger itself is Decided
+| Theme | Room and obstacle idea |
+|---|---|
+| Threshold chambers | Small sparse spawn/transition spaces with clear onward doors. |
+| Hall of Veils | A huge hall with perimeter supports and separated optional low-plinth groups; shadows can approach around cover. |
+| Processional halls | Long spectre charge lanes with lateral refuge space inside the same room. |
+| Chapels of Names | Compact chambers with one offset fixture and enough room to pass the partner. |
+| Hall of Still Waters | A broad enclosed ceremonial hall with bounded basins and generous dry walking space. |
+| Deep sanctums | Monumental later/deeper rooms contrasting with intimate vestibules; no boss or ending role is decided. |
 
-One chalice advancement can open a **cluster of rooms** behind a major seal. It need not open just one individual door. This allows a campaign-sized temple without requiring 90–120 separate chalice opportunities.
+These are new spatial proposals, not independent branches. Halls should look humongous without being uniformly filled with clutter. The first few rooms can remain sparse even though the complete building already exists.
 
-The diagram shows conceptual early, intermediate and late access, not an agreed unlock order. Work out the thresholds after the campaign's chalice opportunities are known. Later cross-passages and stairs should reconnect wings to familiar routes and reduce repeated walking.
-
-New proposal: as access expands, the god's power can also complete decorative reliefs, awaken muted lights and restore previously inert ceremonial fixtures. The temple becomes more complete as well as more accessible. The exact changes and difficulty scaling remain Open.
-
-## Production notes
+## Obstacles and combat
 
 **Status:** Draft
 
-Reuse architectural families across wings: wall bays, doors, supports, floor patterns and shrine fixtures, with changes in room proportions and landmark motifs. Plan the whole temple now, then detail room clusters as the campaign needs them. A room-count target does not require every room to become a combat arena.
+Dashed marks show possible obstacle placements, not objects already committed or promises of movable-object mechanics.
 
-The existing standalone combat prototype is an earlier experiment, not an implementation of this temple plan. The first-visit room count, wing names, levels, obstacles, lighting changes, shortcut design and dimensions in this sheet are all proposals.
+- Large halls: columns or plinth groups form separated islands, leaving a wide overall path and local room to flank.
+- Small rooms: use one offset fixture or edge cluster instead of creating single-player-width bottlenecks.
+- Local routes around an obstacle rejoin within the same room; they never bypass another room or a required temple section.
+- Keep both sisters and attached shadows accessible for rescue attacks.
+- Spectre warnings must remain readable, with reachable lateral refuge or space to block. Avoid inevitable charge hits on immobilized players.
+- Fixed columns, low ritual plinths, short partitions and broken stone are obstacle ideas. Their collision, destructibility and movement rules are not decided.
+
+The players must fight their way out through the earlier rooms. Whether each individual combat room locks its exit until cleared, which rooms are safe transitions and exactly how enemies reset between visits remain Open. Do not infer those rules from the earlier combat prototype's always-open return light.
+
+## Chalice-driven enemies
+
+**Status:** Decided direction; tuning and roster are Open.
+
+For a fixed death count, using the chalice changes the enemies encountered along the same route: existing enemies become stronger and new harder types appear. A player who avoids the chalice still follows the death-count-based temple progression. The old rule that avoiding the chalice misses architectural content is superseded.
+
+The existing shadow and dashing spectre provide starting enemy concepts. The illustrated larger spirit is only an **Idea** for a later enemy, with no abilities decided. No specific enemy is assigned a chalice threshold yet; the image is not a balance chart. Preserve soul-like enemies rather than physical skeletons or zombies.
+
+Open: which attributes scale, how many chalice uses advance an enemy tier, how multiple uses during one boss count, which new types appear and whether encounter compositions change with each tier.
+
+## NPC placement
+
+**Status:** Idea
+
+Place the male NPC inside a quiet room immediately before the fixed exit. All successful escape routes would pass him without adding a side branch. He still offers one optional real-world quest per death-world visit when spoken to; exact availability with unfinished quests and turn-in behavior remain Open. This placement is a recommendation, not an identity or narrative decision.
+
+## Earlier concept and implementation
+
+The [earlier branching sketch](../images/death-temple-concept.png) is preserved as **superseded reference only**. Its sealed wings, chalice-controlled room access and short bypass recommendation are no longer the design.
+
+The standalone combat prototype remains an earlier enemy test. It implements neither death-count spawn depth nor the full linear temple nor chalice-driven enemy tiers. No scene changes are included in this revision.
 
 ## Generation record
 
-Generated with the built-in ImageGen tool. Artwork: [death-temple-concept.png](../images/death-temple-concept.png). The image is a design sketch, not game sprites; the project-wide 64 × 64 rule still applies to any future sprite assets.
+Generated using built-in ImageGen. Final artwork: [death-temple-linear-concept.png](../images/death-temple-linear-concept.png). Architecture is a schematic sketch, not a tile/collision plan. The project-wide 64 × 64 sprite-cell standard still applies to future game assets.
 
 <details>
-<summary>Full generation prompt</summary>
+<summary>Generation prompt</summary>
 
 ```text
 Use case: stylized-concept
-Asset type: illustrated game level-design sketch sheet, landscape, high-resolution, readable architectural planning artwork.
-Primary request: DEATH WORLD is a humongous ENCLOSED TEMPLE OF THE DEATH GOD for a local two-player top-down Zelda-like adventure. This temple matters for the whole campaign. Players spawn INSIDE it. Only THREE modest connected rooms are available at first; using the chalice option in the LIVING WORLD progressively opens sealed wings and room clusters. Dying alone never unlocks rooms. This is concept art only, not an implemented scene.
+Create a beautiful landscape game-level-design SKETCH SHEET titled "TEMPLE OF THE DEATH GOD" with subtitle "LINEAR ASCENT • REVISED CONCEPT • DRAFT". Fine architectural ink, restrained gray/lavender watercolor on parchment, readable short labels, professional Zelda-like level-design concept art, grand enclosed sacred stone interiors. This is concept artwork only.
 
-Composition: beautiful professional hand-inked architectural game-design sheet on pale gray parchment, clear overhead cutaway floor plan dominates 70 percent of sheet, one interior perspective vignette at upper right, three small obstacle-layout studies at lower right. Calm legible lettering, fine architectural linework, charcoal/violet wash, warm pale gold only for the tiny initial playable cluster, muted violet/red for seals. Roof removed ONLY in overhead diagram so interiors are visible; all rooms are physically enclosed and vaulted. No outdoors, landscape, forest, open field, exposed courtyard, generic world map, floating islands, skeletons or zombies.
-Main overhead plan: one colossal contiguous sacred temple with a strong central nave, six huge branching wings with distinctive footprints and interconnecting interior galleries, room clusters, small shrines, enclosed cloisters, corridor loops, sealed cross-passages. Draw many dozens of rooms and layered interiors, approximately 60 spaces on the schematic main level plus a pair of smaller stacked-level diagrams indicating upper galleries and deep sanctums (about 90-120 rooms total is a DRAFT scale target, not a finalized room count). A mixture of several truly enormous indoor halls with HUGE CLEAR FLOOR AREAS and numerous small quiet chapels. Avoid uniform boxes or dense furnished maze. Heavy exterior walls, roof-support pillars near perimeter, thick doorways, visible stairs connect the three levels. Human/two-sister silhouettes tiny to convey immense architecture.
+CRITICAL DESIGN: ONE LINEAR SEQUENCE of enclosed rooms, no branching temple wings, no hub-and-spoke layout, NO shortcuts, no alternative exits. More deaths place the players DEEPER along the SAME continuous temple route. They must fight toward ONE FIXED EXIT, revisiting ALL earlier rooms. Chalice use in the living world ONLY strengthens enemies and introduces harder enemy types. It DOES NOT unlock, expand, furnish or change the architecture. Clearly distinguish death-count spawn depth from chalice-driven enemy strength.
 
-At bottom center INSIDE the main perimeter highlight EXACTLY THREE directly connected small starting rooms in pale gold: "1 AWAKENING" (small empty spawn chamber, two tiny sisters), "2 THRESHOLD HALL" (medium open encounter room), "3 QUIET SANCTUARY" (small NPC alcove + subtle return aperture). These three form a simple accessible loop or short route. ALL other rooms are sealed and gray/violet. The giant central nave is NOT accessible on the first visit. A large closed gate between initial cluster and nave shows how tiny the available area is. No outside temple entrance is used as a spawn.
-Six wing callouts, not labeling every room: "HALL OF VEILS" (broad halls with perimeter pillars, shadows), "GALLERY OF ECHOES" (small linked chambers with relief niches), "HALL OF STILL WATERS" (indoor ceremonial basins and wide walkable floor, no outdoor water), "PROCESSIONAL HALLS" (long charge lanes with side refuges), "CHAPELS OF NAMES" (many small shrine rooms and looped side galleries), "INNER SANCTUM" (enormous sealed distant sacred chamber; no claim this is the final boss location). Arrange readable callouts without crossing each other. Red-violet chalice seals at a handful of major gateways indicate GROUPED wing unlocks; secondary cross-passages show possible shortcuts. Completion stages schematic, no exact number of chalice uses or forced unlock order. Keep all accessible first-room floors sparse and empty. Most later halls also mostly empty with only LIGHT DASHED OUTLINES of optional future obstacle sockets. Obstacle concepts never masquerade as decided furniture.
+Main left 70%: enormous temple interior overhead cutaway architectural plan, roofs removed only for visibility, all rooms enclosed. A long ascending linear procession, arranged in FIVE visually readable depth bands stacked vertically, exit at TOP, fifth-death spawn near BOTTOM. Several connected rooms per band, alternate huge roofed halls and small chapels / vestibules. Connect every room through exactly one forward doorway/stair and one backward doorway, forming a single unambiguous chain. It may bend horizontally within a band then stairs ascend to the next band, but NO crossing routes, NO side loops, NO bypasses. Five clear numbered SPAWN MARKERS along the same chain, corresponding to successively deeper positions: "DEATH 1" nearest exit, then "DEATH 2", "DEATH 3", "DEATH 4", "DEATH 5" farthest from exit. All arrows point toward the fixed top exit. Room symbols and each band are schematic, not exact campaign counts. Small room transitions contrast with broad rectangular and round vaulted halls with wide walkable floors. Draft optional obstacle sockets shown as subtle dashed rectangles around floor edges, some perimeter pillars and low plinths; leave generous co-op combat lanes and refuge space. No outdoor ground or courtyard, no sky, no villages. Tiny two-sister silhouettes at death-5 spawn emphasize immense architecture. Below death-5 section add a broken-line continuation explicitly labeled "DEEPER CAMPAIGN SECTIONS" to communicate the temple is vastly bigger than just this first-five-deaths excerpt, NOT a new exit. The physical temple is fixed; exploration proceeds by arriving deeper, not by world creation.
 
-Right upper perspective vignette: title "FIRST VISIT — INSIDE THE TEMPLE". Tiny twin silhouettes in a modest bare stone chamber before a monumental shut arch; vaulted ceiling, layered silent columns visible through high sealed openings, dim shrouds, sense of immense unseen interior beyond. Sacred and eerie rather than gore/horror. No outdoor daylight. NPC may be a small indistinct robed silhouette in sanctuary; no identity or lore reveal.
+Highlight the FULL continuous death-5 route in warm pale gold all the way through bands 4,3,2,1 to the top exit. Earlier band numbers remain visible. Include a robed NPC alcove INSIDE the last small room BEFORE the sole exit (same mandatory route, not a side branch), label "NPC / RETURN SANCTUARY". Mark only ONE exit labeled "FIXED EXIT TO LIFE". Do not confuse any spawn chamber or downward continuation with an exit.
 
-Right lower three obstacle studies with simple little top-down room layouts, each retaining a continuous co-op route: "OPEN HALL" — broad empty space with movable obstacle sockets near edges, "PILLAR ROUTES" — broken columns create two spacious loops, "SMALL CHAPEL" — offset low plinths create a compact flank route. Use dashed marks for optional obstacles. Show small arrows for possible spectre charge lane and shadow flanking, not mandatory spawn positions. No narrow single-person chokepoints or obstacle spam. Most of each room remains walkable.
+Right top panel: diagram titled "DEATH CHANGES THE START" with FIVE simple route rows, arrows LEFT toward the SAME exit:
+"1: EXIT ← A"
+"2: EXIT ← A ← B"
+"3: EXIT ← A ← B ← C"
+"4: EXIT ← A ← B ← C ← D"
+"5: EXIT ← A ← B ← C ← D ← E"
+A–E stand for room groups, not one room each. Caption "Death 5 revisits every earlier room". Paths include ALL preceding groups, no skips, no separate terminal at E.
 
-Exact main title: "TEMPLE OF THE DEATH GOD"
-Subtitle: "DEATH WORLD • CAMPAIGN-SCALE CONCEPT • DRAFT"
-Small legend with readable phrases: "Gold: first three rooms", "Violet seals: chalice unlocks", "Dashed: optional obstacles", "Dying does not expand the temple".
-Scale note: "Jungle dungeon: 18 rooms | Temple target: 90–120 rooms across levels (draft)"
-Design should feel like a single immense sacred building with big enclosed rooms, not a collection of outdoor areas. Maintain clarity and impressive visual hierarchy. Favor spatial design over excessive text. All wing names, obstacles, room counts and architecture details are new proposals, not settled lore.
+Right middle panel: "CHALICE CHANGES THE ENEMIES" show three small enemy-design groups, weak smoky shadows then stronger shadows plus pale dashing spectre then an ominous new taller incorporeal spirit silhouette with question mark. Third spirit is a design IDEA, not an implemented enemy. Caption "Stronger enemies + harder new types" and "Same rooms. Same route." No skeletons, zombies, fleshy monsters, gore or weapons made of bones.
+
+Right lower interior vignette: small twin silhouettes within a huge high-vaulted enclosed hall, monumental pillars along edges, sparse plinths, long route toward a smaller doorway in far wall, ghosts as indistinct shapes. Title "VAST HALLS / SMALL CHAMBERS". All light is interior spectral glow, no outdoor openings. Temple should feel humongous, far larger than a starter jungle dungeon, relevant through entire campaign.
+
+Footer short notes: "Death count = deeper spawn" and "Chalice use = enemy power / roster" and "Architecture fixed • No chalice-locked rooms". Add "First five deaths shown; full temple continues much deeper." Do not add unlock stages, sealed branches, door key icons, chalice gate banners, optional bypasses or an easy revival shortcut. Temple architecture/obstacles are Draft proposals; the death and chalice progression rules are the user's decided design.
+```
+
+</details>
+
+<details>
+<summary>Route-topology correction prompt</summary>
+
+```text
+Revise the most recent TEMPLE OF THE DEATH GOD sketch. Preserve the parchment ink/lavender architectural style, title, right-hand explanatory route rows, enemy-scaling panel and interior vignette, and footer. CRITICAL: REDRAW THE ENTIRE LEFT ARCHITECTURAL PLAN AS A CLEAR ORTHOGRAPHIC OVERHEAD MAP, NOT PERSPECTIVE. Its stair topology is wrong: every deeper start MUST traverse all shallower rooms in order. A single serpentine sequence with precisely these connections and no others:
+
+TOP ROW / BAND 1: DEATH 1 spawn at far LEFT before every room. Proceed RIGHT through three rooms in series, then NPC sanctuary, then sole EXIT at far RIGHT. Direction all RIGHT.
+ROW 2 / BAND 2: DEATH 2 spawn at far RIGHT before every room. Proceed LEFT through three rooms in series. At FAR LEFT, ONE staircase joins UP to the LEFT START of row 1 BEFORE the Death-1 marker. Thus Death2 walks whole row2 then whole row1.
+ROW 3 / BAND 3: DEATH 3 spawn at far LEFT before every room. Proceed RIGHT through three rooms in series. At FAR RIGHT ONE staircase joins UP to the RIGHT START of row2 BEFORE the Death2 marker.
+ROW 4 / BAND 4: DEATH 4 spawn at far RIGHT before every room. Proceed LEFT through three rooms in series. At FAR LEFT ONE staircase joins UP to the LEFT START of row3 BEFORE the Death3 marker.
+BOTTOM ROW / BAND 5: DEATH 5 spawn at far LEFT before every room. Proceed RIGHT through three rooms in series. At FAR RIGHT ONE staircase joins UP to the RIGHT START of row4 BEFORE the Death4 marker.
+There must be EXACTLY FOUR inter-row stair connections, alternating LEFT, RIGHT, LEFT, RIGHT as you descend from row1/row2 to row4/row5. The EXIT must ONLY connect to row1's final room and NO stairs. No paths between row1 right and row2 right. No paths between row2 left and row3 left. No paths between row3 right and row4 right. No paths between row4 left and row5 left. No extra connecting paths at all. No dead-end rooms or optional side chambers.
+Each spawn marker MUST be at the START of its band, never in the middle. The full gold route starts bottom-left death5, runs right, up, left, up, right, up, left, up, right to exit, visibly passing EVERY earlier spawn marker. Draw many clear small arrowheads showing this exact exitward direction. Vary rooms along the chain: huge halls, small chapels, vestibules, low plinths and dashed optional obstacle sockets, roofed enclosure understood. Keep ample co-op floor space. Separations between rows are solid walls or neutral parchment with no passage.
+A dotted continuation BELOW death5's starting side is labeled DEEPER CAMPAIGN SECTIONS, a future continuation backward from that start, not a second exit. Footer first-five-deaths disclaimer stays.
+This is a topology correction, prioritize the perfectly readable unbranching serpentine sequence over decorative perspective. All existing right-side text and concepts remain.
 ```
 
 </details>

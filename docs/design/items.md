@@ -13,7 +13,7 @@ How items are stored and shown (inventory, quick slots) is in [ui.md](ui.md).
 - The chalice revives the players by sending them to the underworld, which they fight their way out of. Show this in the tutorial by having the players die.
 - **First use (interaction Decided, fight Draft).** At 0 HP, a detached totem head can be killed by either nearby player pressing the dedicated chalice button, even while the other player is pulling it. Players can also whip the head, drag it to the stake and impale it. The boss counts as trapped only if all three heads were impaled. [Fight](bosses.md#fight)
 
-**Death-world progression (Decided):** each use of the chalice option in the real world makes the initially barren death world more complete. Avoiding the chalice intentionally skips that content. The death-world NPC's real-world quests always reward optional items or power-ups; none are required for main progression. These rewards are separate from the still-open reward for killing a boss with the chalice. See [death-world design](death-world.md).
+**Death-world progression (Decided):** chalice use in the real world strengthens death-world enemies and introduces new, harder types. It does not unlock rooms or expand the temple. Successive deaths place the players deeper along a linear temple route, requiring them to fight back through all earlier rooms to the same exit. The death-world NPC's real-world quests always reward optional items or power-ups; none are required for main progression. These rewards are separate from the still-open reward for killing a boss with the chalice. See [death-world design](death-world.md).
 
 ## Whip (dungeon 1 item)
 
