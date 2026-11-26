@@ -16,7 +16,7 @@
 - Death count increases spawn depth and return-route length; it does not independently increase enemy power. Chalice progression changes enemy strength and roster, not spawn depth.
 - This replaces both the open-wasteland concept and the later chalice-gated branching temple. No shortcut may bypass earlier rooms required by the deeper escape journey.
 - The existing optional NPC quests and rewards remain as described in [death-world.md](death-world.md). The full quest system and exact death/return rules remain unimplemented.
-- This deliverable is artwork and documentation only. It does not change Godot scenes or scripts.
+- The sketch establishes the route design. The [built temple map](#built-temple-map) now implements a walkable architectural preview; campaign death integration and encounters remain separate work.
 
 ## Repeated escape route
 
@@ -38,7 +38,7 @@ The fifth death is an example, not the maximum depth. The full temple extends be
 
 **Status:** Draft
 
-The jungle map currently has **18 room nodes directly under `2DObjects/Rooms`**. Retain **90–120 rooms across the temple** as a provisional scale exploration, roughly five to seven times that room count, with much larger floor areas in its monumental halls. This is not a settled production budget, number of deaths or maximum-depth rule.
+The jungle map has **18 room nodes directly under `2DObjects/Rooms`**. The requested five-times scale is now built as **90 rooms**, with at least five times the jungle's painted non-colliding floor area. The former 90–120-room sketch range is superseded by this map's 90-room budget. Room proportions and furnishing remain Draft; room count does not settle the number of campaign deaths or a maximum-depth rule.
 
 Use one long procession of connected indoor spaces, folded across terraces or levels to keep the building compact enough to understand. A staircase changes elevation without changing the linear sequence. Every inter-room connection must preserve that sequence. Do not reinterpret the folded drawing as optional wings, parallel paths, a hub or multiple exits.
 
@@ -86,11 +86,37 @@ Open: which attributes scale, how many chalice uses advance an enemy tier, how m
 
 Place the male NPC inside a quiet room immediately before the fixed exit. All successful escape routes would pass him without adding a side branch. He still offers one optional real-world quest per death-world visit when spoken to; exact availability with unfinished quests and turn-in behavior remain Open. This placement is a recommendation, not an identity or narrative decision.
 
+## Built temple map
+
+**Status:** Built architectural preview; room count and requested minimum scale are Decided for this map. Encounters, furnishing and campaign progression remain Draft/Open.
+
+Open [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn) and press **F6**. It contains saved, editable TileMapLayer cells, 90 room nodes, colliders, doors, spawn markers, both hunters and the shared camera. Geometry is not generated when the scene plays.
+
+| Measure | Jungle dungeon | Death temple |
+|---|---|---|
+| Room nodes | 18 | 90 (5×) |
+| Painted cells without TileSet collision | 1,375 | 6,959 (5.061×) |
+| Floor cell size | 64 × 64 | 64 × 64 |
+
+The floor comparison uses the same measure in both maps, rather than bounding-box area or wall tiles. Temple counts exclude solid plinth cells. Ten folded architectural rows and 89 internal passages form one chain through all 90 rooms, with no room-skipping connections. Small chambers, medium halls, processional rooms and monumental halls provide different proportions. Larger rooms have solid stone fixtures and clear central routes.
+
+**Assets:** original `Assets/TileSet/wall_sheetx2.png`, existing `Door.tscn` / `door.png` and `DoorTrigger.tscn` / `stoneDoor.png`. No `Copy` sheet is referenced. [DeathTemple.tres](../../Resources/TileSets/DeathTemple.tres) reuses the jungle atlas's 64 × 64 definitions with full-cell collision on selected temple wall faces. Original source images and the jungle TileSet are unchanged. Existing door scenes retain their source artwork and behavior.
+
+**Controls:** WASD / IJKL move; E / O operate wooden doors. Stone passage doors start open for inspection. PageDown / PageUp select deeper / shallower starts; Home / End select first / deepest; R resets the selected start. M toggles the overview, pausing player movement until normal view resumes. The return gate reports arrival when both sisters reach it.
+
+There are **30 authoring previews**, using three rooms per increment: first starts in room 3, fifth in room 15 and deepest in room 90. Each returns through all smaller room indices to room 1's fixed gate. These markers are layout-review aids, not a campaign death counter, decided room increment or campaign cap. The F6 preview starts a fresh empty session; the main scene is unchanged.
+
+Per the requested first pass, this scene contains **map geometry and spawn-depth previews only**. Enemy populations, chalice tiers, NPC quests and real-world death/revival transitions remain unimplemented. Doors are not chalice locks or encounter-clear gates.
+
+The authoring utility [BuildDeathTemple.gd](../../Tools/BuildDeathTemple.gd) saves the map using Godot's editor scene packing. To deliberately rebuild, run `<godot> --headless --editor --path . --script res://Tools/BuildDeathTemple.gd`. Rebuilding replaces manual edits to the generated temple scene and TileSet; ordinary play and editor inspection do not run it.
+
+Validation uses throwaway scenes: all floor cells connected; actual corridor graph exactly linear; player-sized physics sweeps through every opened passage; closed wooden doors block and reopen; saved detector shapes match room dimensions; depth/camera placement, overview/reset and the shared exit work. The jungle scene is also smoke-tested for regressions.
+
 ## Earlier concept and implementation
 
 The [earlier branching sketch](../images/death-temple-concept.png) is preserved as **superseded reference only**. Its sealed wings, chalice-controlled room access and short bypass recommendation are no longer the design.
 
-The standalone combat prototype remains an earlier enemy test. It implements neither death-count spawn depth nor the full linear temple nor chalice-driven enemy tiers. No scene changes are included in this revision.
+The standalone combat prototype remains an earlier enemy test. Its independently edited files are separate from the new architectural preview. Neither preview implements campaign death-count progression or chalice-driven enemy tiers.
 
 ## Generation record
 

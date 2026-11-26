@@ -1,0 +1,81 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://b01hm1cu6glv3"]
+
+[ext_resource type="Texture2D" uid="uid://bao6e6slw0mpr" path="res://Assets/TileSet/wall_sheetx2.png" id="1_d643x"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5mxyu"]
+texture = ExtResource("1_d643x")
+texture_region_size = Vector2i(64, 64)
+1:3/0 = 0
+1:3/0/z_index = 10
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+2:3/0 = 0
+2:3/0/z_index = 10
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, 0, 32, 32, -32, 32)
+3:3/0 = 0
+3:3/0/z_index = 10
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(32, 0, -32, 0, -32, 32, 32, 32)
+4:3/0 = 0
+4:3/0/z_index = 10
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:4/0 = 0
+1:4/0/z_index = 10
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+2:4/0 = 0
+4:4/0 = 0
+4:2/next_alternative_id = 4
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:1/0 = 0
+3:1/0/z_index = 10
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+4:1/0 = 0
+4:1/0/z_index = 10
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(32, 32, -32, 32, -32, 0, 32, 0)
+2:2/0 = 0
+2:2/0/z_index = 10
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:2/0 = 0
+1:2/0/z_index = 10
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, 0, 32, 32, -32, 32)
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:4/0 = 0
+0:4/0 = 0
+0:4/0/z_index = 10
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:3/0 = 0
+0:3/0/z_index = 10
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:2/0 = 0
+0:2/0/z_index = 10
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, 0, 32, 32, -32, 32)
+3:5/0 = 0
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:1/0 = 0
+2:1/0/z_index = 10
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, 0, 32, 32, -32, 32)
+4:5/0 = 0
+4:6/0 = 0
+5:5/0 = 0
+5:6/0 = 0
+6:5/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+7:7/0 = 0
+6:7/0 = 0
+5:7/0 = 0
+4:7/0 = 0
+4:8/0 = 0
+
+[resource]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 8
+physics_layer_0/collision_mask = 15
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Ground"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+navigation_layer_0/layers = 1
+sources/2 = SubResource("TileSetAtlasSource_5mxyu")

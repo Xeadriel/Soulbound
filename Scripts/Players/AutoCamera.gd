@@ -30,6 +30,13 @@ func _physics_process(delta: float) -> void:
 	_followPosition = _followPosition.lerp(_playersCenter(), 1.0 - exp(-FOLLOW_SPEED * delta))
 	global_position = _followPosition.round()
 
+## Keeps border walls centered during deliberate teleports, before the next physics tick.
+func snapToPlayers() -> void:
+	_followPosition = _playersCenter()
+	global_position = _followPosition.round()
+	$CameraBorder.force_update_transform()
+	camera.reset_smoothing()
+
 ## Size of the world area the camera shows.
 func visibleSize() -> Vector2:
 	return get_viewport_rect().size / camera.zoom
