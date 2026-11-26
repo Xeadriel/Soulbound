@@ -25,7 +25,7 @@ Undecided things from all docs, in one place. When one gets decided, update the 
 
 ## Death world
 
-- What appears at each completion stage, and how does each chalice use advance it? How do multiple uses within one boss encounter count?
+- Which temple room clusters open at each completion stage, and how does each chalice use advance it? How do multiple uses within one boss encounter count? The enclosed temple setting and small initially accessible section are Decided; the [layout sketch](design/death-temple.md) is Draft.
 - How do completion stages affect encounters and difficulty?
 - Who is the quest NPC, and what quests and optional rewards does he offer?
 - What happens on a later visit if the previous quest is unfinished, and how are quests completed and rewards claimed?

@@ -6,8 +6,10 @@ The realm the players visit when they die. The existing death-god and escape-to-
 
 **Status:** Decided
 
-- The death world starts as a barren, empty wasteland, with nothing in it. This is its initial environmental state; the quest NPC is specified separately below.
-- Every time the players use the chalice option in the real world, the death world becomes more complete, step by step. This refers to choosing to use the chalice, not merely visiting the death world by dying.
+- The death world is the **humongous, enclosed temple of the death god**. Players spawn inside it. This supersedes the earlier open-wasteland setting: initial emptiness now means sparse, quiet temple interiors.
+- Only a couple of rooms are open at first. The temple is relevant throughout the whole game and must be much larger than the jungle dungeon, mixing large enclosed halls and small rooms with space for future obstacles.
+- Every time the players use the chalice option in the real world, more temple rooms unlock, step by step. This refers to choosing to use the chalice, not merely visiting the death world by dying. Exact unlock groups and thresholds remain Open.
+- The [temple sketch](death-temple.md) proposes architecture, a three-room starting area and wing/obstacle ideas. Those details remain Draft; this design update does not modify a Godot scene.
 - If the players avoid the chalice whenever they have the option, they skip this gradual completion and the content it would reveal. This loss of content is intentional game design; players are allowed to miss it.
 - This builds on the existing Draft that feeding the chalice strengthens the death god and the underworld. The exact completion stages and their relationship to combat difficulty remain Open.
 
@@ -61,7 +63,7 @@ Open [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn
 
 A charge deals 1 HP at most once to each player, including consuming that player's contact when blocked. It uses normal directional blocking, has no passive contact damage, and alternates targets between cycles. Normal hits do not cancel its committed attack. Shadow attachment restrictions make the charge more threatening, while its fixed aim and recovery preserve opportunities to evade, block or rescue.
 
-Both enemies use reusable `Enemy` scenes/state machines and SVG placeholder sheets with 64 × 64 cells. The realm's initial environment remains barren; the light is the prototype escape marker.
+Both enemies use reusable `Enemy` scenes/state machines and SVG placeholder sheets with 64 × 64 cells. The barren-clearing layout above records the earlier combat prototype, not the new temple setting. The temple concept is documentation/artwork only; the light remains the prototype escape marker.
 
 ## Built status
 

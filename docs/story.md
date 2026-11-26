@@ -96,7 +96,7 @@ How Ideas A and B fit together is still open (see [open-questions.md](open-quest
 
 **Status:** Decided (the surrounding death-god lore remains Draft)
 
-The death world starts as a barren, empty wasteland. Each use of the chalice option in the real world makes it more complete. Avoiding those uses intentionally means missing the completion stages and their content. A male NPC offers one optional quest when spoken to on each visit reached by dying; quests are completed only in the real world and always reward optional items or power-ups. Death-world monsters are soul-like shadows, darkness, ghosts or spectres, rather than physical undead such as skeletons or zombies.
+The death world is the humongous, enclosed temple of the death god, relevant throughout the game and much larger than the jungle dungeon. Players spawn inside it, with only a couple of rooms accessible at first. Each use of the chalice option in the real world unlocks more temple rooms. This supersedes the earlier open-wasteland setting; initial emptiness now belongs to the temple's sparse interiors. Avoiding chalice uses intentionally means missing the completion stages and their content. A male NPC offers one optional quest when spoken to on each visit reached by dying; quests are completed only in the real world and always reward optional items or power-ups. Death-world monsters are soul-like shadows, darkness, ghosts or spectres, rather than physical undead such as skeletons or zombies.
 
 See [death-world design](design/death-world.md) for the decisions, built status and remaining questions. These decisions do not settle the ending structure or the death/escape/revival rules.
 
