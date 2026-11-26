@@ -73,7 +73,7 @@ Both enemies use reusable `Enemy` scenes/state machines and SVG placeholder shee
 - [Player.gd](../../Scripts/Players/Player.gd) implements shadow attachment slots, movement scaling and periodic grab damage. It emits `EventBus.playerDied`, but there is no listener implementing dungeon-to-death-world travel or revival.
 - [GameSession.gd](../../Scripts/Session/GameSession.gd) records completed boss kill/entrap outcomes in `chaliceChoices`. It does not yet track individual chalice uses, death-count spawn depth, enemy tiers or NPC quests.
 - The standalone first-visit environment, escape objective and both prototype enemies are implemented in [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn). It remains an earlier enemy test, separate from the temple map.
-- The [90-room temple map](death-temple.md#built-temple-map) is built separately as [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn): saved tiles, functional doors, both players, one exit and selectable spawn-depth previews. It meets the requested five-times jungle scale. Per the map-first scope, encounters, campaign death progression, NPC quests, chalice enemy tiers and real-world transitions remain unimplemented.
+- The [authored 36-room temple map](death-temple.md#built-temple-map) is built separately as [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn): saved tiles, functional doors, both players, one exit and selectable spawn-depth previews. It exceeds the requested five-times jungle floor-area scale; the repeated 90-room layout has been replaced. Per the map-first scope, encounters, campaign death progression, NPC quests, chalice enemy tiers and real-world transitions remain unimplemented.
 
 ## Open questions
 

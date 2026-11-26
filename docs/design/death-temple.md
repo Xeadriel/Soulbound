@@ -38,7 +38,7 @@ The fifth death is an example, not the maximum depth. The full temple extends be
 
 **Status:** Draft
 
-The jungle map has **18 room nodes directly under `2DObjects/Rooms`**. The requested five-times scale is now built as **90 rooms**, with at least five times the jungle's painted non-colliding floor area. The former 90–120-room sketch range is superseded by this map's 90-room budget. Room proportions and furnishing remain Draft; room count does not settle the number of campaign deaths or a maximum-depth rule.
+The jungle map has **18 room nodes directly under `2DObjects/Rooms`**. The rejected implementation interpreted scale as a 90-room quota and repeated its rows. The replacement has **36 individually authored rooms** and **9,042 painted non-colliding floor cells**, exceeding the requested five-times floor-area scale (1,375 cells in the jungle). The extra area belongs to substantial architectural spaces rather than a room-count quota. Room count and preview increments do not settle campaign death rules.
 
 Use one long procession of connected indoor spaces, folded across terraces or levels to keep the building compact enough to understand. A staircase changes elevation without changing the linear sequence. Every inter-room connection must preserve that sequence. Do not reinterpret the folded drawing as optional wings, parallel paths, a hub or multiple exits.
 
@@ -88,29 +88,31 @@ Place the male NPC inside a quiet room immediately before the fixed exit. All su
 
 ## Built temple map
 
-**Status:** Built architectural preview; room count and requested minimum scale are Decided for this map. Encounters, furnishing and campaign progression remain Draft/Open.
+**Status:** Built architectural preview; architectural composition and furnishing remain Draft for playtesting. The requested minimum five-times scale is retained by floor area.
 
-Open [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn) and press **F6**. It contains saved, editable TileMapLayer cells, 90 room nodes, colliders, doors, spawn markers, both hunters and the shared camera. Geometry is not generated when the scene plays.
+Open [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn) and press **F6**. It contains saved, editable TileMapLayer cells, 36 named room nodes with matching polygon detectors, colliders, doors, spawn markers, both hunters and the shared camera. Geometry is not generated when the scene plays.
 
 | Measure | Jungle dungeon | Death temple |
 |---|---|---|
-| Room nodes | 18 | 90 (5×) |
-| Painted cells without TileSet collision | 1,375 | 6,959 (5.061×) |
+| Room nodes | 18 | 36 individually authored rooms |
+| Painted cells without TileSet collision | 1,375 | 9,042 (6.576×) |
 | Floor cell size | 64 × 64 | 64 × 64 |
 
-The floor comparison uses the same measure in both maps, rather than bounding-box area or wall tiles. Temple counts exclude solid plinth cells. Ten folded architectural rows and 89 internal passages form one chain through all 90 rooms, with no room-skipping connections. Small chambers, medium halls, processional rooms and monumental halls provide different proportions. Larger rooms have solid stone fixtures and clear central routes.
+The floor comparison excludes solid fixtures and wall tiles. The ten-row / 90-room layout is rejected and replaced. The [room design guide](death-temple-room-guide.md) records every room's shape, dimensions and purpose, with rendered examples. The [authored plan](../../Resources/World/DeathTemplePlan.json) stores explicit origins, polygons, fixtures and connector paths; there is no repeated-row layout loop.
 
-**Assets:** original `Assets/TileSet/wall_sheetx2.png`, existing `Door.tscn` / `door.png` and `DoorTrigger.tscn` / `stoneDoor.png`. No `Copy` sheet is referenced. [DeathTemple.tres](../../Resources/TileSets/DeathTemple.tres) reuses the jungle atlas's 64 × 64 definitions with full-cell collision on selected temple wall faces. Original source images and the jungle TileSet are unchanged. Existing door scenes retain their source artwork and behavior.
+Six spatial sections form one chain: Last Light, Veil Procession, Hall of Veils, Still Waters, Echoes and Judgment, and Deep Sanctums. These are architectural areas along the route, not branches. Landmarks include paired-column naves, a divided choir, a cruciform transept, an octagonal rotunda, a basin chamber and the inner temple. Offset thresholds and small chapels separate the larger reveals.
+
+**Assets:** original `Assets/TileSet/wall_sheetx2.png`, existing `Door.tscn` / `door.png` and `DoorTrigger.tscn` / `stoneDoor.png`. No `Copy` sheet is referenced. [DeathTemple.tres](../../Resources/TileSets/DeathTemple.tres) reuses the 64 × 64 atlas definitions with selected wall collisions and cosmetic paving/fixture alternatives. Original source images and the jungle TileSet are unchanged. Existing door scenes retain their source artwork and behavior.
 
 **Controls:** WASD / IJKL move; E / O operate wooden doors. Stone passage doors start open for inspection. PageDown / PageUp select deeper / shallower starts; Home / End select first / deepest; R resets the selected start. M toggles the overview, pausing player movement until normal view resumes. The return gate reports arrival when both sisters reach it.
 
-There are **30 authoring previews**, using three rooms per increment: first starts in room 3, fifth in room 15 and deepest in room 90. Each returns through all smaller room indices to room 1's fixed gate. These markers are layout-review aids, not a campaign death counter, decided room increment or campaign cap. The F6 preview starts a fresh empty session; the main scene is unchanged.
+There are **12 authoring previews**, using three rooms per increment: first starts in room 3, fifth in room 15 and deepest in room 36. Each returns through all smaller room indices to room 1's fixed gate. These markers are layout-review aids, not a campaign death counter, decided room increment or campaign cap. The F6 preview starts a fresh empty session; the main scene is unchanged.
 
 Per the requested first pass, this scene contains **map geometry and spawn-depth previews only**. Enemy populations, chalice tiers, NPC quests and real-world death/revival transitions remain unimplemented. Doors are not chalice locks or encounter-clear gates.
 
-The authoring utility [BuildDeathTemple.gd](../../Tools/BuildDeathTemple.gd) saves the map using Godot's editor scene packing. To deliberately rebuild, run `<godot> --headless --editor --path . --script res://Tools/BuildDeathTemple.gd`. Rebuilding replaces manual edits to the generated temple scene and TileSet; ordinary play and editor inspection do not run it.
+The authoring utility [BuildDeathTemple.gd](../../Tools/BuildDeathTemple.gd) stamps the explicit room plan and saves it using Godot's editor scene packing. To deliberately rebuild, run `<godot> --headless --editor --path . --script res://Tools/BuildDeathTemple.gd`. Rebuilding replaces manual edits to the generated temple scene and TileSet; ordinary play and editor inspection do not run it.
 
-Validation uses throwaway scenes: all floor cells connected; actual corridor graph exactly linear; player-sized physics sweeps through every opened passage; closed wooden doors block and reopen; saved detector shapes match room dimensions; depth/camera placement, overview/reset and the shared exit work. The jungle scene is also smoke-tested for regressions.
+Validation uses throwaway scenes: connected floors; actual room graph exactly linear; player-sized physics routes through non-rectangular rooms, fixtures, turns and opened passages; safe placement at every depth preview; normal-view restoration and the shared exit. The jungle scene is also smoke-tested for regressions.
 
 ## Earlier concept and implementation
 

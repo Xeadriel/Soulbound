@@ -2,7 +2,7 @@ extends Node2D
 ## Standalone architectural preview. Depth selection does not change campaign progress.
 
 ## Three rooms per preview step demonstrate nested escapes; campaign death rules remain open.
-@export_range(1, 30) var previewDeath := 1
+@export_range(1, 12) var previewDeath := 1
 ## Recorded at authoring time so the five-times scale remains reviewable.
 @export var jungleFloorCells := 1375
 ## The saved floor count excludes solid plinth cells.
@@ -31,7 +31,7 @@ func _ready() -> void:
 func startPreview(death: int) -> void:
 	if overview:
 		_setOverview(false)
-	previewDeath = clampi(death, 1, 30)
+	previewDeath = clampi(death, 1, $SpawnPoints.get_child_count())
 	finished = false
 	var point: Marker2D = $SpawnPoints.get_node("Death%02d" % previewDeath)
 	for player: Player in [first, second]:
@@ -60,7 +60,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_HOME:
 			startPreview(1)
 		KEY_END:
-			startPreview(30)
+			startPreview($SpawnPoints.get_child_count())
 		KEY_M:
 			_setOverview(not overview)
 
@@ -83,4 +83,10 @@ func _setOverview(enabled: bool) -> void:
 
 func _process(_delta: float) -> void:
 	var roomName := GlobalStates.session.currentRoom.trim_prefix("Temple")
-	status.text = "DEATH TEMPLE  ·  90 rooms\nPreview death %d  ·  Start: room %d  ·  %s\n%s" % [previewDeath, previewDeath * 3, roomName, "Exit reached · R to repeat" if finished else "Reach the return gate together"]
+	var section := "Last Light"
+	if not GlobalStates.session.currentRoom.is_empty():
+		var room := $"2DObjects/Rooms".get_node_or_null(NodePath(GlobalStates.session.currentRoom))
+		if room != null:
+			roomName = room.get_meta("displayName", roomName)
+			section = room.get_meta("section", section)
+	status.text = "%s  ·  %s\nPreview death %d  ·  Start: room %d\n%s" % [section.to_upper(), roomName, previewDeath, previewDeath * 3, "Exit reached · R to repeat" if finished else "Reach the return gate together"]

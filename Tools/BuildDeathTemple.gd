@@ -13,6 +13,11 @@ var floorCells: Dictionary[Vector2i, bool] = {}
 var rooms: Array[Rect2i] = []
 var gates: Array[Dictionary] = []
 var pillars: Array[Vector2i] = []
+var roomSpecs: Array = []
+var cellOwners: Dictionary[Vector2i, int] = {}
+var anchors: Array[Vector2i] = []
+var basinCells: Dictionary[Vector2i, bool] = {}
+const SECTIONS := ["Last Light", "Veil Procession", "Hall of Veils", "Still Waters", "Echoes and Judgment", "Deep Sanctums"]
 
 func _initialize() -> void:
 	_build.call_deferred()
@@ -48,39 +53,92 @@ func _detector(parent: Node, nodeName: String, size: Vector2) -> Area2D:
 	area.body_exited.connect(Callable(area, "_on_body_exited"), CONNECT_PERSIST)
 	return area
 
+func _polygon(spec: Dictionary) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for point: Array in spec.polygon:
+		points.append(Vector2(point[0], point[1]))
+	return points
+
 func _layout() -> void:
-	var sizes := [Vector2i(6, 5), Vector2i(9, 7), Vector2i(6, 5), Vector2i(13, 9), Vector2i(6, 5), Vector2i(9, 7), Vector2i(6, 5), Vector2i(15, 17), Vector2i(9, 7)]
-	for row in 10:
-		var physical: Array[Rect2i] = []
-		var x := 1
-		for column in 9:
-			var size: Vector2i = sizes[column]
-			if row == 0 and column >= 6:
-				size = Vector2i(9, 7) if column == 7 else Vector2i(6, 5)
-			var rect := Rect2i(Vector2i(x, row * 22 + 11 - size.y / 2), size)
-			physical.append(rect)
-			_carve(rect)
-			x += size.x + 1
-		if row % 2 == 0:
-			physical.reverse()
-		rooms.append_array(physical)
-	for index in range(1, rooms.size()):
-		var a := _center(rooms[index - 1])
-		var b := _center(rooms[index])
-		if a.y == b.y:
-			_carve(Rect2i(Vector2i(mini(a.x, b.x), a.y - 1), Vector2i(absi(a.x - b.x) + 1, 2)))
-			var left := rooms[index] if rooms[index].position.x < rooms[index - 1].position.x else rooms[index - 1]
-			gates.append({"cell": Vector2i(left.end.x, a.y), "horizontal": false, "stone": index % 3 != 0})
-		else:
-			_carve(Rect2i(Vector2i(a.x - 1, mini(a.y, b.y)), Vector2i(2, absi(a.y - b.y) + 1)))
-			gates.append({"cell": Vector2i(a.x, rooms[index - 1].end.y + 1), "horizontal": true, "stone": true})
-	for rect in rooms:
-		if rect.size.x >= 13:
-			for xOffset in [3, rect.size.x - 4]:
-				for yOffset in [2, rect.size.y - 3]:
-					var cell := rect.position + Vector2i(xOffset, yOffset)
-					pillars.append(cell)
-					floorCells.erase(cell)
+	var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://Resources/World/DeathTemplePlan.json"))
+	roomSpecs = plan.rooms
+	for index in roomSpecs.size():
+		var spec: Dictionary = roomSpecs[index]
+		var origin := Vector2i(spec.origin[0], spec.origin[1])
+		var size := Vector2i(spec.size[0], spec.size[1])
+		var rect := Rect2i(origin, size)
+		rooms.append(rect)
+		var polygon := _polygon(spec)
+		for y in size.y:
+			for x in size.x:
+				if Geometry2D.is_point_in_polygon(Vector2(x + 0.5, y + 0.5), polygon):
+					var cell := origin + Vector2i(x, y)
+					assert(not floorCells.has(cell), "Authored room footprints overlap")
+					floorCells[cell] = true
+					cellOwners[cell] = index
+		for fixture: Array in spec.fixtures:
+			var footprint := Rect2i(origin + Vector2i(fixture[0], fixture[1]), Vector2i(fixture[2], fixture[3]))
+			for y in range(footprint.position.y, footprint.end.y):
+				for x in range(footprint.position.x, footprint.end.x):
+					var cell := Vector2i(x, y)
+					if floorCells.has(cell):
+						pillars.append(cell)
+						if spec.inlay == "basin":
+							basinCells[cell] = true
+						floorCells.erase(cell)
+		var best := Vector2i.ZERO
+		var distance := INF
+		for cell: Vector2i in floorCells:
+			if cellOwners.get(cell, -1) != index:
+				continue
+			var clear := true
+			for offset in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				clear = clear and floorCells.has(cell + offset)
+			var next := Vector2(cell - _center(rect)).length_squared()
+			if clear and next < distance:
+				best = cell
+				distance = next
+		assert(distance < INF, "Room has no safe co-op spawn")
+		anchors.append(best)
+	for link: Dictionary in plan.links:
+		var path: Array = link.path
+		for segment in range(1, path.size()):
+			var a := Vector2i(path[segment - 1][0], path[segment - 1][1])
+			var b := Vector2i(path[segment][0], path[segment][1])
+			if a.y == b.y:
+				_carve(Rect2i(Vector2i(mini(a.x, b.x), a.y - 1), Vector2i(absi(a.x - b.x) + 1, 2)))
+			else:
+				assert(a.x == b.x, "Connector must have explicitly authored orthogonal turns")
+				_carve(Rect2i(Vector2i(a.x - 1, mini(a.y, b.y)), Vector2i(2, absi(a.y - b.y) + 1)))
+		var a := Vector2(path[0][0], path[0][1])
+		var b := Vector2(path[1][0], path[1][1])
+		var midpoint := (a + b) / 2.0
+		var horizontal: bool = link.door == "horizontal"
+		midpoint = Vector2(midpoint.x, floorf(midpoint.y) + 0.5) if horizontal else Vector2(floorf(midpoint.x) + 0.5, midpoint.y)
+		gates.append({"position": midpoint * TILE, "horizontal": horizontal, "stone": link.material == "stone"})
+
+func _floorAlternative(cell: Vector2i) -> int:
+	var index: int = cellOwners.get(cell, -1)
+	if index < 0:
+		return 0
+	var spec: Dictionary = roomSpecs[index]
+	var rect := rooms[index]
+	var local := Vector2(cell - _center(rect))
+	var accent := false
+	match String(spec.inlay):
+		"axis":
+			accent = absi(int(local.x if rect.size.y > rect.size.x else local.y)) == 2
+		"ring":
+			accent = absf(local.length() - (minf(rect.size.x, rect.size.y) / 2.0 - 3.0)) < 0.6
+		"cross":
+			accent = absf(local.x) == 2 or absf(local.y) == 2
+		"split":
+			accent = absf(local.x) == 4
+		"basin":
+			accent = (absi(int(local.x)) == 5 and absf(local.y) <= 6) or (absi(int(local.y)) == 6 and absf(local.x) <= 5)
+		"altar":
+			accent = cell.y == rect.position.y + 4 and absf(local.x) < 3
+	return 8 if accent else SECTIONS.find(spec.section) + 1
 
 func _build() -> void:
 	if not Engine.is_editor_hint():
@@ -103,6 +161,17 @@ func _build() -> void:
 		data.set_collision_polygons_count(0, 1)
 		data.set_collision_polygon_points(0, 0, PackedVector2Array([Vector2(-32, -32), Vector2(32, -32), Vector2(32, 32), Vector2(-32, 32)]))
 		data.z_index = 0
+	var colors := [Color(1.18, 1.11, 1.0), Color(1.02, 0.98, 0.98), Color(1.1, 0.96, 0.98), Color(0.92, 1.08, 1.0), Color(1.18, 1.05, 0.94), Color(1.0, 0.91, 0.98), Color(1.1, 1.08, 1.0), Color(1.35, 1.26, 1.05)]
+	for index in colors.size():
+		atlas.create_alternative_tile(FLOOR, index + 1)
+		atlas.get_tile_data(FLOOR, index + 1).modulate = colors[index]
+	# Solid fixture tops reuse the original paving; only their southern edge is a wall face.
+	for alternative in [9, 10]:
+		atlas.create_alternative_tile(FLOOR, alternative)
+		var top := atlas.get_tile_data(FLOOR, alternative)
+		top.modulate = Color(0.34, 0.40, 0.52) if alternative == 10 else Color(1.25, 1.21, 1.12)
+		top.set_collision_polygons_count(0, 1)
+		top.set_collision_polygon_points(0, 0, PackedVector2Array([Vector2(-32, -32), Vector2(32, -32), Vector2(32, 32), Vector2(-32, 32)]))
 	tiles.set_physics_layer_collision_layer(0, PhysicsLayers.bit(PhysicsLayers.OBSTACLE))
 	DirAccess.make_dir_recursive_absolute("res://Resources/TileSets")
 	assert(ResourceSaver.save(tiles, TILESET, ResourceSaver.FLAG_CHANGE_PATH) == OK)
@@ -114,8 +183,8 @@ func _build() -> void:
 	temple.set("jungleFloorCells", baseline)
 	temple.set("templeFloorCells", floorCells.size())
 	var centers := PackedVector2Array()
-	for rect in rooms:
-		centers.append(_point(_center(rect)))
+	for anchor in anchors:
+		centers.append(_point(anchor))
 	temple.set("roomCenters", centers)
 	var backdrop := _node(temple, CanvasLayer.new(), "Backdrop") as CanvasLayer
 	backdrop.layer = -10
@@ -125,9 +194,9 @@ func _build() -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var terrain := _node(temple, TileMapLayer.new(), "TileMap") as TileMapLayer
 	terrain.tile_set = tiles
-	terrain.modulate = Color(0.85, 0.83, 0.98)
+	terrain.modulate = Color.WHITE
 	for cell: Vector2i in floorCells:
-		terrain.set_cell(cell, SOURCE, FLOOR)
+		terrain.set_cell(cell, SOURCE, FLOOR, _floorAlternative(cell))
 	var walls: Dictionary[Vector2i, bool] = {}
 	for cell: Vector2i in floorCells:
 		for y in range(-1, 2):
@@ -144,19 +213,34 @@ func _build() -> void:
 		elif floorCells.has(cell + Vector2i.LEFT):
 			coords = Vector2i(3, 2)
 		terrain.set_cell(cell, SOURCE, coords)
+	var fixtureCells: Dictionary[Vector2i, bool] = {}
 	for cell in pillars:
-		terrain.set_cell(cell, SOURCE, Vector2i(3, 4))
+		fixtureCells[cell] = true
+	for cell in pillars:
+		if not fixtureCells.has(cell + Vector2i.DOWN):
+			terrain.set_cell(cell, SOURCE, Vector2i(3, 4))
+		else:
+			var interior := fixtureCells.has(cell + Vector2i.LEFT) and fixtureCells.has(cell + Vector2i.RIGHT) and fixtureCells.has(cell + Vector2i.UP)
+			terrain.set_cell(cell, SOURCE, FLOOR, 10 if basinCells.has(cell) and interior else 9)
 	var objects := _node(temple, Node2D.new(), "2DObjects")
 	var roomParent := _node(objects, Node2D.new(), "Rooms")
-	var themes := ["Sanctuary", "Threshold", "Awakening", "Veils", "Names", "Procession", "Stillness", "Sanctum", "Vestibule"]
 	for index in rooms.size():
-		var room := _node(roomParent, Node2D.new(), "Temple%02d%s" % [index + 1, themes[index % themes.size()]]) as Node2D
+		var room := _node(roomParent, Node2D.new(), "Temple%02d%s" % [index + 1, roomSpecs[index].name]) as Node2D
 		room.position = Vector2(rooms[index].position * TILE)
 		room.set_script(load("res://Scripts/World/WorldObjects/Room.gd"))
 		room.set_meta("routeIndex", index)
 		room.set_meta("floorRect", rooms[index])
+		room.set_meta("section", roomSpecs[index].section)
+		room.set_meta("displayName", roomSpecs[index].title)
+		room.set_meta("designIntent", roomSpecs[index].intent)
+		room.set_meta("floorPolygon", _polygon(roomSpecs[index]))
 		var detector := _detector(room, "PropertyDetectingPlayer", Vector2(rooms[index].size * TILE))
-		detector.position = Vector2(rooms[index].size * TILE) / 2.0
+		detector.get_node("CollisionShape2D").free()
+		var collider := _node(detector, CollisionPolygon2D.new(), "RoomFootprint") as CollisionPolygon2D
+		var polygon := _polygon(roomSpecs[index])
+		for vertex in polygon.size():
+			polygon[vertex] *= TILE
+		collider.polygon = polygon
 	var doors := _node(objects, Node2D.new(), "Doors")
 	for index in gates.size():
 		var gate: Dictionary = gates[index]
@@ -165,7 +249,7 @@ func _build() -> void:
 		_node(doors, door, "Passage%02d" % (index + 1))
 		door.set("isHorizontal", gate.horizontal)
 		door.scale = Vector2(2, 2)
-		door.position = _point(gate.cell) - (Vector2(32, 0) if gate.horizontal else Vector2(0, 32))
+		door.position = gate.position
 		if gate.stone:
 			door.set("open", true)
 		else:
@@ -184,7 +268,7 @@ func _build() -> void:
 	_node(objects, camera, "AutoCamera")
 	camera.position = centers[2]
 	var spawnParent := _node(temple, Node2D.new(), "SpawnPoints")
-	for index in 30:
+	for index in rooms.size() / 3:
 		var marker := _node(spawnParent, Marker2D.new(), "Death%02d" % (index + 1)) as Marker2D
 		marker.position = centers[index * 3 + 2]
 		marker.set_meta("roomIndex", index * 3 + 2)
