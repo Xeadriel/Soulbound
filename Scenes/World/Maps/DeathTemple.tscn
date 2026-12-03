@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://ceausjasnh7kj" path="res://Scenes/Players/Player2.tscn" id="9_pd064"]
 [ext_resource type="PackedScene" uid="uid://dbu1akcu0w885" path="res://Scenes/UserInterface/AutoCamera.tscn" id="10_r0mkx"]
 [ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Npc.tscn" id="11_npc"]
-[ext_resource type="Resource" path="res://Resources/Dialogue/DeathTempleStranger.dialogue" id="12_dialogue"]
+[ext_resource type="Resource" uid="uid://33xx0b81ij84" path="res://Resources/Dialogue/DeathTempleStranger.dialogue" id="12_dialogue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7gu1k"]
 size = Vector2(128, 128)
@@ -41,7 +41,7 @@ tile_set = ExtResource("2_nc2ho")
 [node name="Rooms" type="Node2D" parent="2DObjects"]
 
 [node name="Temple01ReturnSanctuary" type="Node2D" parent="2DObjects/Rooms"]
-position = Vector2(4480, 0)
+position = Vector2(4472, 0)
 script = ExtResource("3_5djjn")
 metadata/routeIndex = 0
 metadata/floorRect = Rect2i(70, 0, 9, 9)
@@ -927,7 +927,7 @@ position = Vector2(2976, 384)
 whipAttackSpawner = ExtResource("8_u08id")
 
 [node name="AutoCamera" parent="2DObjects" instance=ExtResource("10_r0mkx")]
-position = Vector2(2976, 352)
+position = Vector2(3176, 356)
 
 [node name="ReturnSanctuary" type="Node2D" parent="2DObjects"]
 position = Vector2(4865, 0)
@@ -946,15 +946,15 @@ script = ExtResource("4_y54xm")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="2DObjects/ReturnSanctuary/ExitDetector"]
 shape = SubResource("RectangleShape2D_7gu1k")
 
-[node name="Stranger" parent="2DObjects/ReturnSanctuary" node_paths=PackedStringArray("players") instance=ExtResource("11_npc")]
+[node name="Bob" parent="2DObjects/ReturnSanctuary" node_paths=PackedStringArray("players") instance=ExtResource("11_npc")]
 position = Vector2(-160, 160)
 dialogue = ExtResource("12_dialogue")
-players = Array[NodePath]([NodePath("../../Players/Sword"), NodePath("../../Players/Mage")])
+players = [NodePath("../../Players/Sword"), NodePath("../../Players/Mage")]
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="Death01" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(2976, 352)
+position = Vector2(4793, 275)
 metadata/roomIndex = 2
 
 [node name="Death02" type="Marker2D" parent="SpawnPoints"]
@@ -998,7 +998,7 @@ position = Vector2(9824, 6432)
 metadata/roomIndex = 32
 
 [node name="Death12" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(6048, 7328)
+position = Vector2(7427, 5623)
 metadata/roomIndex = 35
 
 [node name="Projectiles" type="Node2D" parent="." groups=["ProjectileNode"]]

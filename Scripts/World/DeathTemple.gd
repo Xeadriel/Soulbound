@@ -15,7 +15,7 @@ extends Node2D
 @onready var camera: AutoCamera = $"2DObjects/AutoCamera"
 @onready var status: Label = $HUD/Status
 @onready var exitDetector: PropertyDetectingPlayer = $"2DObjects/ReturnSanctuary/ExitDetector"
-@onready var stranger: Npc = $"2DObjects/ReturnSanctuary/Stranger"
+@onready var stranger: Npc = $"2DObjects/ReturnSanctuary/Bob"
 var finished := false
 var overview := false
 

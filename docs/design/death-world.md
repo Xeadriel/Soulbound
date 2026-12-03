@@ -26,7 +26,7 @@ The realm the players visit when they die. The existing death-god and escape-to-
 
 The NPC's identity, quest objectives, individual rewards, and completion/turn-in rules remain Open. Whether quest availability depends on death count or chalice-driven enemy progression is also Open.
 
-**Built first pass:** [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn) has one stationary, collidable NPC beside its fixed exit, using a goblin frame only as temporary artwork. Either hunter can start a short placeholder conversation through Dialogue Manager 3.10.4. Both hunters wait and the initiating hunter controls the dialogue. **Stranger** and his lines are new placeholders; this does not implement quests or decide his identity. See [NPC placement and controls](death-temple.md#npc-placement).
+**Built first pass:** [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn) has one stationary, collidable NPC beside its fixed exit, using a goblin frame only as temporary artwork. Either hunter can start a short placeholder conversation through Dialogue Manager 3.10.4. Both hunters wait and the initiating hunter controls the dialogue. The NPC node is named **Bob**; his displayed speaker name and lines are editable placeholders. This does not implement quests or decide his identity. See [NPC placement and controls](death-temple.md#npc-placement).
 
 ## Monsters
 

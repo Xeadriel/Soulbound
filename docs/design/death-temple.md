@@ -86,7 +86,7 @@ Open: which attributes scale, how many chalice uses advance an enemy tier, how m
 
 One male NPC stands beside the fixed exit in the Return Sanctuary, leaving the gate and its arrival detector clear. This makes the earlier placement idea concrete without adding a side branch. He uses a single goblin idle frame as temporary artwork, padded to a 64 × 64 frame, but is a `WorldObject` with interaction and collision properties, not an enemy. He has no movement, attacks, HP or goblin logic.
 
-Either hunter can approach and press their interact button (E / O) to talk. Both hunters wait during the shared conversation; only the initiating hunter can advance it, reveal the current line immediately, or leave with their block button (Q / U). Normal conversation completion, cancellation, preview reset, overview and scene removal release the hunters. The short dialogue and the label **Stranger** are new placeholders, not settled lore or identity.
+Either hunter can approach and press their interact button (E / O) to talk. Both hunters wait during the shared conversation; only the initiating hunter can advance it, reveal the current line immediately, or leave with their block button (Q / U). Normal conversation completion, cancellation, preview reset, overview and scene removal release the hunters. The NPC node is named **Bob**; his displayed speaker name and lines are editable placeholders, not settled lore or identity.
 
 The optional real-world quest per death-world visit remains the decided future direction in [death-world.md](death-world.md). Quest assignment, rewards, availability with unfinished quests and turn-in behavior are not implemented by this first conversation.
 
@@ -110,7 +110,7 @@ Six spatial sections form one chain: Last Light, Veil Procession, Hall of Veils,
 
 **Controls:** WASD / IJKL move; E / O interact with wooden doors or the sanctuary NPC. During dialogue the initiating hunter uses E / O to reveal or advance and Q / U to leave. PageDown / PageUp select deeper / shallower starts; Home / End select first / deepest; R resets the selected start. M toggles the overview, pausing player movement until normal view resumes. The return gate reports arrival when both sisters reach it. Manual map edits replaced many of the preview's open stone passages with wooden doors; the authoring utility retains its original door plan.
 
-There are **12 authoring previews**, using three rooms per increment: first starts in room 3, fifth in room 15 and deepest in room 36. Each returns through all smaller room indices to room 1's fixed gate. These markers are layout-review aids, not a campaign death counter, decided room increment or campaign cap. The F6 preview starts a fresh empty session; the main scene is unchanged.
+There are **12 authoring previews**. The builder places them using three rooms per increment: first in room 3, fifth in room 15 and deepest in room 36. Manual edits to the saved scene moved `Death01` near the sanctuary NPC for dialogue testing and also repositioned `Death12`. Each preview follows the route toward room 1's fixed gate. These markers are layout-review aids, not a campaign death counter, decided room increment or campaign cap. The F6 preview starts a fresh empty session.
 
 The scene now contains **map geometry, spawn-depth previews and one stationary, collidable conversation NPC**. Enemy populations, chalice tiers, NPC quests and real-world death/revival transitions remain unimplemented. Doors are not chalice locks or encounter-clear gates.
 

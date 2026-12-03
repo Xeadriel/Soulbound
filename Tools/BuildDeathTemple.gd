@@ -281,7 +281,7 @@ func _build() -> void:
 	var exitArea := _detector(sanctuary, "ExitDetector", Vector2(128, 128))
 	exitArea.position = Vector2(-64, 0)
 	var stranger: Node2D = load("res://Scenes/World/WorldObjects/Npc.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
-	_node(sanctuary, stranger, "Stranger")
+	_node(sanctuary, stranger, "Bob")
 	stranger.position = Vector2(-160, 160)
 	stranger.set("dialogue", load("res://Resources/Dialogue/DeathTempleStranger.dialogue"))
 	# Copy the typed array so scene packing records an override, without an early Player dependency.
