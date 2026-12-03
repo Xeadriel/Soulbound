@@ -16,7 +16,7 @@ inputProfile = ExtResource("input_profile")
 
 [node name="AnimatedSprite2D" parent="." index="0"]
 sprite_frames = ExtResource("0_frames")
-animation = &"dashBack"
+animation = &"idleFront"
 
 [node name="StateAttack" parent="StateMachine" index="2"]
 COOLDOWN = 1000
