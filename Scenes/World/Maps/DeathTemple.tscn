@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b6653e24vrnxw" path="res://Scenes/Players/WhipAttack.tscn" id="8_u08id"]
 [ext_resource type="PackedScene" uid="uid://ceausjasnh7kj" path="res://Scenes/Players/Player2.tscn" id="9_pd064"]
 [ext_resource type="PackedScene" uid="uid://dbu1akcu0w885" path="res://Scenes/UserInterface/AutoCamera.tscn" id="10_r0mkx"]
-[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Npc.tscn" id="11_npc"]
+[ext_resource type="PackedScene" uid="uid://rtkm5aww5ewf" path="res://Scenes/World/WorldObjects/Npc.tscn" id="11_npc"]
 [ext_resource type="Resource" uid="uid://33xx0b81ij84" path="res://Resources/Dialogue/DeathTempleStranger.dialogue" id="12_dialogue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7gu1k"]

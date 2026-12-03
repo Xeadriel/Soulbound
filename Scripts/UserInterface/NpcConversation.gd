@@ -32,7 +32,7 @@ func startConversation(resource: DialogueResource, title: String, initiator: Pla
 	InputBuffer.discardPresses()
 	for player in _participants:
 		player.stateMachine.interrupt("StateConversation", {"conversation": self})
-	_hint.text = "%s: continue  ·  %s: leave" % [_actionName(initiator.inputProfile.interact), _actionName(initiator.inputProfile.block)]
+	_hint.text = "%s: continue" % [_actionName(initiator.inputProfile.interact)]
 	show()
 	set_process(true)
 	_showLine(title)
@@ -42,9 +42,8 @@ func _process(_delta: float) -> void:
 		finish()
 		return
 	var input := _initiator.inputProfile
-	if InputBuffer.consumePress(input.block):
-		finish()
-	elif InputBuffer.consumePress(input.interact) and not _loading:
+
+	if InputBuffer.consumePress(input.interact) and not _loading:
 		if _text.is_typing:
 			_text.skip_typing()
 		elif _line != null:
