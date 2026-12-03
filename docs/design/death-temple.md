@@ -82,9 +82,13 @@ Open: which attributes scale, how many chalice uses advance an enemy tier, how m
 
 ## NPC placement
 
-**Status:** Idea
+**Status:** Decided placement; built stationary conversation placeholder.
 
-Place the male NPC inside a quiet room immediately before the fixed exit. All successful escape routes would pass him without adding a side branch. He still offers one optional real-world quest per death-world visit when spoken to; exact availability with unfinished quests and turn-in behavior remain Open. This placement is a recommendation, not an identity or narrative decision.
+One male NPC stands beside the fixed exit in the Return Sanctuary, leaving the gate and its arrival detector clear. This makes the earlier placement idea concrete without adding a side branch. He uses a single goblin idle frame as temporary artwork, padded to a 64 × 64 frame, but is a `WorldObject` with interaction and collision properties, not an enemy. He has no movement, attacks, HP or goblin logic.
+
+Either hunter can approach and press their interact button (E / O) to talk. Both hunters wait during the shared conversation; only the initiating hunter can advance it, reveal the current line immediately, or leave with their block button (Q / U). Normal conversation completion, cancellation, preview reset, overview and scene removal release the hunters. The short dialogue and the label **Stranger** are new placeholders, not settled lore or identity.
+
+The optional real-world quest per death-world visit remains the decided future direction in [death-world.md](death-world.md). Quest assignment, rewards, availability with unfinished quests and turn-in behavior are not implemented by this first conversation.
 
 ## Built temple map
 
@@ -104,15 +108,19 @@ Six spatial sections form one chain: Last Light, Veil Procession, Hall of Veils,
 
 **Assets:** original `Assets/TileSet/wall_sheetx2.png`, existing `Door.tscn` / `door.png` and `DoorTrigger.tscn` / `stoneDoor.png`. No `Copy` sheet is referenced. [DeathTemple.tres](../../Resources/TileSets/DeathTemple.tres) reuses the 64 × 64 atlas definitions with selected wall collisions and cosmetic paving/fixture alternatives. Original source images and the jungle TileSet are unchanged. Existing door scenes retain their source artwork and behavior.
 
-**Controls:** WASD / IJKL move; E / O operate wooden doors. Stone passage doors start open for inspection. PageDown / PageUp select deeper / shallower starts; Home / End select first / deepest; R resets the selected start. M toggles the overview, pausing player movement until normal view resumes. The return gate reports arrival when both sisters reach it.
+**Controls:** WASD / IJKL move; E / O interact with wooden doors or the sanctuary NPC. During dialogue the initiating hunter uses E / O to reveal or advance and Q / U to leave. PageDown / PageUp select deeper / shallower starts; Home / End select first / deepest; R resets the selected start. M toggles the overview, pausing player movement until normal view resumes. The return gate reports arrival when both sisters reach it. Manual map edits replaced many of the preview's open stone passages with wooden doors; the authoring utility retains its original door plan.
 
 There are **12 authoring previews**, using three rooms per increment: first starts in room 3, fifth in room 15 and deepest in room 36. Each returns through all smaller room indices to room 1's fixed gate. These markers are layout-review aids, not a campaign death counter, decided room increment or campaign cap. The F6 preview starts a fresh empty session; the main scene is unchanged.
 
-Per the requested first pass, this scene contains **map geometry and spawn-depth previews only**. Enemy populations, chalice tiers, NPC quests and real-world death/revival transitions remain unimplemented. Doors are not chalice locks or encounter-clear gates.
+The scene now contains **map geometry, spawn-depth previews and one stationary, collidable conversation NPC**. Enemy populations, chalice tiers, NPC quests and real-world death/revival transitions remain unimplemented. Doors are not chalice locks or encounter-clear gates.
 
 The authoring utility [BuildDeathTemple.gd](../../Tools/BuildDeathTemple.gd) stamps the explicit room plan and saves it using Godot's editor scene packing. To deliberately rebuild, run `<godot> --headless --editor --path . --script res://Tools/BuildDeathTemple.gd`. Rebuilding replaces manual edits to the generated temple scene and TileSet; ordinary play and editor inspection do not run it.
 
+The utility also places the NPC and wires both hunters and [DeathTempleStranger.dialogue](../../Resources/Dialogue/DeathTempleStranger.dialogue). Dialogue Manager 3.10.4 is enabled and pinned in `addons/dialogue_manager`. The lowercase addon directory matches the plugin's resource paths. Game dialogue code lives outside the vendor files. One local vendor fix shallow-copies line data before attaching the runtime resource reference, preventing a resource from retaining itself after a conversation. Preserve or reassess that patch on upgrades.
+
 Validation uses throwaway scenes: connected floors; actual room graph exactly linear; player-sized physics routes through non-rectangular rooms, fixtures, turns and opened passages; safe placement at every depth preview; normal-view restoration and the shared exit. The jungle scene is also smoke-tested for regressions.
+
+The NPC pass additionally checked collision from both sides, range checks, both initiating players, partner input isolation, movement/action suppression, normal completion, cancellation, buffered-input cleanup, reset, overview and removal. The same interaction checks passed on a separately generated temporary temple, preserving the manual map edits. The conversation panel was rendered and inspected at the 640 × 360 game viewport. The architectural, jungle and combat-prototype scenes passed headless smoke runs.
 
 ## Earlier concept and implementation
 

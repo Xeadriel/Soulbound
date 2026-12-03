@@ -15,6 +15,7 @@ extends Node2D
 @onready var camera: AutoCamera = $"2DObjects/AutoCamera"
 @onready var status: Label = $HUD/Status
 @onready var exitDetector: PropertyDetectingPlayer = $"2DObjects/ReturnSanctuary/ExitDetector"
+@onready var stranger: Npc = $"2DObjects/ReturnSanctuary/Stranger"
 var finished := false
 var overview := false
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 
 ## Preview a deeper start without unlocking or changing any room or enemy tier.
 func startPreview(death: int) -> void:
+	stranger.endConversation()
 	if overview:
 		_setOverview(false)
 	previewDeath = clampi(death, 1, $SpawnPoints.get_child_count())
@@ -65,6 +67,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_setOverview(not overview)
 
 func _setOverview(enabled: bool) -> void:
+	stranger.endConversation()
 	overview = enabled
 	$"2DObjects/Players".process_mode = Node.PROCESS_MODE_DISABLED if enabled else Node.PROCESS_MODE_INHERIT
 	camera.set_physics_process(not enabled)

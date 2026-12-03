@@ -46,3 +46,9 @@ func consumePress(action: StringName, bufferMs: int = DEFAULT_BUFFER_MS) -> bool
 ## True while the button is held down. Does not consume anything.
 func isHeld(action: StringName) -> bool:
 	return _held.get(action, false)
+
+## Prevents presses from one input context firing after a conversation opens or closes.
+## Held buttons remain tracked so movement can resume without another key press.
+func discardPresses() -> void:
+	for action in _pressedAt:
+		_pressedAt[action] = _NO_PRESS

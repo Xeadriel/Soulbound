@@ -34,6 +34,10 @@ func enter(_previous_state_path: String, _data := {}) -> void:
 func exit() -> void:
 	pass
 
+## Optional interruption hook shared by players and enemies. Cleanup still belongs in exit().
+func getInterrupted(_newState: String) -> void:
+	pass
+
 ## Called by the state machine when the owner's AnimatedSprite2D finishes an
 ## animation while this state is active.
 func onAnimationFinished(_animationName: String) -> void:

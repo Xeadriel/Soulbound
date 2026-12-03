@@ -1,0 +1,57 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/WorldObjects/Npc.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://Assets/GoblinSpriteSheet.png" id="2_goblin"]
+[ext_resource type="Script" path="res://Scripts/World/WorldObjects/Properties/PropertyInteractable.gd" id="3_interact"]
+[ext_resource type="Script" path="res://Scripts/World/WorldObjects/Properties/PropertyCollidable.gd" id="4_collide"]
+[ext_resource type="PackedScene" path="res://Scenes/UserInterface/NpcConversation.tscn" id="5_conversation"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle"]
+atlas = ExtResource("2_goblin")
+region = Rect2(5, 5, 45, 55)
+margin = Rect2(9, 4, 19, 9)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_npc"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_idle")}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 80.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 16.0
+height = 40.0
+
+[node name="Npc" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_npc")
+animation = &"idle"
+script = ExtResource("1_npc")
+
+[node name="PropertyInteractable" type="Area2D" parent="."]
+collision_layer = 0
+script = ExtResource("3_interact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PropertyInteractable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="PropertyCollidable" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_collide")
+
+[node name="CollisionStaticBody" type="StaticBody2D" parent="PropertyCollidable"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PropertyCollidable/CollisionStaticBody"]
+position = Vector2(0, 6)
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="Conversation" parent="." instance=ExtResource("5_conversation")]
+
+[connection signal="body_entered" from="PropertyInteractable" to="PropertyInteractable" method="onBodyEntered"]
+[connection signal="body_exited" from="PropertyInteractable" to="PropertyInteractable" method="onBodyExited"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://77cpsv2wwd6c"]
+[gd_scene load_steps=14 format=4 uid="uid://77cpsv2wwd6c"]
 
 [ext_resource type="Script" uid="uid://bd42tkrd03pwm" path="res://Scripts/World/DeathTemple.gd" id="1_tvqtt"]
 [ext_resource type="TileSet" uid="uid://b01hm1cu6glv3" path="res://Resources/TileSets/DeathTemple.tres" id="2_nc2ho"]
@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://b6653e24vrnxw" path="res://Scenes/Players/WhipAttack.tscn" id="8_u08id"]
 [ext_resource type="PackedScene" uid="uid://ceausjasnh7kj" path="res://Scenes/Players/Player2.tscn" id="9_pd064"]
 [ext_resource type="PackedScene" uid="uid://dbu1akcu0w885" path="res://Scenes/UserInterface/AutoCamera.tscn" id="10_r0mkx"]
+[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Npc.tscn" id="11_npc"]
+[ext_resource type="Resource" path="res://Resources/Dialogue/DeathTempleStranger.dialogue" id="12_dialogue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7gu1k"]
 size = Vector2(128, 128)
@@ -944,6 +946,11 @@ script = ExtResource("4_y54xm")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="2DObjects/ReturnSanctuary/ExitDetector"]
 shape = SubResource("RectangleShape2D_7gu1k")
 
+[node name="Stranger" parent="2DObjects/ReturnSanctuary" node_paths=PackedStringArray("players") instance=ExtResource("11_npc")]
+position = Vector2(-160, 160)
+dialogue = ExtResource("12_dialogue")
+players = Array[NodePath]([NodePath("../../Players/Sword"), NodePath("../../Players/Mage")])
+
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="Death01" type="Marker2D" parent="SpawnPoints"]
@@ -1015,7 +1022,7 @@ offset_bottom = 322.0
 theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 12
-text = "WASD / IJKL: move · E / O: doors · Shift: dash · M: overview
+text = "WASD / IJKL: move · E / O: interact · Shift: dash · M: overview
 PageDown / PageUp: deeper / shallower · Home / End: first / deepest · R: reset"
 
 [connection signal="body_entered" from="2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" to="2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" method="_on_body_entered"]

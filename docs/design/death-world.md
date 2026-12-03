@@ -26,6 +26,8 @@ The realm the players visit when they die. The existing death-god and escape-to-
 
 The NPC's identity, quest objectives, individual rewards, and completion/turn-in rules remain Open. Whether quest availability depends on death count or chalice-driven enemy progression is also Open.
 
+**Built first pass:** [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn) has one stationary, collidable NPC beside its fixed exit, using a goblin frame only as temporary artwork. Either hunter can start a short placeholder conversation through Dialogue Manager 3.10.4. Both hunters wait and the initiating hunter controls the dialogue. **Stranger** and his lines are new placeholders; this does not implement quests or decide his identity. See [NPC placement and controls](death-temple.md#npc-placement).
+
 ## Monsters
 
 **Status:** Decided
@@ -74,6 +76,7 @@ Both enemies use reusable `Enemy` scenes/state machines and SVG placeholder shee
 - [GameSession.gd](../../Scripts/Session/GameSession.gd) records completed boss kill/entrap outcomes in `chaliceChoices`. It does not yet track individual chalice uses, death-count spawn depth, enemy tiers or NPC quests.
 - The standalone first-visit environment, escape objective and both prototype enemies are implemented in [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn). It remains an earlier enemy test, separate from the temple map.
 - The [authored 36-room temple map](death-temple.md#built-temple-map) is built separately as [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn): saved tiles, functional doors, both players, one exit and selectable spawn-depth previews. It exceeds the requested five-times jungle floor-area scale; the repeated 90-room layout has been replaced. Per the map-first scope, encounters, campaign death progression, NPC quests, chalice enemy tiers and real-world transitions remain unimplemented.
+- The sanctuary NPC uses [Npc.gd](../../Scripts/World/WorldObjects/Npc.gd), `PropertyInteractable` and `PropertyCollidable`. [NpcConversation.gd](../../Scripts/UserInterface/NpcConversation.gd) presents the separate dialogue file, and `StateConversation` holds the two explicitly assigned hunters. The current panel handles linear conversations; response-choice UI remains future work. Quest state still belongs to the game session when implemented.
 
 ## Open questions
 

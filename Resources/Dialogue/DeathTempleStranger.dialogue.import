@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://33xx0b81ij84"
+path="res://.godot/imported/DeathTempleStranger.dialogue-6d2f46f63a0649e73a999574d6f20fe6.tres"
+
+[deps]
+
+source_file="res://Resources/Dialogue/DeathTempleStranger.dialogue"
+dest_files=["res://.godot/imported/DeathTempleStranger.dialogue-6d2f46f63a0649e73a999574d6f20fe6.tres"]
+
+[params]
+
+defaults=true

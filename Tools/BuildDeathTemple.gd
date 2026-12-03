@@ -280,6 +280,14 @@ func _build() -> void:
 	returnDoor.scale = Vector2(2, 2)
 	var exitArea := _detector(sanctuary, "ExitDetector", Vector2(128, 128))
 	exitArea.position = Vector2(-64, 0)
+	var stranger: Node2D = load("res://Scenes/World/WorldObjects/Npc.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	_node(sanctuary, stranger, "Stranger")
+	stranger.position = Vector2(-160, 160)
+	stranger.set("dialogue", load("res://Resources/Dialogue/DeathTempleStranger.dialogue"))
+	# Copy the typed array so scene packing records an override, without an early Player dependency.
+	var participants: Array = stranger.get("players").duplicate()
+	participants.assign([players.get_node("Sword"), players.get_node("Mage")])
+	stranger.set("players", participants)
 	var projectiles := _node(temple, Node2D.new(), "Projectiles")
 	projectiles.add_to_group("ProjectileNode", true)
 	var hud := _node(temple, CanvasLayer.new(), "HUD")
@@ -290,7 +298,7 @@ func _build() -> void:
 	label.add_theme_constant_override("outline_size", 4)
 	label = _node(hud, Label.new(), "Controls") as Label
 	label.position = Vector2(10, 322)
-	label.text = "WASD / IJKL: move · E / O: doors · Shift: dash · M: overview\nPageDown / PageUp: deeper / shallower · Home / End: first / deepest · R: reset"
+	label.text = "WASD / IJKL: move · E / O: interact · Shift: dash · M: overview\nPageDown / PageUp: deeper / shallower · Home / End: first / deepest · R: reset"
 	label.add_theme_font_size_override("font_size", 12)
 	label.add_theme_color_override("font_outline_color", Color(0.04, 0.03, 0.07))
 	label.add_theme_constant_override("outline_size", 4)

@@ -22,6 +22,8 @@ var isShielded : bool = false
 var partner : Player = null
 ## Playtest arenas can prevent death while preserving damage reactions.
 var canDie: bool = true
+## Conversation states hold both hunters and suppress actions polled outside the state machine.
+var isConversing := false
 
 ## Signals attached enemies to release before an encounter is frozen or removed.
 signal grabsReleased
@@ -63,7 +65,8 @@ func _physics_process(delta: float) -> void:
 		super._physics_process(delta)
 		# Preserve collision sliding without feeding reduced speed back into dash/idle.
 		velocity = velocity / multiplier if multiplier > 0.0 else intendedVelocity
-	tryUseChalice()
+	if not isConversing:
+		tryUseChalice()
 	# markers follow facing, not the attack pivot, which keeps turning while blocking
 	blockMarkerPivot.visible = isBlocking
 	blockMarkerPivot.rotation = Facing.toAngle(facing)
