@@ -15,6 +15,7 @@ func _ready() -> void:
 	# Skip normal/debug starting supplies; this encounter needs only basic combat.
 	GlobalStates.session = GameSession.new()
 	for hunter in hunters:
+		hunter.canDie = false
 		hunter.died.connect(_finish.bind("Hunter down"))
 	_wall(Vector2(0, -212), Vector2(768, 24))
 	_wall(Vector2(0, 212), Vector2(768, 24))
