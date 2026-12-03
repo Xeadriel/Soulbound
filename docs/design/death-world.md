@@ -12,7 +12,7 @@ The realm the players visit when they die. The existing death-god and escape-to-
 - On the **fifth death**, the escape route includes all rooms visited on the previous four deaths, plus the newly encountered deeper section. Repeating earlier rooms is intentional; shortcuts must not bypass those required rooms.
 - **Chalice use affects enemies only:** each use of the chalice option in the real world makes death-world enemies more powerful and introduces new, harder types as progression advances. It does not unlock rooms, expand the temple or alter its architecture. Exact scaling and enemy-tier thresholds remain Open.
 - Death count determines spawn depth and route length; chalice use determines enemy power and roster. Avoiding the chalice does not skip temple rooms. The older chalice-gated room/content rule is superseded.
-- The [linear temple sketch](death-temple.md) illustrates this sequence and proposes architecture and obstacles. The art's room counts, NPC placement and architectural details remain Draft; this update does not modify a Godot scene.
+- The [linear temple sketch](death-temple.md) illustrates this sequence and proposes architecture and obstacles. The art's room counts and architectural details remain Draft; the built preview and subsequent decisions are recorded there separately.
 
 ## Quest NPC and optional progression
 
@@ -56,17 +56,23 @@ Open [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn
 
 **Core behavior — Decided:** slow-moving shadows appear in numbers and attach to players. One grab slows, two slow severely, and three immobilize and deal **1 HP every 2 seconds**. Damage uses one timer per victim, starting after two continuous seconds at three grabs and clearing immediately below three. Attacks, aiming and blocking stay available; either sister can kill attached shadows to free herself or her partner. Grabs also slow dash; dash does not shed them. New grabs cannot attach during an active dash. Surrounding-shadow damage cannot be directionally blocked.
 
-**Initial tuning — Draft for playtest:** `GraspingShadow` has 1 HP and pursues at 40 units/s. Movement multipliers for zero/one/two/three grabs are 100%/70%/40%/0%, applied to walking, block movement and dash. Its reach warns for 0.4 s within 40 units and checks range again before attaching. A miss leaves 0.8 s recovery. Attached shadows occupy three hittable positions about 56 units from the victim. A full victim is skipped in favor of the other sister; if both are full, unattached shadows wait nearby. No passive contact damage.
+**Initial tuning — Draft for playtest:** `GraspingShadow` has 1 HP and pursues at 40 units/s. Movement multipliers for zero/one/two/three grabs are 100%/70%/40%/0%, applied to walking, block movement and dash. Its reach warns for 0.4 s within 40 units and checks range and line of sight again before attaching, including closed doors. A miss leaves 0.8 s recovery. Attached shadows occupy three hittable positions about 56 units from the victim. A full victim is skipped in favor of the other sister; if both are full, unattached shadows wait nearby. No passive contact damage.
 
 ### Dashing Spectre
 
 **Status:** Draft for playtest
 
-`DashingSpectre` is a taller, pale-faced spirit that pressures a line through the swarm. It has 3 HP and approaches at 55 units/s. Within 220 units and with clear line of sight, it snapshots its target's position and warns along a fixed lane for 1 s. It then charges at 300 units/s for at most 240 units, stopping at solid boundaries, followed by 1.5 s stationary recovery. Warning lines end at boundaries.
+`DashingSpectre` is a taller, pale-faced spirit that pressures a line through the swarm. It has 3 HP and approaches at 55 units/s. Within 220 units and with clear line of sight, it snapshots its target's position and warns along a fixed lane for 1 s. It then charges at 300 units/s for at most 240 units, stopping at solid boundaries, followed by 1.5 s stationary recovery. Warning and movement use full-body shape checks against walls and world objects, including closed doors and Bob. A door opening cannot extend an already warned charge; a door closing can shorten it.
 
 A charge deals 1 HP at most once to each player, including consuming that player's contact when blocked. It uses normal directional blocking, has no passive contact damage, and alternates targets between cycles. Normal hits do not cancel its committed attack. Shadow attachment restrictions make the charge more threatening, while its fixed aim and recovery preserve opportunities to evade, block or rescue.
 
-Both enemies use reusable `Enemy` scenes/state machines and SVG placeholder sheets with 64 × 64 cells. The barren-clearing layout above records the earlier combat prototype, not the new temple setting. The temple concept is documentation/artwork only; the light remains the prototype escape marker.
+Both enemies use reusable `Enemy` scenes/state machines and SVG placeholder sheets with 64 × 64 cells. They use navigation agents in the temple, retaining direct movement in the standalone prototype without a navmesh. The barren-clearing layout above records the earlier combat prototype; the light remains that prototype's escape marker.
+
+## Timed temple encounters
+
+**Status:** Decided preview scope and starting tuning.
+
+The first three rooms of the authored temple repeatedly spawn grabbers every 4 seconds and chargers every 12 seconds, with separate caps of 8 and 3 alive per originating room. First warnings wait 3 and 6 seconds respectively; each warning lasts 0.75 seconds. Either hunter activates a room. Empty rooms pause production and warnings while existing monsters persist. Bob's dialogue and the overview pause temple combat, including grab damage. Preview reset removes encounters and re-arms the initial waits. These rules do not decide campaign visit persistence, chalice scaling or combat-clear requirements. See [settings and editable spawn positions](death-temple.md#first-three-room-encounters).
 
 ## Built status
 
@@ -75,7 +81,7 @@ Both enemies use reusable `Enemy` scenes/state machines and SVG placeholder shee
 - [Player.gd](../../Scripts/Players/Player.gd) implements shadow attachment slots, movement scaling and periodic grab damage. It emits `EventBus.playerDied`, but there is no listener implementing dungeon-to-death-world travel or revival.
 - [GameSession.gd](../../Scripts/Session/GameSession.gd) records completed boss kill/entrap outcomes in `chaliceChoices`. It does not yet track individual chalice uses, death-count spawn depth, enemy tiers or NPC quests.
 - The standalone first-visit environment, escape objective and both prototype enemies are implemented in [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn). It remains an earlier enemy test, separate from the temple map.
-- The [authored 36-room temple map](death-temple.md#built-temple-map) is built separately as [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn): saved tiles, functional doors, both players, one exit and selectable spawn-depth previews. It exceeds the requested five-times jungle floor-area scale; the repeated 90-room layout has been replaced. Per the map-first scope, encounters, campaign death progression, NPC quests, chalice enemy tiers and real-world transitions remain unimplemented.
+- The [authored 36-room temple map](death-temple.md#built-temple-map) is built separately as [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn): saved tiles, functional doors, both players, one exit, selectable spawn-depth previews and timed encounters in rooms 1–3. It exceeds the requested five-times jungle floor-area scale; the repeated 90-room layout has been replaced. Later-room encounters, campaign death progression, NPC quests, chalice enemy tiers and real-world transitions remain unimplemented.
 - The sanctuary NPC uses [Npc.gd](../../Scripts/World/WorldObjects/Npc.gd), `PropertyInteractable` and `PropertyCollidable`. [NpcConversation.gd](../../Scripts/UserInterface/NpcConversation.gd) presents the separate dialogue file, and `StateConversation` holds the two explicitly assigned hunters. The current panel handles linear conversations; response-choice UI remains future work. Quest state still belongs to the game session when implemented.
 
 ## Open questions
@@ -84,7 +90,7 @@ Both enemies use reusable `Enemy` scenes/state machines and SVG placeholder shee
 
 - How many rooms or room groups does each death add before the earlier escape route? What is the maximum supported depth, and what happens after reaching it?
 - Which co-op death events advance the shared depth counter? Do defeats inside the death world count, and how are simultaneous player deaths handled?
-- How do enemies and encounter states reset between visits, and which individual rooms require combat completion before proceeding?
+- How do enemies and encounter states reset between campaign visits, and which individual rooms require combat completion before proceeding? The first three preview rooms' timer, cap, pause and reset rules are Decided above; they add no combat-clear locks.
 - Which enemy attributes scale with chalice use, and which harder types appear at each tier? How do multiple chalice uses within one boss encounter count?
 - Who is the NPC, and what quests and optional rewards does he offer?
 - What happens on a later visit if the previous quest is unfinished, and how are quests completed and rewards claimed?

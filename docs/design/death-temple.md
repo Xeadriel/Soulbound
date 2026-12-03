@@ -86,7 +86,7 @@ Open: which attributes scale, how many chalice uses advance an enemy tier, how m
 
 One male NPC stands beside the fixed exit in the Return Sanctuary, leaving the gate and its arrival detector clear. This makes the earlier placement idea concrete without adding a side branch. He uses a single goblin idle frame as temporary artwork, padded to a 64 × 64 frame, but is a `WorldObject` with interaction and collision properties, not an enemy. He has no movement, attacks, HP or goblin logic.
 
-Either hunter can approach and press their interact button (E / O) to talk. Both hunters wait during the shared conversation; only the initiating hunter can advance it, reveal the current line immediately, or leave with their block button (Q / U). Normal conversation completion, cancellation, preview reset, overview and scene removal release the hunters. The NPC node is named **Bob**; his displayed speaker name and lines are editable placeholders, not settled lore or identity.
+Either hunter can approach and press their interact button (E / O) to talk. Both hunters wait during the shared conversation; only the initiating hunter can reveal or advance the current line with E / O. Temple combat pauses during dialogue, including grab damage, enemies, attacks and spawn warnings. Normal conversation completion, preview reset, overview and scene removal release the hunters. The NPC node is named **Bob**; his displayed speaker name and lines are editable placeholders, not settled lore or identity.
 
 The optional real-world quest per death-world visit remains the decided future direction in [death-world.md](death-world.md). Quest assignment, rewards, availability with unfinished quests and turn-in behavior are not implemented by this first conversation.
 
@@ -108,19 +108,51 @@ Six spatial sections form one chain: Last Light, Veil Procession, Hall of Veils,
 
 **Assets:** original `Assets/TileSet/wall_sheetx2.png`, existing `Door.tscn` / `door.png` and `DoorTrigger.tscn` / `stoneDoor.png`. No `Copy` sheet is referenced. [DeathTemple.tres](../../Resources/TileSets/DeathTemple.tres) reuses the 64 × 64 atlas definitions with selected wall collisions and cosmetic paving/fixture alternatives. Original source images and the jungle TileSet are unchanged. Existing door scenes retain their source artwork and behavior.
 
-**Controls:** WASD / IJKL move; E / O interact with wooden doors or the sanctuary NPC. During dialogue the initiating hunter uses E / O to reveal or advance and Q / U to leave. PageDown / PageUp select deeper / shallower starts; Home / End select first / deepest; R resets the selected start. M toggles the overview, pausing player movement until normal view resumes. The return gate reports arrival when both sisters reach it. Manual map edits replaced many of the preview's open stone passages with wooden doors; the authoring utility retains its original door plan.
+**Controls:** WASD / IJKL move; E / O interact with wooden doors or the sanctuary NPC. During dialogue the initiating hunter uses E / O to reveal or advance. PageDown / PageUp select deeper / shallower starts; Home / End select first / deepest; R resets the selected start and encounters. M toggles the overview, pausing temple combat until normal view resumes. The return gate reports arrival when both sisters reach it. Manual map edits replaced many of the preview's open stone passages with wooden doors; the authoring utility retains its original door plan.
 
 There are **12 authoring previews**. The builder places them using three rooms per increment: first in room 3, fifth in room 15 and deepest in room 36. Manual edits to the saved scene moved `Death01` near the sanctuary NPC for dialogue testing and also repositioned `Death12`. Each preview follows the route toward room 1's fixed gate. These markers are layout-review aids, not a campaign death counter, decided room increment or campaign cap. The F6 preview starts a fresh empty session.
 
-The scene now contains **map geometry, spawn-depth previews and one stationary, collidable conversation NPC**. Enemy populations, chalice tiers, NPC quests and real-world death/revival transitions remain unimplemented. Doors are not chalice locks or encounter-clear gates.
+The scene now contains **map geometry, spawn-depth previews, one stationary conversation NPC and timed encounters in the first three rooms**. Later-room populations, chalice tiers, NPC quests and real-world death/revival transitions remain unimplemented. Doors are not chalice locks or encounter-clear gates.
 
-The authoring utility [BuildDeathTemple.gd](../../Tools/BuildDeathTemple.gd) stamps the explicit room plan and saves it using Godot's editor scene packing. To deliberately rebuild, run `<godot> --headless --editor --path . --script res://Tools/BuildDeathTemple.gd`. Rebuilding replaces manual edits to the generated temple scene and TileSet; ordinary play and editor inspection do not run it.
+## First three room encounters
+
+**Status:** Decided preview scope and starting tuning; campaign visit persistence remains Open.
+
+Rooms 1–3 each have two `EnemySpawner` nodes, sharing three editable `Marker2D` children under `EnemySpawnPoints`. They produce the existing `GraspingShadow` grabber and `DashingSpectre` charger, one monster per attempt. The escape route passes these rooms in order 3 → 2 → 1 → fixed exit. Rooms 4–36 have no spawners in this pass.
+
+| Setting | Grabbers | Chargers |
+|---|---|---|
+| Maximum alive per originating room | 8 | 3 |
+| Initial wait before warning | 3 s | 6 s |
+| Repeat interval | 4 s | 12 s |
+| Warning duration | 0.75 s | 0.75 s |
+| Interval jitter | 0 | 0 |
+
+Pending warnings count toward the cap. A monster continues occupying its originating spawner's slot when it pursues into another room. After a full cap loses a monster, the spawner waits a whole repeat interval before refilling. These independent caps do not change the jungle miniboss's Goblin/Wizard sacrifice rules.
+
+| Room | Shared marker positions, relative to the room |
+|---|---|
+| `Temple01ReturnSanctuary` | (168, 352), (488, 416), (296, 480) |
+| `Temple02ThresholdOfAsh` | (160, 160), (352, 288), (608, 160) |
+| `Temple03AwakeningChapel` | (96, 160), (224, 288), (352, 160) |
+
+Either hunter entering starts that room's timers after the temple navigation mesh is ready. Empty rooms pause their timers and pending warnings, preserving the remaining wait; returning resumes them. Existing monsters remain alive and may pursue beyond their room. A spawn must be at least 125 units from either hunter and 50 from another enemy or pending warning. Selection and materialization both check safety, including the enemy's body shape against walls, closed doors and Bob. If no point is safe, spawning waits and retries.
+
+Talking to Bob or opening the overview pauses all temple players, enemies, projectiles, spawners and warnings. Dialogue text and controls remain active. Pause reasons are independent of each other and of the global pause menu. Reset or depth selection cancels warnings, removes owned monsters and attacks, releases grabs, heals and teleports the hunters, then re-arms occupied-room initial waits. It does not change doors, geometry or campaign progress.
+
+Both spirits use the temple's baked navigation mesh. The charger checks its full body width against world objects while warning and moving, and never exceeds its warned endpoint if a door opens. The grabber rechecks line of sight before attaching, preventing grabs through a closed door. Their standalone combat prototype retains direct movement when no navigation mesh exists.
+
+## Authoring and verification
+
+The authoring utility [BuildDeathTemple.gd](../../Tools/BuildDeathTemple.gd) stamps the explicit room plan, navigation, shared spawn markers and six spawners, then saves them using Godot's editor scene packing. To deliberately rebuild, run `<godot> --headless --editor --path . --script res://Tools/BuildDeathTemple.gd`. Rebuilding replaces manual edits to the generated temple scene and TileSet; ordinary play and editor inspection do not run it.
 
 The utility also places the NPC and wires both hunters and [DeathTempleStranger.dialogue](../../Resources/Dialogue/DeathTempleStranger.dialogue). Dialogue Manager 3.10.4 is enabled and pinned in `addons/dialogue_manager`. The lowercase addon directory matches the plugin's resource paths. Game dialogue code lives outside the vendor files. One local vendor fix shallow-copies line data before attaching the runtime resource reference, preventing a resource from retaining itself after a conversation. Preserve or reassess that patch on upgrades.
 
 Validation uses throwaway scenes: connected floors; actual room graph exactly linear; player-sized physics routes through non-rectangular rooms, fixtures, turns and opened passages; safe placement at every depth preview; normal-view restoration and the shared exit. The jungle scene is also smoke-tested for regressions.
 
 The NPC pass additionally checked collision from both sides, range checks, both initiating players, partner input isolation, movement/action suppression, normal completion, cancellation, buffered-input cleanup, reset, overview and removal. The same interaction checks passed on a separately generated temporary temple, preserving the manual map edits. The conversation panel was rendered and inspected at the 640 × 360 game viewport. The architectural, jungle and combat-prototype scenes passed headless smoke runs.
+
+The timed-encounter pass checked both the saved temple and a separately generated temporary copy: real initial/repeat timing, all three rooms' 8/3 caps and refills, ownership beyond room bounds, shared warning reservations, last-moment player exclusion, and empty-room warning pause/resume. Three attached grabbers and a live projectile verified dialogue/overview pauses, independent pause reasons and same-room reset cleanup. Door tests covered full-body warning clipping, closing during a charge, opening after commitment, initial overlap, player pass-through damage/blocking and grabs blocked by doors. Jungle integration verified local projectile ownership and pause scope, all spawn positions' collision/navigation clearance, actual spirit path generation and unchanged legacy minion counting. Temple, jungle and standalone combat-prototype headless smoke runs passed. Throwaway test scenes were removed after verification; the builder did not overwrite the manually edited temple.
 
 ## Earlier concept and implementation
 

@@ -36,6 +36,8 @@ func findGrabTarget() -> Player:
 func tryGrab() -> bool:
 	if not is_instance_valid(target) or global_position.distance_to(target.global_position) > grabRange:
 		return false
+	if not hasLineOfSightTo(target):
+		return false
 	attachmentSlot = target.registerGrab(self)
 	if attachmentSlot < 0:
 		return false

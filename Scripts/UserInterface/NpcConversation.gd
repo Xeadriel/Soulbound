@@ -1,6 +1,10 @@
 class_name NpcConversation extends CanvasLayer
 ## Displays Dialogue Manager lines while only the initiating hunter advances the conversation.
 
+## Maps can suspend combat without pausing this panel or changing its controls.
+signal conversationStarted
+signal conversationFinished
+
 var active := false
 var _participants: Array[Player] = []
 var _initiator: Player
@@ -35,6 +39,7 @@ func startConversation(resource: DialogueResource, title: String, initiator: Pla
 	_hint.text = "%s: continue" % [_actionName(initiator.inputProfile.interact)]
 	show()
 	set_process(true)
+	conversationStarted.emit()
 	_showLine(title)
 
 func _process(_delta: float) -> void:
@@ -85,6 +90,7 @@ func finish() -> void:
 	InputBuffer.discardPresses()
 	hide()
 	set_process(false)
+	conversationFinished.emit()
 
 func _exit_tree() -> void:
 	finish()

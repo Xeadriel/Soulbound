@@ -18,6 +18,11 @@ var cellOwners: Dictionary[Vector2i, int] = {}
 var anchors: Array[Vector2i] = []
 var basinCells: Dictionary[Vector2i, bool] = {}
 const SECTIONS := ["Last Light", "Veil Procession", "Hall of Veils", "Still Waters", "Echoes and Judgment", "Deep Sanctums"]
+const ENCOUNTER_POINTS := [
+	[Vector2(168, 352), Vector2(488, 416), Vector2(296, 480)],
+	[Vector2(160, 160), Vector2(352, 288), Vector2(608, 160)],
+	[Vector2(96, 160), Vector2(224, 288), Vector2(352, 160)],
+]
 
 func _initialize() -> void:
 	_build.call_deferred()
@@ -30,6 +35,29 @@ func _node(parent: Node, child: Node, nodeName: String) -> Node:
 
 func _point(cell: Vector2i) -> Vector2:
 	return Vector2(cell * TILE) + Vector2.ONE * TILE / 2.0
+
+func _addRoomSpawns(room: Node2D, index: int) -> void:
+	var pointsParent := _node(room, Node2D.new(), "EnemySpawnPoints")
+	var points: Array[Marker2D] = []
+	for pointIndex in ENCOUNTER_POINTS[index].size():
+		var point := _node(pointsParent, Marker2D.new(), "Point%d" % (pointIndex + 1)) as Marker2D
+		point.position = ENCOUNTER_POINTS[index][pointIndex]
+		points.append(point)
+	for species in 2:
+		var spawner := _node(room, Node2D.new(), "GrabberSpawner" if species == 0 else "ChargerSpawner")
+		spawner.set_script(load("res://Scripts/Enemies/EnemySpawner.gd"))
+		var scenes: Array[PackedScene] = [load("res://Scenes/Enemies/GraspingShadow.tscn" if species == 0 else "res://Scenes/Enemies/DashingSpectre.tscn")]
+		spawner.set("enemyScenes", scenes)
+		spawner.set("spawnPoints", points)
+		spawner.set("countOwnedEnemies", true)
+		spawner.set("pauseWhenRoomEmpty", true)
+		spawner.set("maxAlive", 8 if species == 0 else 3)
+		spawner.set("initialDelay", 3.0 if species == 0 else 6.0)
+		spawner.set("minInterval", 4.0 if species == 0 else 12.0)
+		spawner.set("maxInterval", 4.0 if species == 0 else 12.0)
+		spawner.set("intervalJitter", 0.0)
+		var frames: SpriteFrames = load("res://Resources/SpriteFrames/ShadowFrames.tres" if species == 0 else "res://Resources/SpriteFrames/SpectreFrames.tres")
+		spawner.set("warningTexture", frames.get_frame_texture("idleFront", 0))
 
 func _center(rect: Rect2i) -> Vector2i:
 	return rect.position + rect.size / 2
@@ -195,6 +223,8 @@ func _build() -> void:
 	var terrain := _node(temple, TileMapLayer.new(), "TileMap") as TileMapLayer
 	terrain.tile_set = tiles
 	terrain.modulate = Color.WHITE
+	var navigation := _node(terrain, NavigationRegion2D.new(), "EnemyNavigation")
+	navigation.set_script(load("res://Scripts/World/EnemyNavigation.gd"))
 	for cell: Vector2i in floorCells:
 		terrain.set_cell(cell, SOURCE, FLOOR, _floorAlternative(cell))
 	var walls: Dictionary[Vector2i, bool] = {}
@@ -241,6 +271,8 @@ func _build() -> void:
 		for vertex in polygon.size():
 			polygon[vertex] *= TILE
 		collider.polygon = polygon
+		if index < ENCOUNTER_POINTS.size():
+			_addRoomSpawns(room, index)
 	var doors := _node(objects, Node2D.new(), "Doors")
 	for index in gates.size():
 		var gate: Dictionary = gates[index]
@@ -290,6 +322,16 @@ func _build() -> void:
 	stranger.set("players", participants)
 	var projectiles := _node(temple, Node2D.new(), "Projectiles")
 	projectiles.add_to_group("ProjectileNode", true)
+	players.get_node("Mage").set("projectileParent", projectiles)
+	var encounters := _node(temple, Node.new(), "Encounters")
+	encounters.set_script(load("res://Scripts/World/DeathTempleEncounters.gd"))
+	var encounterRooms: Array = encounters.get("rooms").duplicate()
+	encounterRooms.assign(roomParent.get_children().slice(0, ENCOUNTER_POINTS.size()))
+	encounters.set("rooms", encounterRooms)
+	encounters.set("playersRoot", players)
+	encounters.set("projectilesRoot", projectiles)
+	encounters.set("navigation", navigation)
+	encounters.set("npc", stranger)
 	var hud := _node(temple, CanvasLayer.new(), "HUD")
 	var label := _node(hud, Label.new(), "Status") as Label
 	label.position = Vector2(10, 7)

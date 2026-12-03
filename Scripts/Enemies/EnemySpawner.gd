@@ -1,14 +1,18 @@
 class_name EnemySpawner extends Node2D
-## Slowly repopulates its room with enemies, up to a cap. Spawn positions are its
-## Marker2D children. Starts when the room wakes up; stop() ends it, e.g. from an
-## EnemyCounter's enemiesCleared.
-##
-## The cap counts every minion alive in the room (Room.minionEnemies()), pre-placed
-## ones included, so minions the miniboss sacrifices make room for new ones.
+## Timed room refills. Legacy rooms count all sacrifice-eligible minions; spirit
+## encounters opt into independent ownership, shared safe points and suspendable warnings.
+
+signal enemySpawned(enemy: Enemy)
 
 ## Scenes to spawn, one picked at random per spawn.
 @export var enemyScenes : Array[PackedScene] = []
-## Most minions alive in the room at once. Nothing spawns while the room is at the cap.
+## Shared editor markers let two species use the same locations. Empty uses Marker2D children.
+@export var spawnPoints: Array[Marker2D] = []
+## Keeps species caps independent without changing the miniboss's room-minion rules.
+@export var countOwnedEnemies := false
+## Empty rooms keep existing enemies but stop producing reinforcements.
+@export var pauseWhenRoomEmpty := false
+## Maximum owned enemies or room minions, including pending warnings.
 @export var maxAlive := 4
 ## Wait before the first spawn once the room wakes up, in seconds.
 @export var initialDelay := 8.0
@@ -29,22 +33,35 @@ class_name EnemySpawner extends Node2D
 
 ## How often a full room (or one with no usable spawn point) is checked again, in seconds.
 const RECHECK_INTERVAL := 1.0
+const RESERVATION_GROUP := &"enemySpawnReservations"
 
 var _room : Room
 var _points : Array[Marker2D] = []
 var _timer : Timer
 var _running := false
+var _owned: Array[Enemy] = []
+var _warnings: Dictionary[int, Dictionary] = {}
+var _nextWarningId := 0
+var _generation := 0
+var _suspensions: Dictionary[StringName, bool] = {}
+var _baseProcessMode: ProcessMode
+var _footprints: Dictionary[PackedScene, Array] = {}
 ## False while the room is full. When a slot frees up, the spawner first waits a
 ## whole interval, so killing a minion does not bring a new one a second later.
 var _spawnDue := false
 ## Spawns whose warning is still showing. They count toward the cap.
-var _pendingSpawns := 0
+var _pendingSpawns: int:
+	get:
+		return _warnings.size()
 
 func _ready() -> void:
 	assert(not enemyScenes.is_empty(), "EnemySpawner needs at least one enemy scene")
-	for child in get_children():
-		if child is Marker2D:
-			_points.append(child)
+	_baseProcessMode = process_mode
+	_points.assign(spawnPoints)
+	if _points.is_empty():
+		for child in get_children():
+			if child is Marker2D:
+				_points.append(child)
 	assert(not _points.is_empty(), "EnemySpawner needs Marker2D children as spawn points")
 
 	_timer = Timer.new()
@@ -54,31 +71,71 @@ func _ready() -> void:
 
 	_room = Room.containing(self)
 	assert(_room != null, "EnemySpawner has to be inside a Room")
+	if countOwnedEnemies:
+		for scene in enemyScenes:
+			_cacheFootprints(scene)
+	if pauseWhenRoomEmpty:
+		_room.occupancyChanged.connect(_onOccupancyChanged)
+		setSuspended(&"empty", not _room.isOccupied())
 	if _room.isAwake:
 		start()
 	else:
 		_room.awakened.connect(start, CONNECT_ONE_SHOT)
+	process_mode = _baseProcessMode if _suspensions.is_empty() else Node.PROCESS_MODE_DISABLED
 
 func start() -> void:
 	if _running:
 		return
 	_running = true
 	_spawnDue = true
-	_timer.start(initialDelay)
+	_timer.start(maxf(initialDelay, 0.001))
 
-## Stops spawning. With [param killRemaining] the minions still alive in the room die too.
+## Independent reasons prevent closing dialogue from waking an empty room's timers.
+func setSuspended(reason: StringName, suspended: bool) -> void:
+	if suspended:
+		_suspensions[reason] = true
+	else:
+		_suspensions.erase(reason)
+	if is_node_ready():
+		process_mode = _baseProcessMode if _suspensions.is_empty() else Node.PROCESS_MODE_DISABLED
+
+## Explicitly re-arms a preview even if Room.awakened already fired on an earlier run.
+func refreshActivity() -> void:
+	if pauseWhenRoomEmpty:
+		_onOccupancyChanged(_room.isOccupied())
+
+func _onOccupancyChanged(occupied: bool) -> void:
+	setSuspended(&"empty", not occupied)
+	if occupied:
+		start()
+
+## Owned enemies remain counted while following a hunter into a different room.
+func ownedEnemies() -> Array[Enemy]:
+	var result: Array[Enemy] = []
+	for enemy in _owned:
+		if is_instance_valid(enemy) and not enemy.is_queued_for_deletion() and enemy.hp > 0:
+			result.append(enemy)
+	_owned = result
+	return result
+
+## Stops warnings and production; optionally kills owned enemies or legacy room minions.
 func stop(killRemaining := false) -> void:
 	_running = false
 	_timer.stop()
+	_generation += 1
+	for pending in _warnings.values():
+		pending.node.queue_free()
+	_warnings.clear()
 	if killRemaining:
-		for enemy in _room.minionEnemies():
+		var enemies := ownedEnemies() if countOwnedEnemies else _room.minionEnemies()
+		for enemy in enemies:
 			enemy.takeDamage(9999)
 
 func _aliveCount() -> int:
-	return _room.minionEnemies().size() + _pendingSpawns
+	return (ownedEnemies().size() if countOwnedEnemies else _room.minionEnemies().size()) + _pendingSpawns
 
 func _onTimerTimeout() -> void:
-	if not _running:
+	if not _running or not _suspensions.is_empty():
 		return
 	if _aliveCount() >= maxAlive:
 		_spawnDue = false
@@ -90,62 +147,113 @@ func _onTimerTimeout() -> void:
 		_timer.start(_nextInterval())
 		return
 
-	var point := _pickSpawnPoint()
+	var scene: PackedScene = enemyScenes.pick_random()
+	var point := _pickSpawnPoint(scene)
 	if point == null:
 		_timer.start(RECHECK_INTERVAL)
 		return
-	_spawnAt(point.global_position)
+	_spawnAt(point.global_position, scene)
 	_timer.start(_nextInterval())
 
 func _nextInterval() -> float:
-	var fill := clampf(float(_aliveCount()) / maxAlive, 0.0, 1.0)
+	var fill := clampf(float(_aliveCount()) / maxi(maxAlive, 1), 0.0, 1.0)
 	var wait := lerpf(minInterval, maxInterval, fill) + randf_range(-intervalJitter, intervalJitter)
 	return maxf(wait, RECHECK_INTERVAL)
 
 ## A random spawn point away from the players and the other minions, or null if there is none.
-func _pickSpawnPoint() -> Marker2D:
-	var players := get_tree().get_nodes_in_group("Players")
-	var minions := _room.minionEnemies()
+func _pickSpawnPoint(scene: PackedScene = null) -> Marker2D:
+	if scene == null:
+		scene = enemyScenes[0]
 	var usable : Array[Marker2D] = []
 	for point in _points:
-		if _isNear(point.global_position, players, minPlayerDistance):
-			continue
-		if _isNear(point.global_position, minions, minEnemyDistance):
-			continue
-		usable.append(point)
+		if is_instance_valid(point) and _isUsable(point.global_position, scene):
+			usable.append(point)
 	return usable.pick_random() if not usable.is_empty() else null
 
 func _isNear(pos: Vector2, nodes: Array, distance: float) -> bool:
 	for node : Node2D in nodes:
+		if not is_instance_valid(node) or node.is_queued_for_deletion():
+			continue
+		if node is Enemy and node.hp <= 0:
+			continue
 		if node.global_position.distance_to(pos) < distance:
 			return true
 	return false
 
-func _spawnAt(pos: Vector2) -> void:
-	if warningTime > 0:
-		_pendingSpawns += 1
-		var warning := _showWarning(pos)
-		await get_tree().create_timer(warningTime, false).timeout
-		_pendingSpawns -= 1
-		if warning != null:
-			warning.queue_free()
-		if not _running:
-			return
+func _isUsable(pos: Vector2, scene: PackedScene, ownWarning: Node2D = null) -> bool:
+	if _isNear(pos, get_tree().get_nodes_in_group("Players"), minPlayerDistance):
+		return false
+	var enemies: Array = get_tree().get_nodes_in_group(Enemy.GROUP) if countOwnedEnemies else _room.minionEnemies()
+	if _isNear(pos, enemies, minEnemyDistance):
+		return false
+	if not countOwnedEnemies:
+		return true
+	var reservations := get_tree().get_nodes_in_group(RESERVATION_GROUP)
+	reservations.erase(ownWarning)
+	if _isNear(pos, reservations, minEnemyDistance):
+		return false
+	for footprint: Dictionary in _footprints[scene]:
+		var query := PhysicsShapeQueryParameters2D.new()
+		query.shape = footprint.shape
+		query.transform = Transform2D(_room.global_transform.x, _room.global_transform.y, pos) * footprint.transform
+		query.collision_mask = PhysicsLayers.bit(PhysicsLayers.OBSTACLE) | PhysicsLayers.bit(PhysicsLayers.PLAYER)
+		if not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty():
+			return false
+	return true
 
-	var enemy : Enemy = enemyScenes.pick_random().instantiate()
+func _cacheFootprints(scene: PackedScene) -> void:
+	var sample: Node2D = scene.instantiate()
+	var shapes: Array = []
+	for child in sample.get_children():
+		if child is CollisionShape2D and not child.disabled and child.shape != null:
+			var basis := Transform2D(sample.rotation, sample.scale, sample.skew, Vector2.ZERO)
+			shapes.append({"shape": child.shape, "transform": basis * child.transform})
+	assert(not shapes.is_empty(), "Safe spawns need a body CollisionShape2D")
+	_footprints[scene] = shapes
+	sample.free()
+
+func _spawnAt(pos: Vector2, scene: PackedScene) -> void:
+	if warningTime <= 0:
+		_materialize(pos, scene)
+		return
+	var warning := Node2D.new()
+	add_child(warning)
+	warning.global_position = pos
+	if countOwnedEnemies:
+		warning.add_to_group(RESERVATION_GROUP)
+	if warningTexture != null:
+		var sprite := Sprite2D.new()
+		sprite.texture = warningTexture
+		warning.add_child(sprite)
+		var tween := sprite.create_tween().set_loops()
+		tween.tween_property(sprite, "modulate:a", 0.2, 0.15)
+		tween.tween_property(sprite, "modulate:a", 1.0, 0.15)
+	var timer := Timer.new()
+	timer.one_shot = true
+	warning.add_child(timer)
+	var id := _nextWarningId
+	_nextWarningId += 1
+	_warnings[id] = {"node": warning, "scene": scene, "generation": _generation}
+	timer.timeout.connect(_onWarningFinished.bind(id))
+	timer.start(warningTime)
+
+func _onWarningFinished(id: int) -> void:
+	if not _warnings.has(id):
+		return
+	var pending: Dictionary = _warnings[id]
+	_warnings.erase(id)
+	var warning: Node2D = pending.node
+	if _running and pending.generation == _generation and _suspensions.is_empty():
+		if not countOwnedEnemies or (_aliveCount() < maxAlive and _isUsable(warning.global_position, pending.scene, warning)):
+			_materialize(warning.global_position, pending.scene)
+	warning.queue_free()
+
+func _materialize(pos: Vector2, scene: PackedScene) -> void:
+	var enemy: Enemy = scene.instantiate()
 	# set before adding, so the enemy is in place when its _ready runs
 	enemy.position = _room.to_local(pos)
 	# added to the room so it wakes right away and the miniboss can sacrifice it
+	if countOwnedEnemies:
+		_owned.append(enemy)
 	_room.add_child(enemy)
-
-func _showWarning(pos: Vector2) -> Sprite2D:
-	if warningTexture == null:
-		return null
-	var sprite := Sprite2D.new()
-	sprite.texture = warningTexture
-	add_child(sprite)
-	sprite.global_position = pos
-	var tween := sprite.create_tween().set_loops()
-	tween.tween_property(sprite, "modulate:a", 0.2, 0.15)
-	tween.tween_property(sprite, "modulate:a", 1.0, 0.15)
-	return sprite
+	enemySpawned.emit(enemy)

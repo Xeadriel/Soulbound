@@ -28,7 +28,7 @@ Undecided things from all docs, in one place. When one gets decided, update the 
 - How many rooms or groups does each death add to the return route? What is the maximum supported depth, and what happens after it? The linear route, deeper spawns and required traversal of all earlier rooms are Decided; the [layout sketch](design/death-temple.md) has Draft architecture.
 - Which co-op death events advance depth, including simultaneous deaths and defeats inside the death world?
 - Which enemy attributes scale with chalice use, and which harder types appear at each tier? How do multiple uses within one boss encounter count?
-- How do enemies and encounter states reset between visits, and which individual rooms require combat completion before proceeding?
+- How do enemies and encounter states reset between campaign visits, and which individual rooms require combat completion before proceeding? The [first three preview rooms](design/death-temple.md#first-three-room-encounters) now have Decided timer, cap, pause and preview-reset rules, without combat-clear locks.
 - Who is the quest NPC, and what quests and optional rewards does he offer?
 - What happens on a later visit if the previous quest is unfinished, and how are quests completed and rewards claimed?
 - Do death count or chalice-driven enemy tiers affect which quests are available?

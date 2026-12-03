@@ -16,6 +16,7 @@ extends Node2D
 @onready var status: Label = $HUD/Status
 @onready var exitDetector: PropertyDetectingPlayer = $"2DObjects/ReturnSanctuary/ExitDetector"
 @onready var stranger: Npc = $"2DObjects/ReturnSanctuary/Bob"
+@onready var encounters: DeathTempleEncounters = $Encounters
 var finished := false
 var overview := false
 
@@ -30,6 +31,7 @@ func _ready() -> void:
 
 ## Preview a deeper start without unlocking or changing any room or enemy tier.
 func startPreview(death: int) -> void:
+	encounters.beginReset()
 	stranger.endConversation()
 	if overview:
 		_setOverview(false)
@@ -45,6 +47,7 @@ func startPreview(death: int) -> void:
 	# Area overlap reports arrive on physics ticks; never carry them across a teleport.
 	exitDetector.isPlayer1Inside = false
 	exitDetector.isPlayer2Inside = false
+	encounters.endReset()
 
 func _onExitReached() -> void:
 	finished = true
@@ -69,7 +72,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _setOverview(enabled: bool) -> void:
 	stranger.endConversation()
 	overview = enabled
-	$"2DObjects/Players".process_mode = Node.PROCESS_MODE_DISABLED if enabled else Node.PROCESS_MODE_INHERIT
+	encounters.setPaused(&"overview", enabled)
 	camera.set_physics_process(not enabled)
 	camera.get_node("CameraBorder").process_mode = Node.PROCESS_MODE_DISABLED if enabled else Node.PROCESS_MODE_INHERIT
 	if enabled:

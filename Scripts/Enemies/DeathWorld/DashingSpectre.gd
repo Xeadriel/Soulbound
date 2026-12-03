@@ -14,6 +14,7 @@ var warning := false
 var _warningDistance := 240.0
 var _lastTarget: Player
 var _chargeHits: Array[Player] = []
+@onready var _body: CollisionShape2D = $CollisionShape2D
 
 func _ready() -> void:
 	super._ready()
@@ -33,11 +34,7 @@ func prepareCharge() -> void:
 	if chargeDirection == Vector2.ZERO:
 		chargeDirection = Vector2.RIGHT
 	_lastTarget = target
-	_warningDistance = chargeDistance
-	var ray := PhysicsRayQueryParameters2D.create(global_position, global_position + chargeDirection * chargeDistance, PhysicsLayers.bit(PhysicsLayers.OBSTACLE))
-	var hit := get_world_2d().direct_space_state.intersect_ray(ray)
-	if not hit.is_empty():
-		_warningDistance = global_position.distance_to(hit.position)
+	_warningDistance = maxf(0.0, chargeDistance * worldMotionFraction(_body.shape, _body.global_transform, chargeDirection * chargeDistance) - 0.01)
 	warning = true
 	queue_redraw()
 
@@ -51,6 +48,11 @@ func beginCharge() -> void:
 
 func _physics_process(delta: float) -> void:
 	var before := global_position
+	var blocked := false
+	if charging:
+		var fraction := worldMotionFraction(_body.shape, _body.global_transform, velocity * delta)
+		blocked = fraction < 1.0
+		velocity *= fraction
 	super._physics_process(delta)
 	if not charging:
 		return
@@ -64,8 +66,12 @@ func _physics_process(delta: float) -> void:
 		if closest.distance_to(candidate.global_position) <= 36.0:
 			_chargeHits.append(candidate)
 			candidate.takeDamage(DAMAGE, self)
-	if chargeTravelled >= chargeDistance - 0.01 or get_slide_collision_count() > 0:
+	if blocked or chargeTravelled >= _warningDistance - 0.01 or get_slide_collision_count() > 0:
 		stateMachine.interrupt("StateRecovery")
+
+## Opening a door after commitment must not extend the charge past the shown endpoint.
+func remainingChargeDistance() -> float:
+	return maxf(0.0, _warningDistance - chargeTravelled)
 
 func _draw() -> void:
 	if warning:

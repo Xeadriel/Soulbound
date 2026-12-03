@@ -7,6 +7,8 @@ class_name Room extends Node2D
 signal awakened
 ## The first time both players are inside, e.g. to close the doors of a boss room.
 signal bothPlayersEntered
+## Spawners can suspend refills without despawning enemies that are still pursuing.
+signal occupancyChanged(occupied: bool)
 
 ## Wake only once both players are inside instead of when the first one walks in.
 ## For rooms like boss rooms, where the fight must not start with a player left outside.
@@ -19,6 +21,8 @@ func _ready() -> void:
 	for detector : PropertyDetectingPlayer in find_children("*", "PropertyDetectingPlayer", false):
 		detector.player1Entered.connect(_onPlayerEntered)
 		detector.player2Entered.connect(_onPlayerEntered)
+		detector.player1Exited.connect(_onPlayerExited)
+		detector.player2Exited.connect(_onPlayerExited)
 		detector.bothPlayersAreNowIn.connect(_onBothPlayersIn)
 
 ## The room [param node] is in, or null when it's not in one.
@@ -39,10 +43,21 @@ func minionEnemies() -> Array[Enemy]:
 			result.append(child)
 	return result
 
+## Split-player visits keep refills active until both hunters leave.
+func isOccupied() -> bool:
+	for detector: PropertyDetectingPlayer in find_children("*", "PropertyDetectingPlayer", false):
+		if detector.isPlayer1Inside or detector.isPlayer2Inside:
+			return true
+	return false
+
 func _onPlayerEntered() -> void:
 	GlobalStates.session.markRoomVisited(name)
 	if not wakeWhenBothPlayersInside:
 		_wake()
+	occupancyChanged.emit(isOccupied())
+
+func _onPlayerExited() -> void:
+	occupancyChanged.emit(isOccupied())
 
 func _onBothPlayersIn() -> void:
 	if not _bothPlayersWereIn:

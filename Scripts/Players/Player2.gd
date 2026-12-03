@@ -2,6 +2,8 @@ class_name Player2 extends Player
 ## Mage: fires magic shots and charges up a volley for the heavy attack.
 
 @export var magicShotSpawner : PackedScene = null
+## Standalone maps can own their shots even when instanced beside another map.
+@export var projectileParent: Node
 
 @onready var spawnLocationMagicShot : Node2D = $AttackPivotPoint/LightAttackSpawnLocation
 @onready var heavyAttackSpawnLocations : Array = $AttackPivotPoint/HeavyAttackSpawnLocations.get_children()
@@ -27,7 +29,8 @@ func attack(combo : int) -> void:
 	magicShot.rotation = attackPivotPoint.rotation
 	magicShot.direction = Vector2(1, 0).rotated(magicShot.rotation)
 
-	Projectile.spawnParent(get_tree()).add_child(magicShot)
+	var parent := projectileParent if is_instance_valid(projectileParent) else Projectile.spawnParent(get_tree())
+	parent.add_child(magicShot)
 
 func stopAttack() -> void:
 	idleAnimation()

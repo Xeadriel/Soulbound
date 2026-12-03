@@ -10,7 +10,7 @@ func _onEnter(_data: Dictionary) -> void:
 
 func physicsProcess(delta: float) -> void:
 	var spectre := entity as DashingSpectre
-	var speed := minf(spectre.chargeSpeed, maxf(0.0, spectre.chargeDistance - spectre.chargeTravelled) / delta)
+	var speed := minf(spectre.chargeSpeed, spectre.remainingChargeDistance() / delta)
 	entity.velocity = spectre.chargeDirection * speed
 
 func _onExit() -> void:

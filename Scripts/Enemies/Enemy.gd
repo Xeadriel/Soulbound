@@ -155,8 +155,8 @@ func hasLineOfSightTo(node: Node2D) -> bool:
 
 ## Whether a projectile [param radius] wide flying from [param from] to [param node] gets
 ## there without touching anything solid. Stricter than hasLineOfSightTo: a thin line of
-## sight past a wall corner can still be blocked for a projectile, and a start that
-## already touches a wall counts as blocked. Players and other enemies don't block it.
+## sight past a wall corner can still be blocked for a projectile.
+## Players and other enemies don't block it.
 func hasClearShot(from: Vector2, node: Node2D, radius: float) -> bool:
 	var shape := CircleShape2D.new()
 	shape.radius = radius
@@ -166,8 +166,21 @@ func hasClearShot(from: Vector2, node: Node2D, radius: float) -> bool:
 	query.motion = node.global_position - from
 	query.collision_mask = _SIGHT_MASK
 	query.exclude = _sightExcludes()
-	# [1, 1] when nothing is hit on the way, [0, 0] when the start is already blocked
+	# cast_motion ignores shapes already overlapping the start; callers must avoid that case.
 	return get_world_2d().direct_space_state.cast_motion(query)[0] >= 1.0
+
+## Full-body world casts keep charge warnings honest without making hunters block the charge.
+func worldMotionFraction(shape: Shape2D, from: Transform2D, motion: Vector2) -> float:
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.transform = from
+	query.collision_mask = _SIGHT_MASK
+	query.exclude = _sightExcludes()
+	var space := get_world_2d().direct_space_state
+	if not space.intersect_shape(query, 1).is_empty():
+		return 0.0
+	query.motion = motion
+	return space.cast_motion(query)[0]
 
 ## How crowded [param at] is by other enemies: each one closer than [param radius] to
 ## it, or heading for a firingSpot that close, adds up to 1, more the closer it is.
@@ -221,7 +234,8 @@ func walkingDistanceToPoint(point: Vector2) -> float:
 func _sightExcludes() -> Array[RID]:
 	var excluded: Array[RID] = [get_rid()]
 	for p in players:
-		excluded.append(p.get_rid())
+		if is_instance_valid(p):
+			excluded.append(p.get_rid())
 	return excluded
 
 func _measureWalkingDistance(to: Vector2) -> float:

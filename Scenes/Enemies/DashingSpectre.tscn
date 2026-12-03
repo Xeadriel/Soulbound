@@ -29,6 +29,11 @@ autoplay = "idleFront"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("body")
 
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 12.0
+target_desired_distance = 12.0
+radius = 14.0
+
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("currentState")]
 script = ExtResource("machine")
 currentState = NodePath("StatePursue")
