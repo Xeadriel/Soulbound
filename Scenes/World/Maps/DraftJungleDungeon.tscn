@@ -288,8 +288,6 @@ size = Vector2(322, 293)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgay6"]
 size = Vector2(540, 490)
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_enemynav"]
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_shadowWarning"]
 atlas = ExtResource("29_y0lvb")
 region = Rect2(0, 0, 64, 64)
@@ -300,6 +298,8 @@ region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7gu1k"]
 size = Vector2(128, 128)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_enemynav"]
 
 [node name="TileMap" type="TileMapLayer"]
 z_index = -1
@@ -1272,6 +1272,1118 @@ trackedEnemies = [NodePath("../EliteWizard")]
 
 [node name="Projectiles" type="Node" parent="2DObjects" groups=["ProjectileNode"]]
 
+[node name="DeathTemple" type="Node2D" parent="2DObjects" node_paths=PackedStringArray("tileMapLayer")]
+position = Vector2(11008, -3904)
+script = ExtResource("26_crixt")
+tileMapLayer = NodePath("../..")
+tileBounds = Rect2i(125, -65, 217, 150)
+templeFloorCells = 9042
+roomCenters = PackedVector2Array(4768, 288, 3872, 352, 2976, 352, 2080, 288, 2080, 1760, 928, 2080, 928, 3296, 32, 3296, -1184, 3232, -1440, 4448, -2336, 4512, -2208, 5408, -2144, 6560, -736, 6688, 224, 6624, 224, 8096, 1568, 8416, 1440, 7008, 2400, 7072, 3552, 7200, 3808, 5664, 2656, 5664, 2656, 4576, 3872, 4256, 3808, 2912, 5472, 2912, 5472, 1632, 6688, 1568, 7072, 2656, 8288, 2784, 8288, 4320, 9824, 4768, 9824, 6432, 8672, 6688, 7392, 5600, 6048, 7328)
+
+[node name="Backdrop" type="CanvasLayer" parent="2DObjects/DeathTemple"]
+layer = -10
+visible = false
+
+[node name="Color" type="ColorRect" parent="2DObjects/DeathTemple/Backdrop"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.035, 0.03, 0.055, 1)
+
+[node name="2DObjects" type="Node2D" parent="2DObjects/DeathTemple"]
+
+[node name="Rooms" type="Node2D" parent="2DObjects/DeathTemple/2DObjects"]
+
+[node name="Temple01ReturnSanctuary" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(4472, 0)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 0
+metadata/floorRect = Rect2i(70, 0, 9, 9)
+metadata/section = "Last Light"
+metadata/displayName = "Return Sanctuary"
+metadata/designIntent = "Frame the sole return gate across a compact, clear sanctuary."
+metadata/floorPolygon = PackedVector2Array(1, 0, 8, 0, 9, 1, 9, 8, 8, 9, 1, 9, 0, 8, 0, 1)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(64, 0, 512, 0, 576, 64, 576, 512, 512, 576, 64, 576, 0, 512, 0, 64)
+
+[node name="EnemySpawnPoints" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary"]
+
+[node name="Point1" type="Marker2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/EnemySpawnPoints"]
+position = Vector2(168, 352)
+
+[node name="Point2" type="Marker2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/EnemySpawnPoints"]
+position = Vector2(488, 416)
+
+[node name="Point3" type="Marker2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/EnemySpawnPoints"]
+position = Vector2(296, 480)
+
+[node name="GrabberSpawner" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("20_spawner")
+enemyScenes = Array[PackedScene]([ExtResource("28_qkqpf")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 8
+initialDelay = 3.0
+minInterval = 4.0
+maxInterval = 4.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_shadowWarning")
+
+[node name="ChargerSpawner" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("20_spawner")
+enemyScenes = Array[PackedScene]([ExtResource("30_vx1q7")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 3
+initialDelay = 6.0
+minInterval = 12.0
+maxInterval = 12.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_spectreWarning")
+
+[node name="Temple02ThresholdOfAsh" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(3456, 128)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 1
+metadata/floorRect = Rect2i(54, 2, 12, 7)
+metadata/section = "Last Light"
+metadata/displayName = "Threshold Of Ash"
+metadata/designIntent = "Compress the route before the final sanctuary reveal."
+metadata/floorPolygon = PackedVector2Array(0, 0, 12, 0, 12, 7, 0, 7)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(0, 0, 768, 0, 768, 448, 0, 448)
+
+[node name="EnemySpawnPoints" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh"]
+
+[node name="Point1" type="Marker2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/EnemySpawnPoints"]
+position = Vector2(160, 160)
+
+[node name="Point2" type="Marker2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/EnemySpawnPoints"]
+position = Vector2(352, 288)
+
+[node name="Point3" type="Marker2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/EnemySpawnPoints"]
+position = Vector2(608, 160)
+
+[node name="GrabberSpawner" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("20_spawner")
+enemyScenes = Array[PackedScene]([ExtResource("28_qkqpf")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 8
+initialDelay = 3.0
+minInterval = 4.0
+maxInterval = 4.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_shadowWarning")
+
+[node name="ChargerSpawner" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("20_spawner")
+enemyScenes = Array[PackedScene]([ExtResource("30_vx1q7")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 3
+initialDelay = 6.0
+minInterval = 12.0
+maxInterval = 12.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_spectreWarning")
+
+[node name="Temple03AwakeningChapel" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(2752, 128)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 2
+metadata/floorRect = Rect2i(43, 2, 7, 7)
+metadata/section = "Last Light"
+metadata/displayName = "Awakening Chapel"
+metadata/designIntent = "Keep the first spawn intimate, safe and easy to read."
+metadata/floorPolygon = PackedVector2Array(1, 0, 6, 0, 7, 1, 7, 7, 0, 7, 0, 1)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(64, 0, 384, 0, 448, 64, 448, 448, 0, 448, 0, 64)
+
+[node name="EnemySpawnPoints" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel"]
+
+[node name="Point1" type="Marker2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/EnemySpawnPoints"]
+position = Vector2(96, 160)
+
+[node name="Point2" type="Marker2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/EnemySpawnPoints"]
+position = Vector2(224, 288)
+
+[node name="Point3" type="Marker2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/EnemySpawnPoints"]
+position = Vector2(352, 160)
+
+[node name="GrabberSpawner" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("20_spawner")
+enemyScenes = Array[PackedScene]([ExtResource("28_qkqpf")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 8
+initialDelay = 3.0
+minInterval = 4.0
+maxInterval = 4.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_shadowWarning")
+
+[node name="ChargerSpawner" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("20_spawner")
+enemyScenes = Array[PackedScene]([ExtResource("30_vx1q7")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 3
+initialDelay = 6.0
+minInterval = 12.0
+maxInterval = 12.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_spectreWarning")
+
+[node name="Temple04VeiledElbow" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(1664, -128)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 3
+metadata/floorRect = Rect2i(26, -2, 13, 13)
+metadata/section = "Last Light"
+metadata/displayName = "Veiled Elbow"
+metadata/designIntent = "Turn the sightline before revealing a long nave."
+metadata/floorPolygon = PackedVector2Array(4, 0, 13, 0, 13, 13, 0, 13, 0, 4, 4, 4)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple04VeiledElbow"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple04VeiledElbow/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(256, 0, 832, 0, 832, 832, 0, 832, 0, 256, 256, 256)
+
+[node name="Temple05ProcessionOfTheLost" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(1792, 960)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 4
+metadata/floorRect = Rect2i(28, 15, 9, 25)
+metadata/section = "Last Light"
+metadata/displayName = "Procession Of The Lost"
+metadata/designIntent = "Frame a sustained axis with three pairs of supports."
+metadata/floorPolygon = PackedVector2Array(1, 0, 8, 0, 9, 1, 9, 25, 0, 25, 0, 1)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(64, 0, 512, 0, 576, 64, 576, 1600, 0, 1600, 0, 64)
+
+[node name="Temple06FirstCrossing" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(256, 1408)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 5
+metadata/floorRect = Rect2i(4, 22, 20, 20)
+metadata/section = "Last Light"
+metadata/displayName = "First Crossing"
+metadata/designIntent = "Expand into the first major octagonal landmark."
+metadata/floorPolygon = PackedVector2Array(4, 0, 16, 0, 20, 4, 20, 16, 16, 20, 4, 20, 0, 16, 0, 4)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple06FirstCrossing"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple06FirstCrossing/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(256, 0, 1024, 0, 1280, 256, 1280, 1024, 1024, 1280, 256, 1280, 0, 1024, 0, 256)
+
+[node name="Temple07WitnessApse" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(512, 2944)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 6
+metadata/floorRect = Rect2i(8, 46, 12, 11)
+metadata/section = "Veil Procession"
+metadata/displayName = "Witness Apse"
+metadata/designIntent = "Use a shallow apse and low altar for a quiet transition."
+metadata/floorPolygon = PackedVector2Array(2, 0, 10, 0, 12, 2, 12, 11, 0, 11, 0, 2)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple07WitnessApse"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple07WitnessApse/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(128, 0, 640, 0, 768, 128, 768, 704, 0, 704, 0, 128)
+
+[node name="Temple08CurtainVestibule" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(-192, 3072)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 7
+metadata/floorRect = Rect2i(-3, 48, 7, 7)
+metadata/section = "Veil Procession"
+metadata/displayName = "Curtain Vestibule"
+metadata/designIntent = "Compress between large architectural volumes."
+metadata/floorPolygon = PackedVector2Array(1, 0, 6, 0, 7, 1, 7, 6, 6, 7, 1, 7, 0, 6, 0, 1)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(64, 0, 384, 0, 448, 64, 448, 384, 384, 448, 64, 448, 0, 384, 0, 64)
+
+[node name="Temple09WesternColonnade" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(-1920, 2880)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 8
+metadata/floorRect = Rect2i(-30, 45, 23, 11)
+metadata/section = "Veil Procession"
+metadata/displayName = "Western Colonnade"
+metadata/designIntent = "Provide a wide center aisle through two colonnades."
+metadata/floorPolygon = PackedVector2Array(0, 0, 23, 0, 23, 11, 0, 11)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple09WesternColonnade"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple09WesternColonnade/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(0, 0, 1472, 0, 1472, 704, 0, 704)
+
+[node name="Temple10DividedChoir" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(-1792, 3840)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 9
+metadata/floorRect = Rect2i(-28, 60, 17, 19)
+metadata/section = "Veil Procession"
+metadata/displayName = "Divided Choir"
+metadata/designIntent = "Split around a central screen into two substantial aisles."
+metadata/floorPolygon = PackedVector2Array(3, 0, 14, 0, 17, 3, 17, 19, 0, 19, 0, 3)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple10DividedChoir"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple10DividedChoir/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(192, 0, 896, 0, 1088, 192, 1088, 1216, 0, 1216, 0, 192)
+
+[node name="Temple11MournerChapel" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(-2688, 4096)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 10
+metadata/floorRect = Rect2i(-42, 64, 10, 13)
+metadata/section = "Veil Procession"
+metadata/displayName = "Mourner Chapel"
+metadata/designIntent = "Offset a low shrine to retain room for partner rescue."
+metadata/floorPolygon = PackedVector2Array(2, 0, 8, 0, 10, 2, 10, 13, 0, 13, 0, 2)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple11MournerChapel"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple11MournerChapel/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(128, 0, 512, 0, 640, 128, 640, 832, 0, 832, 0, 128)
+
+[node name="Temple12TurnedGallery" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(-2688, 5184)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 11
+metadata/floorRect = Rect2i(-42, 81, 15, 7)
+metadata/section = "Veil Procession"
+metadata/displayName = "Turned Gallery"
+metadata/designIntent = "Use an offset screen to turn the view."
+metadata/floorPolygon = PackedVector2Array(0, 0, 15, 0, 15, 7, 0, 7)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple12TurnedGallery"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple12TurnedGallery/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 448, 0, 448)
+
+[node name="Temple13HallOfVeils" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(-2944, 5888)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 12
+metadata/floorRect = Rect2i(-46, 92, 25, 21)
+metadata/section = "Hall of Veils"
+metadata/displayName = "Hall Of Veils"
+metadata/designIntent = "Create a generous central clearing between separate support islands."
+metadata/floorPolygon = PackedVector2Array(4, 0, 21, 0, 25, 4, 25, 17, 21, 21, 4, 21, 0, 17, 0, 4)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple13HallOfVeils"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple13HallOfVeils/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(256, 0, 1344, 0, 1600, 256, 1600, 1088, 1344, 1344, 256, 1344, 0, 1088, 0, 256)
+
+[node name="Temple14BentAmbulatory" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(-1088, 6144)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 13
+metadata/floorRect = Rect2i(-17, 96, 11, 17)
+metadata/section = "Hall of Veils"
+metadata/displayName = "Bent Ambulatory"
+metadata/designIntent = "Make a turn using an asymmetric ambulatory."
+metadata/floorPolygon = PackedVector2Array(4, 0, 11, 0, 11, 17, 0, 17, 0, 6, 4, 6)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(256, 0, 704, 0, 704, 1088, 0, 1088, 0, 384, 256, 384)
+
+[node name="Temple15KneelingSanctum" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(-128, 6272)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 14
+metadata/floorRect = Rect2i(-2, 98, 11, 11)
+metadata/section = "Hall of Veils"
+metadata/displayName = "Kneeling Sanctum"
+metadata/designIntent = "Balance monumental halls with an intimate octagonal chapel."
+metadata/floorPolygon = PackedVector2Array(2, 0, 9, 0, 11, 2, 11, 9, 9, 11, 2, 11, 0, 9, 0, 2)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(128, 0, 576, 0, 704, 128, 704, 576, 576, 704, 128, 704, 0, 576, 0, 128)
+
+[node name="Temple16BlindProcession" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(0, 7232)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 15
+metadata/floorRect = Rect2i(0, 113, 7, 27)
+metadata/section = "Hall of Veils"
+metadata/displayName = "Blind Procession"
+metadata/designIntent = "Stretch the view toward a distant doorway in a slender hall."
+metadata/floorPolygon = PackedVector2Array(0, 0, 7, 0, 7, 27, 0, 27)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple16BlindProcession"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple16BlindProcession/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(0, 0, 448, 0, 448, 1728, 0, 1728)
+
+[node name="Temple17TranseptOfSilence" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(704, 7552)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 16
+metadata/floorRect = Rect2i(11, 118, 27, 27)
+metadata/section = "Hall of Veils"
+metadata/displayName = "Transept Of Silence"
+metadata/designIntent = "Establish a true cruciform landmark with open central axes."
+metadata/floorPolygon = PackedVector2Array(7, 0, 20, 0, 20, 6, 27, 6, 27, 21, 20, 21, 20, 27, 7, 27, 7, 21, 0, 21, 0, 6, 7, 6)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(448, 0, 1280, 0, 1280, 384, 1728, 384, 1728, 1344, 1280, 1344, 1280, 1728, 448, 1728, 448, 1344, 0, 1344, 0, 384, 448, 384)
+
+[node name="Temple18RitualVestibule" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(1152, 6720)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 17
+metadata/floorRect = Rect2i(18, 105, 9, 9)
+metadata/section = "Hall of Veils"
+metadata/displayName = "Ritual Vestibule"
+metadata/designIntent = "Release pressure and change direction above the transept."
+metadata/floorPolygon = PackedVector2Array(1, 0, 8, 0, 9, 1, 9, 8, 8, 9, 1, 9, 0, 8, 0, 1)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple18RitualVestibule"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple18RitualVestibule/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(64, 0, 512, 0, 576, 64, 576, 512, 512, 576, 64, 576, 0, 512, 0, 64)
+
+[node name="Temple19QuietBridge" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(1984, 6848)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 18
+metadata/floorRect = Rect2i(31, 107, 13, 7)
+metadata/section = "Still Waters"
+metadata/displayName = "Quiet Bridge"
+metadata/designIntent = "Frame the basin chamber through a broad transverse threshold."
+metadata/floorPolygon = PackedVector2Array(0, 0, 13, 0, 13, 7, 0, 7)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple19QuietBridge"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple19QuietBridge/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(0, 0, 832, 0, 832, 448, 0, 448)
+
+[node name="Temple20HallOfStillWaters" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(3072, 6400)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 19
+metadata/floorRect = Rect2i(48, 100, 25, 25)
+metadata/section = "Still Waters"
+metadata/displayName = "Hall Of Still Waters"
+metadata/designIntent = "Keep an inaccessible ritual basin inside a wide, continuous dry route."
+metadata/floorPolygon = PackedVector2Array(5, 0, 20, 0, 25, 5, 25, 20, 20, 25, 5, 25, 0, 20, 0, 5)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(320, 0, 1280, 0, 1600, 320, 1600, 1280, 1280, 1600, 320, 1600, 0, 1280, 0, 320)
+
+[node name="Temple21TaperedWitnessHall" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(3264, 5184)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 20
+metadata/floorRect = Rect2i(51, 81, 17, 15)
+metadata/section = "Still Waters"
+metadata/displayName = "Tapered Witness Hall"
+metadata/designIntent = "Focus the approach with tapered walls."
+metadata/floorPolygon = PackedVector2Array(4, 0, 13, 0, 17, 15, 0, 15)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(256, 0, 832, 0, 1088, 960, 0, 960)
+
+[node name="Temple22PrismChapel" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(2304, 5376)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 21
+metadata/floorRect = Rect2i(36, 84, 11, 9)
+metadata/section = "Still Waters"
+metadata/displayName = "Prism Chapel"
+metadata/designIntent = "Use a small clipped chapel as a pause."
+metadata/floorPolygon = PackedVector2Array(1, 0, 10, 0, 11, 1, 11, 8, 10, 9, 1, 9, 0, 8, 0, 1)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple22PrismChapel"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple22PrismChapel/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(64, 0, 640, 0, 704, 64, 704, 512, 640, 576, 64, 576, 0, 512, 0, 64)
+
+[node name="Temple23BrokenColumnHall" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(1984, 4032)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 22
+metadata/floorRect = Rect2i(31, 63, 21, 17)
+metadata/section = "Still Waters"
+metadata/displayName = "Broken Column Hall"
+metadata/designIntent = "Mix upright piers and a fallen shaft for an asymmetric arrangement."
+metadata/floorPolygon = PackedVector2Array(3, 0, 18, 0, 21, 3, 21, 17, 0, 17, 0, 3)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(192, 0, 1152, 0, 1344, 192, 1344, 1088, 0, 1088, 0, 192)
+
+[node name="Temple24PilgrimRise" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(3584, 3584)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 23
+metadata/floorRect = Rect2i(56, 56, 9, 21)
+metadata/section = "Still Waters"
+metadata/displayName = "Pilgrim Rise"
+metadata/designIntent = "Lead upward through staggered edge fixtures."
+metadata/floorPolygon = PackedVector2Array(0, 0, 9, 0, 9, 21, 0, 21)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple24PilgrimRise"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple24PilgrimRise/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(0, 0, 576, 0, 576, 1344, 0, 1344)
+
+[node name="Temple25ReceptionOfEchoes" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(3328, 2496)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 24
+metadata/floorRect = Rect2i(52, 39, 17, 13)
+metadata/section = "Echoes and Judgment"
+metadata/displayName = "Reception Of Echoes"
+metadata/designIntent = "Interrupt the first rotunda sightline with an off-axis support."
+metadata/floorPolygon = PackedVector2Array(2, 0, 15, 0, 17, 2, 17, 13, 0, 13, 0, 2)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(128, 0, 960, 0, 1088, 128, 1088, 832, 0, 832, 0, 128)
+
+[node name="Temple26EchoRotunda" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(4672, 2112)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 25
+metadata/floorRect = Rect2i(73, 33, 25, 25)
+metadata/section = "Echoes and Judgment"
+metadata/displayName = "Echo Rotunda"
+metadata/designIntent = "Organize a large octagon around a ceremonial empty center."
+metadata/floorPolygon = PackedVector2Array(5, 0, 20, 0, 25, 5, 25, 20, 20, 25, 5, 25, 0, 20, 0, 5)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple26EchoRotunda"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple26EchoRotunda/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(320, 0, 1280, 0, 1600, 320, 1600, 1280, 1280, 1600, 320, 1600, 0, 1280, 0, 320)
+
+[node name="Temple27ReliquaryPause" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(5184, 1408)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 26
+metadata/floorRect = Rect2i(81, 22, 9, 7)
+metadata/section = "Echoes and Judgment"
+metadata/displayName = "Reliquary Pause"
+metadata/designIntent = "Provide a short, quiet reliquary after the rotunda."
+metadata/floorPolygon = PackedVector2Array(1, 0, 8, 0, 9, 1, 9, 7, 0, 7, 0, 1)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(64, 0, 512, 0, 576, 64, 576, 448, 0, 448, 0, 64)
+
+[node name="Temple28BentChoirGallery" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(6016, 1280)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 27
+metadata/floorRect = Rect2i(94, 20, 21, 9)
+metadata/section = "Echoes and Judgment"
+metadata/displayName = "Bent Choir Gallery"
+metadata/designIntent = "Hide the southern doorway until the gallery turns."
+metadata/floorPolygon = PackedVector2Array(7, 0, 21, 0, 21, 9, 0, 9, 0, 3, 7, 3)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(448, 0, 1344, 0, 1344, 576, 0, 576, 0, 192, 448, 192)
+
+[node name="Temple29FourWardens" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(6528, 2112)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 28
+metadata/floorRect = Rect2i(102, 33, 17, 17)
+metadata/section = "Echoes and Judgment"
+metadata/displayName = "Four Wardens"
+metadata/designIntent = "Make four corner supports unequal without cluttering the center."
+metadata/floorPolygon = PackedVector2Array(3, 0, 14, 0, 17, 3, 17, 14, 14, 17, 3, 17, 0, 14, 0, 3)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple29FourWardens"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple29FourWardens/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(192, 0, 896, 0, 1088, 192, 1088, 896, 896, 1088, 192, 1088, 0, 896, 0, 192)
+
+[node name="Temple30LongBlindNave" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(7872, 1792)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 29
+metadata/floorRect = Rect2i(123, 28, 13, 31)
+metadata/section = "Echoes and Judgment"
+metadata/displayName = "Long Blind Nave"
+metadata/designIntent = "Use a long nave with paired architectural bays."
+metadata/floorPolygon = PackedVector2Array(2, 0, 11, 0, 13, 2, 13, 31, 0, 31, 0, 2)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple30LongBlindNave"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple30LongBlindNave/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(128, 0, 704, 0, 832, 128, 832, 1984, 0, 1984, 0, 128)
+
+[node name="Temple31FoldedThreshold" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(8000, 4032)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 30
+metadata/floorRect = Rect2i(125, 63, 9, 9)
+metadata/section = "Deep Sanctums"
+metadata/displayName = "Folded Threshold"
+metadata/designIntent = "Reveal the deep cross-hall laterally through an offset threshold."
+metadata/floorPolygon = PackedVector2Array(0, 0, 9, 0, 9, 6, 6, 6, 6, 9, 0, 9)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(0, 0, 576, 0, 576, 384, 384, 384, 384, 576, 0, 576)
+
+[node name="Temple32ChaliceCrossHall" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(8832, 3968)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 31
+metadata/floorRect = Rect2i(138, 62, 31, 25)
+metadata/section = "Deep Sanctums"
+metadata/displayName = "Chalice Cross Hall"
+metadata/designIntent = "Use a monumental cross-shaped hall rather than another rectangular arena."
+metadata/floorPolygon = PackedVector2Array(8, 0, 23, 0, 23, 6, 31, 6, 31, 19, 23, 19, 23, 25, 8, 25, 8, 19, 0, 19, 0, 6, 8, 6)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(512, 0, 1472, 0, 1472, 384, 1984, 384, 1984, 1216, 1472, 1216, 1472, 1600, 512, 1600, 512, 1216, 0, 1216, 0, 384, 512, 384)
+
+[node name="Temple33ChoirDescent" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(9536, 5824)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 32
+metadata/floorRect = Rect2i(149, 91, 9, 19)
+metadata/section = "Deep Sanctums"
+metadata/displayName = "Choir Descent"
+metadata/designIntent = "Compress again into a choir aisle."
+metadata/floorPolygon = PackedVector2Array(1, 0, 8, 0, 9, 1, 9, 19, 0, 19, 0, 1)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple33ChoirDescent"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple33ChoirDescent/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(64, 0, 512, 0, 576, 64, 576, 1216, 0, 1216, 0, 64)
+
+[node name="Temple34LastOculus" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(8064, 6080)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 33
+metadata/floorRect = Rect2i(126, 95, 19, 19)
+metadata/section = "Deep Sanctums"
+metadata/displayName = "Last Oculus"
+metadata/designIntent = "Mark the final direction change with an open oculus chamber."
+metadata/floorPolygon = PackedVector2Array(3, 0, 16, 0, 19, 3, 19, 16, 16, 19, 3, 19, 0, 16, 0, 3)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple34LastOculus"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple34LastOculus/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(192, 0, 1024, 0, 1216, 192, 1216, 1024, 1024, 1216, 192, 1216, 0, 1024, 0, 192)
+
+[node name="Temple35DrownedThreshold" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(6976, 5312)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 34
+metadata/floorRect = Rect2i(109, 83, 13, 9)
+metadata/section = "Deep Sanctums"
+metadata/displayName = "Drowned Threshold"
+metadata/designIntent = "Approach the innermost sanctuary obliquely."
+metadata/floorPolygon = PackedVector2Array(4, 0, 13, 0, 13, 9, 0, 9, 0, 3, 4, 3)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(256, 0, 832, 0, 832, 576, 0, 576, 0, 192, 256, 192)
+
+[node name="Temple36InnerTemple" type="Node2D" parent="2DObjects/DeathTemple/2DObjects/Rooms"]
+position = Vector2(5056, 6336)
+script = ExtResource("7_6m3rn")
+metadata/routeIndex = 35
+metadata/floorRect = Rect2i(79, 99, 31, 31)
+metadata/section = "Deep Sanctums"
+metadata/displayName = "Inner Temple"
+metadata/designIntent = "End the authored depth route with the largest quiet sacred volume."
+metadata/floorPolygon = PackedVector2Array(6, 0, 25, 0, 31, 6, 31, 25, 25, 31, 6, 31, 0, 25, 0, 6)
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple36InnerTemple"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/DeathTemple/2DObjects/Rooms/Temple36InnerTemple/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(384, 0, 1600, 0, 1984, 384, 1984, 1600, 1600, 1984, 384, 1984, 0, 1600, 0, 384)
+
+[node name="Doors" type="Node2D" parent="2DObjects/DeathTemple/2DObjects"]
+
+[node name="Passage03" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(2626, 313)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage04" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(1663, 1921)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage05" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(381, 3267)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage07" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(-328, 3261)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage08" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(-1919, 4474)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage09" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(-1215, 6649)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage10" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(-254, 6586)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage11" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(577, 8186)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage12" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(1857, 7034)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage13" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(2944, 7032)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage14" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(3212, 5626)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage15" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(3457, 4413)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage16" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(4546, 2872)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage18" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(5887, 1593)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage19" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(7743, 2618)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage20" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(8703, 4283)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage22" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(6905, 5571)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage21" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(9405, 6521)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage36" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(3364, 323)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage37" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(4355, 316)
+scale = Vector2(2.01563, 3.5625)
+animation = &"VerticalClose"
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage38" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(2113, 799)
+scale = Vector2(2.01563, 2.4375)
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage39" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(898, 2785)
+scale = Vector2(2.01563, 2.4375)
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage40" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(-1218, 3678)
+scale = Vector2(2.01563, 2.4375)
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage41" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(-2367, 5021)
+scale = Vector2(2.01563, 2.4375)
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage42" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(-2175, 5726)
+scale = Vector2(2.01563, 2.4375)
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage43" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(256, 7075)
+scale = Vector2(2.01563, 2.4375)
+isHorizontal = false
+metadata/joinsRooms = Vector2i(2, 3)
+
+[node name="Passage17" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(1471, 7405)
+scale = Vector2(2, 2)
+metadata/joinsRooms = Vector2i(16, 17)
+
+[node name="Passage44" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(3840, 6241)
+scale = Vector2(2, 2)
+isHorizontal = false
+metadata/joinsRooms = Vector2i(20, 21)
+
+[node name="Passage45" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(2687, 5224)
+scale = Vector2(2, 2)
+isHorizontal = false
+metadata/joinsRooms = Vector2i(20, 21)
+
+[node name="Passage46" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(3904, 3439)
+scale = Vector2(2, 2)
+isHorizontal = false
+metadata/joinsRooms = Vector2i(20, 21)
+
+[node name="Passage26" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(5504, 1920)
+scale = Vector2(2, 2)
+metadata/joinsRooms = Vector2i(25, 26)
+
+[node name="Passage27" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(6974, 1964)
+scale = Vector2(2, 2)
+metadata/joinsRooms = Vector2i(25, 26)
+
+[node name="Passage30" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(8320, 3840)
+scale = Vector2(2, 2)
+metadata/joinsRooms = Vector2i(29, 30)
+
+[node name="Passage31" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(9855, 5667)
+scale = Vector2(2, 2)
+metadata/joinsRooms = Vector2i(29, 30)
+
+[node name="Passage34" parent="2DObjects/DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
+position = Vector2(7867, 6013)
+scale = Vector2(2, 2)
+isHorizontal = false
+metadata/joinsRooms = Vector2i(33, 34)
+
+[node name="ReturnSanctuary" type="Node2D" parent="2DObjects/DeathTemple/2DObjects"]
+position = Vector2(4865, 0)
+
+[node name="ReturnGate" parent="2DObjects/DeathTemple/2DObjects/ReturnSanctuary" instance=ExtResource("11_p0qse")]
+position = Vector2(-64, -1.75)
+scale = Vector2(2, 1.60625)
+isHorizontal = false
+
+[node name="ExitDetector" type="Area2D" parent="2DObjects/DeathTemple/2DObjects/ReturnSanctuary"]
+position = Vector2(-64, 0)
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("10_p0qse")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="2DObjects/DeathTemple/2DObjects/ReturnSanctuary/ExitDetector"]
+shape = SubResource("RectangleShape2D_7gu1k")
+
+[node name="Bob" parent="2DObjects/DeathTemple/2DObjects/ReturnSanctuary" instance=ExtResource("32_r0nsr")]
+position = Vector2(-160, 160)
+dialogue = ExtResource("33_q3uhb")
+
+[node name="SpawnPoints" type="Node2D" parent="2DObjects/DeathTemple"]
+
+[node name="Death01" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(4793, 275)
+metadata/roomIndex = 2
+
+[node name="Death02" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(928, 2080)
+metadata/roomIndex = 5
+
+[node name="Death03" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(-1184, 3232)
+metadata/roomIndex = 8
+
+[node name="Death04" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(-2208, 5408)
+metadata/roomIndex = 11
+
+[node name="Death05" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(224, 6624)
+metadata/roomIndex = 14
+
+[node name="Death06" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(1440, 7008)
+metadata/roomIndex = 17
+
+[node name="Death07" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(3808, 5664)
+metadata/roomIndex = 20
+
+[node name="Death08" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(3872, 4256)
+metadata/roomIndex = 23
+
+[node name="Death09" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(5472, 1632)
+metadata/roomIndex = 26
+
+[node name="Death10" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(8288, 2784)
+metadata/roomIndex = 29
+
+[node name="Death11" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(9824, 6432)
+metadata/roomIndex = 32
+
+[node name="Death12" type="Marker2D" parent="2DObjects/DeathTemple/SpawnPoints"]
+position = Vector2(7427, 5623)
+metadata/roomIndex = 35
+
+[node name="Projectiles" type="Node2D" parent="2DObjects/DeathTemple"]
+
+[node name="Encounters" type="Node" parent="2DObjects/DeathTemple" node_paths=PackedStringArray("rooms", "projectilesRoot", "navigation", "npc")]
+script = ExtResource("34_p2bh7")
+rooms = [NodePath("../2DObjects/Rooms/Temple01ReturnSanctuary"), NodePath("../2DObjects/Rooms/Temple02ThresholdOfAsh"), NodePath("../2DObjects/Rooms/Temple03AwakeningChapel")]
+projectilesRoot = NodePath("../Projectiles")
+navigation = NodePath("../../../EnemyNavigation")
+npc = NodePath("../2DObjects/ReturnSanctuary/Bob")
+
+[node name="HUD" type="CanvasLayer" parent="2DObjects/DeathTemple"]
+visible = false
+
+[node name="Status" type="Label" parent="2DObjects/DeathTemple/HUD"]
+offset_left = 10.0
+offset_top = 7.0
+offset_right = 10.0
+offset_bottom = 7.0
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+
+[node name="Controls" type="Label" parent="2DObjects/DeathTemple/HUD"]
+offset_left = 10.0
+offset_top = 322.0
+offset_right = 10.0
+offset_bottom = 322.0
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "WASD / IJKL: move · E / O: interact · Shift: dash · M: overview
+PageDown / PageUp: deeper / shallower · Home / End: first / deepest · R: reset"
+
 [node name="EnemyNavigation" type="NavigationRegion2D" parent="." node_paths=PackedStringArray("tileMapLayer")]
 navigation_polygon = SubResource("NavigationPolygon_enemynav")
 script = ExtResource("24_enemynav")
@@ -1400,1118 +2512,6 @@ grow_horizontal = 0
 playerIndex = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="DeathTemple" type="Node2D" parent="." node_paths=PackedStringArray("tileMapLayer")]
-position = Vector2(11008, -3904)
-script = ExtResource("26_crixt")
-tileMapLayer = NodePath("..")
-tileBounds = Rect2i(125, -65, 217, 150)
-templeFloorCells = 9042
-roomCenters = PackedVector2Array(4768, 288, 3872, 352, 2976, 352, 2080, 288, 2080, 1760, 928, 2080, 928, 3296, 32, 3296, -1184, 3232, -1440, 4448, -2336, 4512, -2208, 5408, -2144, 6560, -736, 6688, 224, 6624, 224, 8096, 1568, 8416, 1440, 7008, 2400, 7072, 3552, 7200, 3808, 5664, 2656, 5664, 2656, 4576, 3872, 4256, 3808, 2912, 5472, 2912, 5472, 1632, 6688, 1568, 7072, 2656, 8288, 2784, 8288, 4320, 9824, 4768, 9824, 6432, 8672, 6688, 7392, 5600, 6048, 7328)
-
-[node name="Backdrop" type="CanvasLayer" parent="DeathTemple"]
-layer = -10
-visible = false
-
-[node name="Color" type="ColorRect" parent="DeathTemple/Backdrop"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-color = Color(0.035, 0.03, 0.055, 1)
-
-[node name="2DObjects" type="Node2D" parent="DeathTemple"]
-
-[node name="Rooms" type="Node2D" parent="DeathTemple/2DObjects"]
-
-[node name="Temple01ReturnSanctuary" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(4472, 0)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 0
-metadata/floorRect = Rect2i(70, 0, 9, 9)
-metadata/section = "Last Light"
-metadata/displayName = "Return Sanctuary"
-metadata/designIntent = "Frame the sole return gate across a compact, clear sanctuary."
-metadata/floorPolygon = PackedVector2Array(1, 0, 8, 0, 9, 1, 9, 8, 8, 9, 1, 9, 0, 8, 0, 1)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(64, 0, 512, 0, 576, 64, 576, 512, 512, 576, 64, 576, 0, 512, 0, 64)
-
-[node name="EnemySpawnPoints" type="Node2D" parent="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary"]
-
-[node name="Point1" type="Marker2D" parent="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/EnemySpawnPoints"]
-position = Vector2(168, 352)
-
-[node name="Point2" type="Marker2D" parent="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/EnemySpawnPoints"]
-position = Vector2(488, 416)
-
-[node name="Point3" type="Marker2D" parent="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/EnemySpawnPoints"]
-position = Vector2(296, 480)
-
-[node name="GrabberSpawner" type="Node2D" parent="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary" node_paths=PackedStringArray("spawnPoints")]
-script = ExtResource("20_spawner")
-enemyScenes = Array[PackedScene]([ExtResource("28_qkqpf")])
-spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
-countOwnedEnemies = true
-pauseWhenRoomEmpty = true
-maxAlive = 8
-initialDelay = 3.0
-minInterval = 4.0
-maxInterval = 4.0
-intervalJitter = 0.0
-warningTexture = SubResource("AtlasTexture_shadowWarning")
-
-[node name="ChargerSpawner" type="Node2D" parent="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary" node_paths=PackedStringArray("spawnPoints")]
-script = ExtResource("20_spawner")
-enemyScenes = Array[PackedScene]([ExtResource("30_vx1q7")])
-spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
-countOwnedEnemies = true
-pauseWhenRoomEmpty = true
-maxAlive = 3
-initialDelay = 6.0
-minInterval = 12.0
-maxInterval = 12.0
-intervalJitter = 0.0
-warningTexture = SubResource("AtlasTexture_spectreWarning")
-
-[node name="Temple02ThresholdOfAsh" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(3456, 128)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 1
-metadata/floorRect = Rect2i(54, 2, 12, 7)
-metadata/section = "Last Light"
-metadata/displayName = "Threshold Of Ash"
-metadata/designIntent = "Compress the route before the final sanctuary reveal."
-metadata/floorPolygon = PackedVector2Array(0, 0, 12, 0, 12, 7, 0, 7)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(0, 0, 768, 0, 768, 448, 0, 448)
-
-[node name="EnemySpawnPoints" type="Node2D" parent="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh"]
-
-[node name="Point1" type="Marker2D" parent="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/EnemySpawnPoints"]
-position = Vector2(160, 160)
-
-[node name="Point2" type="Marker2D" parent="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/EnemySpawnPoints"]
-position = Vector2(352, 288)
-
-[node name="Point3" type="Marker2D" parent="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/EnemySpawnPoints"]
-position = Vector2(608, 160)
-
-[node name="GrabberSpawner" type="Node2D" parent="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh" node_paths=PackedStringArray("spawnPoints")]
-script = ExtResource("20_spawner")
-enemyScenes = Array[PackedScene]([ExtResource("28_qkqpf")])
-spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
-countOwnedEnemies = true
-pauseWhenRoomEmpty = true
-maxAlive = 8
-initialDelay = 3.0
-minInterval = 4.0
-maxInterval = 4.0
-intervalJitter = 0.0
-warningTexture = SubResource("AtlasTexture_shadowWarning")
-
-[node name="ChargerSpawner" type="Node2D" parent="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh" node_paths=PackedStringArray("spawnPoints")]
-script = ExtResource("20_spawner")
-enemyScenes = Array[PackedScene]([ExtResource("30_vx1q7")])
-spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
-countOwnedEnemies = true
-pauseWhenRoomEmpty = true
-maxAlive = 3
-initialDelay = 6.0
-minInterval = 12.0
-maxInterval = 12.0
-intervalJitter = 0.0
-warningTexture = SubResource("AtlasTexture_spectreWarning")
-
-[node name="Temple03AwakeningChapel" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(2752, 128)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 2
-metadata/floorRect = Rect2i(43, 2, 7, 7)
-metadata/section = "Last Light"
-metadata/displayName = "Awakening Chapel"
-metadata/designIntent = "Keep the first spawn intimate, safe and easy to read."
-metadata/floorPolygon = PackedVector2Array(1, 0, 6, 0, 7, 1, 7, 7, 0, 7, 0, 1)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(64, 0, 384, 0, 448, 64, 448, 448, 0, 448, 0, 64)
-
-[node name="EnemySpawnPoints" type="Node2D" parent="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel"]
-
-[node name="Point1" type="Marker2D" parent="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/EnemySpawnPoints"]
-position = Vector2(96, 160)
-
-[node name="Point2" type="Marker2D" parent="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/EnemySpawnPoints"]
-position = Vector2(224, 288)
-
-[node name="Point3" type="Marker2D" parent="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/EnemySpawnPoints"]
-position = Vector2(352, 160)
-
-[node name="GrabberSpawner" type="Node2D" parent="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel" node_paths=PackedStringArray("spawnPoints")]
-script = ExtResource("20_spawner")
-enemyScenes = Array[PackedScene]([ExtResource("28_qkqpf")])
-spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
-countOwnedEnemies = true
-pauseWhenRoomEmpty = true
-maxAlive = 8
-initialDelay = 3.0
-minInterval = 4.0
-maxInterval = 4.0
-intervalJitter = 0.0
-warningTexture = SubResource("AtlasTexture_shadowWarning")
-
-[node name="ChargerSpawner" type="Node2D" parent="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel" node_paths=PackedStringArray("spawnPoints")]
-script = ExtResource("20_spawner")
-enemyScenes = Array[PackedScene]([ExtResource("30_vx1q7")])
-spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
-countOwnedEnemies = true
-pauseWhenRoomEmpty = true
-maxAlive = 3
-initialDelay = 6.0
-minInterval = 12.0
-maxInterval = 12.0
-intervalJitter = 0.0
-warningTexture = SubResource("AtlasTexture_spectreWarning")
-
-[node name="Temple04VeiledElbow" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(1664, -128)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 3
-metadata/floorRect = Rect2i(26, -2, 13, 13)
-metadata/section = "Last Light"
-metadata/displayName = "Veiled Elbow"
-metadata/designIntent = "Turn the sightline before revealing a long nave."
-metadata/floorPolygon = PackedVector2Array(4, 0, 13, 0, 13, 13, 0, 13, 0, 4, 4, 4)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple04VeiledElbow"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple04VeiledElbow/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(256, 0, 832, 0, 832, 832, 0, 832, 0, 256, 256, 256)
-
-[node name="Temple05ProcessionOfTheLost" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(1792, 960)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 4
-metadata/floorRect = Rect2i(28, 15, 9, 25)
-metadata/section = "Last Light"
-metadata/displayName = "Procession Of The Lost"
-metadata/designIntent = "Frame a sustained axis with three pairs of supports."
-metadata/floorPolygon = PackedVector2Array(1, 0, 8, 0, 9, 1, 9, 25, 0, 25, 0, 1)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(64, 0, 512, 0, 576, 64, 576, 1600, 0, 1600, 0, 64)
-
-[node name="Temple06FirstCrossing" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(256, 1408)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 5
-metadata/floorRect = Rect2i(4, 22, 20, 20)
-metadata/section = "Last Light"
-metadata/displayName = "First Crossing"
-metadata/designIntent = "Expand into the first major octagonal landmark."
-metadata/floorPolygon = PackedVector2Array(4, 0, 16, 0, 20, 4, 20, 16, 16, 20, 4, 20, 0, 16, 0, 4)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple06FirstCrossing"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple06FirstCrossing/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(256, 0, 1024, 0, 1280, 256, 1280, 1024, 1024, 1280, 256, 1280, 0, 1024, 0, 256)
-
-[node name="Temple07WitnessApse" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(512, 2944)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 6
-metadata/floorRect = Rect2i(8, 46, 12, 11)
-metadata/section = "Veil Procession"
-metadata/displayName = "Witness Apse"
-metadata/designIntent = "Use a shallow apse and low altar for a quiet transition."
-metadata/floorPolygon = PackedVector2Array(2, 0, 10, 0, 12, 2, 12, 11, 0, 11, 0, 2)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple07WitnessApse"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple07WitnessApse/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(128, 0, 640, 0, 768, 128, 768, 704, 0, 704, 0, 128)
-
-[node name="Temple08CurtainVestibule" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(-192, 3072)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 7
-metadata/floorRect = Rect2i(-3, 48, 7, 7)
-metadata/section = "Veil Procession"
-metadata/displayName = "Curtain Vestibule"
-metadata/designIntent = "Compress between large architectural volumes."
-metadata/floorPolygon = PackedVector2Array(1, 0, 6, 0, 7, 1, 7, 6, 6, 7, 1, 7, 0, 6, 0, 1)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(64, 0, 384, 0, 448, 64, 448, 384, 384, 448, 64, 448, 0, 384, 0, 64)
-
-[node name="Temple09WesternColonnade" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(-1920, 2880)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 8
-metadata/floorRect = Rect2i(-30, 45, 23, 11)
-metadata/section = "Veil Procession"
-metadata/displayName = "Western Colonnade"
-metadata/designIntent = "Provide a wide center aisle through two colonnades."
-metadata/floorPolygon = PackedVector2Array(0, 0, 23, 0, 23, 11, 0, 11)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple09WesternColonnade"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple09WesternColonnade/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(0, 0, 1472, 0, 1472, 704, 0, 704)
-
-[node name="Temple10DividedChoir" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(-1792, 3840)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 9
-metadata/floorRect = Rect2i(-28, 60, 17, 19)
-metadata/section = "Veil Procession"
-metadata/displayName = "Divided Choir"
-metadata/designIntent = "Split around a central screen into two substantial aisles."
-metadata/floorPolygon = PackedVector2Array(3, 0, 14, 0, 17, 3, 17, 19, 0, 19, 0, 3)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple10DividedChoir"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple10DividedChoir/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(192, 0, 896, 0, 1088, 192, 1088, 1216, 0, 1216, 0, 192)
-
-[node name="Temple11MournerChapel" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(-2688, 4096)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 10
-metadata/floorRect = Rect2i(-42, 64, 10, 13)
-metadata/section = "Veil Procession"
-metadata/displayName = "Mourner Chapel"
-metadata/designIntent = "Offset a low shrine to retain room for partner rescue."
-metadata/floorPolygon = PackedVector2Array(2, 0, 8, 0, 10, 2, 10, 13, 0, 13, 0, 2)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple11MournerChapel"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple11MournerChapel/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(128, 0, 512, 0, 640, 128, 640, 832, 0, 832, 0, 128)
-
-[node name="Temple12TurnedGallery" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(-2688, 5184)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 11
-metadata/floorRect = Rect2i(-42, 81, 15, 7)
-metadata/section = "Veil Procession"
-metadata/displayName = "Turned Gallery"
-metadata/designIntent = "Use an offset screen to turn the view."
-metadata/floorPolygon = PackedVector2Array(0, 0, 15, 0, 15, 7, 0, 7)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple12TurnedGallery"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple12TurnedGallery/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(0, 0, 960, 0, 960, 448, 0, 448)
-
-[node name="Temple13HallOfVeils" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(-2944, 5888)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 12
-metadata/floorRect = Rect2i(-46, 92, 25, 21)
-metadata/section = "Hall of Veils"
-metadata/displayName = "Hall Of Veils"
-metadata/designIntent = "Create a generous central clearing between separate support islands."
-metadata/floorPolygon = PackedVector2Array(4, 0, 21, 0, 25, 4, 25, 17, 21, 21, 4, 21, 0, 17, 0, 4)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple13HallOfVeils"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple13HallOfVeils/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(256, 0, 1344, 0, 1600, 256, 1600, 1088, 1344, 1344, 256, 1344, 0, 1088, 0, 256)
-
-[node name="Temple14BentAmbulatory" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(-1088, 6144)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 13
-metadata/floorRect = Rect2i(-17, 96, 11, 17)
-metadata/section = "Hall of Veils"
-metadata/displayName = "Bent Ambulatory"
-metadata/designIntent = "Make a turn using an asymmetric ambulatory."
-metadata/floorPolygon = PackedVector2Array(4, 0, 11, 0, 11, 17, 0, 17, 0, 6, 4, 6)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(256, 0, 704, 0, 704, 1088, 0, 1088, 0, 384, 256, 384)
-
-[node name="Temple15KneelingSanctum" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(-128, 6272)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 14
-metadata/floorRect = Rect2i(-2, 98, 11, 11)
-metadata/section = "Hall of Veils"
-metadata/displayName = "Kneeling Sanctum"
-metadata/designIntent = "Balance monumental halls with an intimate octagonal chapel."
-metadata/floorPolygon = PackedVector2Array(2, 0, 9, 0, 11, 2, 11, 9, 9, 11, 2, 11, 0, 9, 0, 2)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(128, 0, 576, 0, 704, 128, 704, 576, 576, 704, 128, 704, 0, 576, 0, 128)
-
-[node name="Temple16BlindProcession" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(0, 7232)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 15
-metadata/floorRect = Rect2i(0, 113, 7, 27)
-metadata/section = "Hall of Veils"
-metadata/displayName = "Blind Procession"
-metadata/designIntent = "Stretch the view toward a distant doorway in a slender hall."
-metadata/floorPolygon = PackedVector2Array(0, 0, 7, 0, 7, 27, 0, 27)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple16BlindProcession"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple16BlindProcession/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(0, 0, 448, 0, 448, 1728, 0, 1728)
-
-[node name="Temple17TranseptOfSilence" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(704, 7552)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 16
-metadata/floorRect = Rect2i(11, 118, 27, 27)
-metadata/section = "Hall of Veils"
-metadata/displayName = "Transept Of Silence"
-metadata/designIntent = "Establish a true cruciform landmark with open central axes."
-metadata/floorPolygon = PackedVector2Array(7, 0, 20, 0, 20, 6, 27, 6, 27, 21, 20, 21, 20, 27, 7, 27, 7, 21, 0, 21, 0, 6, 7, 6)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(448, 0, 1280, 0, 1280, 384, 1728, 384, 1728, 1344, 1280, 1344, 1280, 1728, 448, 1728, 448, 1344, 0, 1344, 0, 384, 448, 384)
-
-[node name="Temple18RitualVestibule" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(1152, 6720)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 17
-metadata/floorRect = Rect2i(18, 105, 9, 9)
-metadata/section = "Hall of Veils"
-metadata/displayName = "Ritual Vestibule"
-metadata/designIntent = "Release pressure and change direction above the transept."
-metadata/floorPolygon = PackedVector2Array(1, 0, 8, 0, 9, 1, 9, 8, 8, 9, 1, 9, 0, 8, 0, 1)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple18RitualVestibule"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple18RitualVestibule/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(64, 0, 512, 0, 576, 64, 576, 512, 512, 576, 64, 576, 0, 512, 0, 64)
-
-[node name="Temple19QuietBridge" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(1984, 6848)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 18
-metadata/floorRect = Rect2i(31, 107, 13, 7)
-metadata/section = "Still Waters"
-metadata/displayName = "Quiet Bridge"
-metadata/designIntent = "Frame the basin chamber through a broad transverse threshold."
-metadata/floorPolygon = PackedVector2Array(0, 0, 13, 0, 13, 7, 0, 7)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple19QuietBridge"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple19QuietBridge/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(0, 0, 832, 0, 832, 448, 0, 448)
-
-[node name="Temple20HallOfStillWaters" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(3072, 6400)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 19
-metadata/floorRect = Rect2i(48, 100, 25, 25)
-metadata/section = "Still Waters"
-metadata/displayName = "Hall Of Still Waters"
-metadata/designIntent = "Keep an inaccessible ritual basin inside a wide, continuous dry route."
-metadata/floorPolygon = PackedVector2Array(5, 0, 20, 0, 25, 5, 25, 20, 20, 25, 5, 25, 0, 20, 0, 5)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(320, 0, 1280, 0, 1600, 320, 1600, 1280, 1280, 1600, 320, 1600, 0, 1280, 0, 320)
-
-[node name="Temple21TaperedWitnessHall" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(3264, 5184)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 20
-metadata/floorRect = Rect2i(51, 81, 17, 15)
-metadata/section = "Still Waters"
-metadata/displayName = "Tapered Witness Hall"
-metadata/designIntent = "Focus the approach with tapered walls."
-metadata/floorPolygon = PackedVector2Array(4, 0, 13, 0, 17, 15, 0, 15)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(256, 0, 832, 0, 1088, 960, 0, 960)
-
-[node name="Temple22PrismChapel" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(2304, 5376)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 21
-metadata/floorRect = Rect2i(36, 84, 11, 9)
-metadata/section = "Still Waters"
-metadata/displayName = "Prism Chapel"
-metadata/designIntent = "Use a small clipped chapel as a pause."
-metadata/floorPolygon = PackedVector2Array(1, 0, 10, 0, 11, 1, 11, 8, 10, 9, 1, 9, 0, 8, 0, 1)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple22PrismChapel"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple22PrismChapel/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(64, 0, 640, 0, 704, 64, 704, 512, 640, 576, 64, 576, 0, 512, 0, 64)
-
-[node name="Temple23BrokenColumnHall" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(1984, 4032)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 22
-metadata/floorRect = Rect2i(31, 63, 21, 17)
-metadata/section = "Still Waters"
-metadata/displayName = "Broken Column Hall"
-metadata/designIntent = "Mix upright piers and a fallen shaft for an asymmetric arrangement."
-metadata/floorPolygon = PackedVector2Array(3, 0, 18, 0, 21, 3, 21, 17, 0, 17, 0, 3)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(192, 0, 1152, 0, 1344, 192, 1344, 1088, 0, 1088, 0, 192)
-
-[node name="Temple24PilgrimRise" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(3584, 3584)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 23
-metadata/floorRect = Rect2i(56, 56, 9, 21)
-metadata/section = "Still Waters"
-metadata/displayName = "Pilgrim Rise"
-metadata/designIntent = "Lead upward through staggered edge fixtures."
-metadata/floorPolygon = PackedVector2Array(0, 0, 9, 0, 9, 21, 0, 21)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple24PilgrimRise"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple24PilgrimRise/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(0, 0, 576, 0, 576, 1344, 0, 1344)
-
-[node name="Temple25ReceptionOfEchoes" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(3328, 2496)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 24
-metadata/floorRect = Rect2i(52, 39, 17, 13)
-metadata/section = "Echoes and Judgment"
-metadata/displayName = "Reception Of Echoes"
-metadata/designIntent = "Interrupt the first rotunda sightline with an off-axis support."
-metadata/floorPolygon = PackedVector2Array(2, 0, 15, 0, 17, 2, 17, 13, 0, 13, 0, 2)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(128, 0, 960, 0, 1088, 128, 1088, 832, 0, 832, 0, 128)
-
-[node name="Temple26EchoRotunda" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(4672, 2112)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 25
-metadata/floorRect = Rect2i(73, 33, 25, 25)
-metadata/section = "Echoes and Judgment"
-metadata/displayName = "Echo Rotunda"
-metadata/designIntent = "Organize a large octagon around a ceremonial empty center."
-metadata/floorPolygon = PackedVector2Array(5, 0, 20, 0, 25, 5, 25, 20, 20, 25, 5, 25, 0, 20, 0, 5)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple26EchoRotunda"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple26EchoRotunda/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(320, 0, 1280, 0, 1600, 320, 1600, 1280, 1280, 1600, 320, 1600, 0, 1280, 0, 320)
-
-[node name="Temple27ReliquaryPause" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(5184, 1408)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 26
-metadata/floorRect = Rect2i(81, 22, 9, 7)
-metadata/section = "Echoes and Judgment"
-metadata/displayName = "Reliquary Pause"
-metadata/designIntent = "Provide a short, quiet reliquary after the rotunda."
-metadata/floorPolygon = PackedVector2Array(1, 0, 8, 0, 9, 1, 9, 7, 0, 7, 0, 1)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(64, 0, 512, 0, 576, 64, 576, 448, 0, 448, 0, 64)
-
-[node name="Temple28BentChoirGallery" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(6016, 1280)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 27
-metadata/floorRect = Rect2i(94, 20, 21, 9)
-metadata/section = "Echoes and Judgment"
-metadata/displayName = "Bent Choir Gallery"
-metadata/designIntent = "Hide the southern doorway until the gallery turns."
-metadata/floorPolygon = PackedVector2Array(7, 0, 21, 0, 21, 9, 0, 9, 0, 3, 7, 3)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(448, 0, 1344, 0, 1344, 576, 0, 576, 0, 192, 448, 192)
-
-[node name="Temple29FourWardens" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(6528, 2112)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 28
-metadata/floorRect = Rect2i(102, 33, 17, 17)
-metadata/section = "Echoes and Judgment"
-metadata/displayName = "Four Wardens"
-metadata/designIntent = "Make four corner supports unequal without cluttering the center."
-metadata/floorPolygon = PackedVector2Array(3, 0, 14, 0, 17, 3, 17, 14, 14, 17, 3, 17, 0, 14, 0, 3)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple29FourWardens"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple29FourWardens/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(192, 0, 896, 0, 1088, 192, 1088, 896, 896, 1088, 192, 1088, 0, 896, 0, 192)
-
-[node name="Temple30LongBlindNave" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(7872, 1792)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 29
-metadata/floorRect = Rect2i(123, 28, 13, 31)
-metadata/section = "Echoes and Judgment"
-metadata/displayName = "Long Blind Nave"
-metadata/designIntent = "Use a long nave with paired architectural bays."
-metadata/floorPolygon = PackedVector2Array(2, 0, 11, 0, 13, 2, 13, 31, 0, 31, 0, 2)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple30LongBlindNave"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple30LongBlindNave/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(128, 0, 704, 0, 832, 128, 832, 1984, 0, 1984, 0, 128)
-
-[node name="Temple31FoldedThreshold" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(8000, 4032)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 30
-metadata/floorRect = Rect2i(125, 63, 9, 9)
-metadata/section = "Deep Sanctums"
-metadata/displayName = "Folded Threshold"
-metadata/designIntent = "Reveal the deep cross-hall laterally through an offset threshold."
-metadata/floorPolygon = PackedVector2Array(0, 0, 9, 0, 9, 6, 6, 6, 6, 9, 0, 9)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(0, 0, 576, 0, 576, 384, 384, 384, 384, 576, 0, 576)
-
-[node name="Temple32ChaliceCrossHall" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(8832, 3968)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 31
-metadata/floorRect = Rect2i(138, 62, 31, 25)
-metadata/section = "Deep Sanctums"
-metadata/displayName = "Chalice Cross Hall"
-metadata/designIntent = "Use a monumental cross-shaped hall rather than another rectangular arena."
-metadata/floorPolygon = PackedVector2Array(8, 0, 23, 0, 23, 6, 31, 6, 31, 19, 23, 19, 23, 25, 8, 25, 8, 19, 0, 19, 0, 6, 8, 6)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(512, 0, 1472, 0, 1472, 384, 1984, 384, 1984, 1216, 1472, 1216, 1472, 1600, 512, 1600, 512, 1216, 0, 1216, 0, 384, 512, 384)
-
-[node name="Temple33ChoirDescent" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(9536, 5824)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 32
-metadata/floorRect = Rect2i(149, 91, 9, 19)
-metadata/section = "Deep Sanctums"
-metadata/displayName = "Choir Descent"
-metadata/designIntent = "Compress again into a choir aisle."
-metadata/floorPolygon = PackedVector2Array(1, 0, 8, 0, 9, 1, 9, 19, 0, 19, 0, 1)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple33ChoirDescent"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple33ChoirDescent/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(64, 0, 512, 0, 576, 64, 576, 1216, 0, 1216, 0, 64)
-
-[node name="Temple34LastOculus" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(8064, 6080)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 33
-metadata/floorRect = Rect2i(126, 95, 19, 19)
-metadata/section = "Deep Sanctums"
-metadata/displayName = "Last Oculus"
-metadata/designIntent = "Mark the final direction change with an open oculus chamber."
-metadata/floorPolygon = PackedVector2Array(3, 0, 16, 0, 19, 3, 19, 16, 16, 19, 3, 19, 0, 16, 0, 3)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple34LastOculus"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple34LastOculus/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(192, 0, 1024, 0, 1216, 192, 1216, 1024, 1024, 1216, 192, 1216, 0, 1024, 0, 192)
-
-[node name="Temple35DrownedThreshold" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(6976, 5312)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 34
-metadata/floorRect = Rect2i(109, 83, 13, 9)
-metadata/section = "Deep Sanctums"
-metadata/displayName = "Drowned Threshold"
-metadata/designIntent = "Approach the innermost sanctuary obliquely."
-metadata/floorPolygon = PackedVector2Array(4, 0, 13, 0, 13, 9, 0, 9, 0, 3, 4, 3)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(256, 0, 832, 0, 832, 576, 0, 576, 0, 192, 256, 192)
-
-[node name="Temple36InnerTemple" type="Node2D" parent="DeathTemple/2DObjects/Rooms"]
-position = Vector2(5056, 6336)
-script = ExtResource("7_6m3rn")
-metadata/routeIndex = 35
-metadata/floorRect = Rect2i(79, 99, 31, 31)
-metadata/section = "Deep Sanctums"
-metadata/displayName = "Inner Temple"
-metadata/designIntent = "End the authored depth route with the largest quiet sacred volume."
-metadata/floorPolygon = PackedVector2Array(6, 0, 25, 0, 31, 6, 31, 25, 25, 31, 6, 31, 0, 25, 0, 6)
-
-[node name="PropertyDetectingPlayer" type="Area2D" parent="DeathTemple/2DObjects/Rooms/Temple36InnerTemple"]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="RoomFootprint" type="CollisionPolygon2D" parent="DeathTemple/2DObjects/Rooms/Temple36InnerTemple/PropertyDetectingPlayer"]
-polygon = PackedVector2Array(384, 0, 1600, 0, 1984, 384, 1984, 1600, 1600, 1984, 384, 1984, 0, 1600, 0, 384)
-
-[node name="Doors" type="Node2D" parent="DeathTemple/2DObjects"]
-
-[node name="Passage03" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(2626, 313)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage04" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(1663, 1921)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage05" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(381, 3267)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage07" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(-328, 3261)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage08" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(-1919, 4474)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage09" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(-1215, 6649)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage10" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(-254, 6586)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage11" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(577, 8186)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage12" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(1857, 7034)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage13" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(2944, 7032)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage14" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(3212, 5626)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage15" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(3457, 4413)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage16" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(4546, 2872)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage18" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(5887, 1593)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage19" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(7743, 2618)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage20" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(8703, 4283)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage22" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(6905, 5571)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage21" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(9405, 6521)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage36" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(3364, 323)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage37" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(4355, 316)
-scale = Vector2(2.01563, 3.5625)
-animation = &"VerticalClose"
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage38" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(2113, 799)
-scale = Vector2(2.01563, 2.4375)
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage39" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(898, 2785)
-scale = Vector2(2.01563, 2.4375)
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage40" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(-1218, 3678)
-scale = Vector2(2.01563, 2.4375)
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage41" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(-2367, 5021)
-scale = Vector2(2.01563, 2.4375)
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage42" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(-2175, 5726)
-scale = Vector2(2.01563, 2.4375)
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage43" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(256, 7075)
-scale = Vector2(2.01563, 2.4375)
-isHorizontal = false
-metadata/joinsRooms = Vector2i(2, 3)
-
-[node name="Passage17" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(1471, 7405)
-scale = Vector2(2, 2)
-metadata/joinsRooms = Vector2i(16, 17)
-
-[node name="Passage44" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(3840, 6241)
-scale = Vector2(2, 2)
-isHorizontal = false
-metadata/joinsRooms = Vector2i(20, 21)
-
-[node name="Passage45" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(2687, 5224)
-scale = Vector2(2, 2)
-isHorizontal = false
-metadata/joinsRooms = Vector2i(20, 21)
-
-[node name="Passage46" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(3904, 3439)
-scale = Vector2(2, 2)
-isHorizontal = false
-metadata/joinsRooms = Vector2i(20, 21)
-
-[node name="Passage26" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(5504, 1920)
-scale = Vector2(2, 2)
-metadata/joinsRooms = Vector2i(25, 26)
-
-[node name="Passage27" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(6974, 1964)
-scale = Vector2(2, 2)
-metadata/joinsRooms = Vector2i(25, 26)
-
-[node name="Passage30" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(8320, 3840)
-scale = Vector2(2, 2)
-metadata/joinsRooms = Vector2i(29, 30)
-
-[node name="Passage31" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(9855, 5667)
-scale = Vector2(2, 2)
-metadata/joinsRooms = Vector2i(29, 30)
-
-[node name="Passage34" parent="DeathTemple/2DObjects/Doors" instance=ExtResource("12_8p3qi")]
-position = Vector2(7867, 6013)
-scale = Vector2(2, 2)
-isHorizontal = false
-metadata/joinsRooms = Vector2i(33, 34)
-
-[node name="ReturnSanctuary" type="Node2D" parent="DeathTemple/2DObjects"]
-position = Vector2(4865, 0)
-
-[node name="ReturnGate" parent="DeathTemple/2DObjects/ReturnSanctuary" instance=ExtResource("11_p0qse")]
-position = Vector2(-64, -1.75)
-scale = Vector2(2, 1.60625)
-isHorizontal = false
-
-[node name="ExitDetector" type="Area2D" parent="DeathTemple/2DObjects/ReturnSanctuary"]
-position = Vector2(-64, 0)
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("10_p0qse")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathTemple/2DObjects/ReturnSanctuary/ExitDetector"]
-shape = SubResource("RectangleShape2D_7gu1k")
-
-[node name="Bob" parent="DeathTemple/2DObjects/ReturnSanctuary" instance=ExtResource("32_r0nsr")]
-position = Vector2(-160, 160)
-dialogue = ExtResource("33_q3uhb")
-
-[node name="SpawnPoints" type="Node2D" parent="DeathTemple"]
-
-[node name="Death01" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(4793, 275)
-metadata/roomIndex = 2
-
-[node name="Death02" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(928, 2080)
-metadata/roomIndex = 5
-
-[node name="Death03" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(-1184, 3232)
-metadata/roomIndex = 8
-
-[node name="Death04" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(-2208, 5408)
-metadata/roomIndex = 11
-
-[node name="Death05" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(224, 6624)
-metadata/roomIndex = 14
-
-[node name="Death06" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(1440, 7008)
-metadata/roomIndex = 17
-
-[node name="Death07" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(3808, 5664)
-metadata/roomIndex = 20
-
-[node name="Death08" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(3872, 4256)
-metadata/roomIndex = 23
-
-[node name="Death09" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(5472, 1632)
-metadata/roomIndex = 26
-
-[node name="Death10" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(8288, 2784)
-metadata/roomIndex = 29
-
-[node name="Death11" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(9824, 6432)
-metadata/roomIndex = 32
-
-[node name="Death12" type="Marker2D" parent="DeathTemple/SpawnPoints"]
-position = Vector2(7427, 5623)
-metadata/roomIndex = 35
-
-[node name="Projectiles" type="Node2D" parent="DeathTemple"]
-
-[node name="Encounters" type="Node" parent="DeathTemple" node_paths=PackedStringArray("rooms", "projectilesRoot", "navigation", "npc")]
-script = ExtResource("34_p2bh7")
-rooms = [NodePath("../2DObjects/Rooms/Temple01ReturnSanctuary"), NodePath("../2DObjects/Rooms/Temple02ThresholdOfAsh"), NodePath("../2DObjects/Rooms/Temple03AwakeningChapel")]
-projectilesRoot = NodePath("../Projectiles")
-navigation = NodePath("../../EnemyNavigation")
-npc = NodePath("../2DObjects/ReturnSanctuary/Bob")
-
-[node name="HUD" type="CanvasLayer" parent="DeathTemple"]
-visible = false
-
-[node name="Status" type="Label" parent="DeathTemple/HUD"]
-offset_left = 10.0
-offset_top = 7.0
-offset_right = 10.0
-offset_bottom = 7.0
-theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 12
-
-[node name="Controls" type="Label" parent="DeathTemple/HUD"]
-offset_left = 10.0
-offset_top = 322.0
-offset_right = 10.0
-offset_bottom = 322.0
-theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 12
-text = "WASD / IJKL: move · E / O: interact · Shift: dash · M: overview
-PageDown / PageUp: deeper / shallower · Home / End: first / deepest · R: reset"
-
 [connection signal="body_entered" from="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" to="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" method="_on_body_entered"]
 [connection signal="body_exited" from="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" to="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" method="_on_body_exited"]
 [connection signal="leverFlipped" from="2DObjects/Rooms/MainHallway/Lever" to="2DObjects/Rooms/MainHallway/DungeonExit" method="onTriggered"]
@@ -2560,77 +2560,77 @@ PageDown / PageUp: deeper / shallower · Home / End: first / deepest · R: reset
 [connection signal="body_entered" from="2DObjects/Rooms/RuinedDormitoryBig/PropertyDetectingPlayer" to="2DObjects/Rooms/RuinedDormitoryBig/PropertyDetectingPlayer" method="_on_body_entered"]
 [connection signal="body_exited" from="2DObjects/Rooms/RuinedDormitoryBig/PropertyDetectingPlayer" to="2DObjects/Rooms/RuinedDormitoryBig/PropertyDetectingPlayer" method="_on_body_exited"]
 [connection signal="enemiesCleared" from="2DObjects/Rooms/RuinedDormitoryBig/EnemiesCounter" to="2DObjects/Rooms/RuinedDormitoryBig/KeyChest" method="appear"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple04VeiledElbow/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple04VeiledElbow/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple04VeiledElbow/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple04VeiledElbow/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple06FirstCrossing/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple06FirstCrossing/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple06FirstCrossing/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple06FirstCrossing/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple07WitnessApse/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple07WitnessApse/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple07WitnessApse/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple07WitnessApse/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple09WesternColonnade/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple09WesternColonnade/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple09WesternColonnade/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple09WesternColonnade/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple10DividedChoir/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple10DividedChoir/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple10DividedChoir/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple10DividedChoir/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple11MournerChapel/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple11MournerChapel/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple11MournerChapel/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple11MournerChapel/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple12TurnedGallery/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple12TurnedGallery/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple12TurnedGallery/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple12TurnedGallery/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple13HallOfVeils/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple13HallOfVeils/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple13HallOfVeils/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple13HallOfVeils/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple16BlindProcession/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple16BlindProcession/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple16BlindProcession/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple16BlindProcession/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple18RitualVestibule/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple18RitualVestibule/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple18RitualVestibule/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple18RitualVestibule/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple19QuietBridge/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple19QuietBridge/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple19QuietBridge/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple19QuietBridge/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple22PrismChapel/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple22PrismChapel/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple22PrismChapel/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple22PrismChapel/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple24PilgrimRise/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple24PilgrimRise/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple24PilgrimRise/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple24PilgrimRise/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple26EchoRotunda/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple26EchoRotunda/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple26EchoRotunda/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple26EchoRotunda/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple29FourWardens/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple29FourWardens/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple29FourWardens/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple29FourWardens/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple30LongBlindNave/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple30LongBlindNave/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple30LongBlindNave/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple30LongBlindNave/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple33ChoirDescent/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple33ChoirDescent/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple33ChoirDescent/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple33ChoirDescent/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple34LastOculus/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple34LastOculus/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple34LastOculus/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple34LastOculus/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/Rooms/Temple36InnerTemple/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple36InnerTemple/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/Rooms/Temple36InnerTemple/PropertyDetectingPlayer" to="DeathTemple/2DObjects/Rooms/Temple36InnerTemple/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="DeathTemple/2DObjects/ReturnSanctuary/ExitDetector" to="DeathTemple/2DObjects/ReturnSanctuary/ExitDetector" method="_on_body_entered"]
-[connection signal="body_exited" from="DeathTemple/2DObjects/ReturnSanctuary/ExitDetector" to="DeathTemple/2DObjects/ReturnSanctuary/ExitDetector" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple02ThresholdOfAsh/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple03AwakeningChapel/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple04VeiledElbow/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple04VeiledElbow/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple04VeiledElbow/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple04VeiledElbow/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple05ProcessionOfTheLost/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple06FirstCrossing/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple06FirstCrossing/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple06FirstCrossing/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple06FirstCrossing/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple07WitnessApse/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple07WitnessApse/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple07WitnessApse/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple07WitnessApse/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple08CurtainVestibule/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple09WesternColonnade/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple09WesternColonnade/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple09WesternColonnade/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple09WesternColonnade/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple10DividedChoir/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple10DividedChoir/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple10DividedChoir/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple10DividedChoir/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple11MournerChapel/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple11MournerChapel/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple11MournerChapel/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple11MournerChapel/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple12TurnedGallery/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple12TurnedGallery/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple12TurnedGallery/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple12TurnedGallery/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple13HallOfVeils/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple13HallOfVeils/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple13HallOfVeils/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple13HallOfVeils/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple14BentAmbulatory/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple15KneelingSanctum/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple16BlindProcession/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple16BlindProcession/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple16BlindProcession/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple16BlindProcession/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple17TranseptOfSilence/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple18RitualVestibule/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple18RitualVestibule/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple18RitualVestibule/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple18RitualVestibule/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple19QuietBridge/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple19QuietBridge/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple19QuietBridge/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple19QuietBridge/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple20HallOfStillWaters/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple21TaperedWitnessHall/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple22PrismChapel/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple22PrismChapel/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple22PrismChapel/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple22PrismChapel/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple23BrokenColumnHall/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple24PilgrimRise/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple24PilgrimRise/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple24PilgrimRise/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple24PilgrimRise/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple25ReceptionOfEchoes/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple26EchoRotunda/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple26EchoRotunda/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple26EchoRotunda/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple26EchoRotunda/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple27ReliquaryPause/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple28BentChoirGallery/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple29FourWardens/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple29FourWardens/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple29FourWardens/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple29FourWardens/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple30LongBlindNave/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple30LongBlindNave/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple30LongBlindNave/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple30LongBlindNave/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple31FoldedThreshold/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple32ChaliceCrossHall/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple33ChoirDescent/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple33ChoirDescent/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple33ChoirDescent/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple33ChoirDescent/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple34LastOculus/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple34LastOculus/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple34LastOculus/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple34LastOculus/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple35DrownedThreshold/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple36InnerTemple/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple36InnerTemple/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/Rooms/Temple36InnerTemple/PropertyDetectingPlayer" to="2DObjects/DeathTemple/2DObjects/Rooms/Temple36InnerTemple/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/DeathTemple/2DObjects/ReturnSanctuary/ExitDetector" to="2DObjects/DeathTemple/2DObjects/ReturnSanctuary/ExitDetector" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/DeathTemple/2DObjects/ReturnSanctuary/ExitDetector" to="2DObjects/DeathTemple/2DObjects/ReturnSanctuary/ExitDetector" method="_on_body_exited"]
