@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="1"]
+
+[node name="MagicLight" instance=ExtResource("1")]
+color = Color(0.501961, 0.74902, 1, 1)
+energy = 0.7
+size = 0.75
+lightHeight = 24.0
