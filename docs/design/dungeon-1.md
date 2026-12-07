@@ -12,6 +12,10 @@
 - A miniboss guards the item ([bosses.md](bosses.md#miniboss-death-high-priest-dungeon-1)).
 - Serves as the tutorial / starter dungeon.
 
+## World map
+
+**World integration (Decided):** [DraftJungleDungeon.tscn](../../Scenes/World/Maps/DraftJungleDungeon.tscn) is the persistent world scene. Its local `DeathTemple` branch contains the temple's geometry and systems at `(10976, -3921)`, sharing the existing hunters and camera. Buildings, dungeons and other areas remain in this world; travelling between them repositions the hunters and snaps the camera instead of changing scenes. Automatic death/return travel and the outside destination still need implementation.
+
 ## Concept layout
 
 **Status:** Idea (concept sketch; the built map differs)

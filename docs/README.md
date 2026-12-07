@@ -21,6 +21,12 @@ Soulbound is a local two-player co-op, top-down action adventure in the style of
 
 Concept sketches are in [images/](images/).
 
+## World scene structure
+
+**Status:** Decided
+
+The game uses one persistent world map. Buildings, dungeons and other areas occupy different positions in that world; travelling between them moves the existing hunters and snaps their shared camera instead of replacing the world scene. The death temple is saved as local nodes under `DeathTemple` in [DraftJungleDungeon.tscn](../Scenes/World/Maps/DraftJungleDungeon.tscn), with no runtime dependency on `DeathTemple.tscn`. Separate map scenes can remain authoring sources or isolated prototypes. Automatic death/revival travel and future area destinations remain separate work.
+
 ## Sprite frame standard
 
 **Status:** Decided

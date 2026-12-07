@@ -51,7 +51,7 @@ See [death-world design](design/death-world.md#open-questions). Chalice use affe
 
 ## Dungeon 1
 
-- Which scene/transition loads when the players walk through the dungeon exit to the outside? The boss-room connection and boss-defeat exit unlock are Decided.
+- Where is the outside destination placed in the persistent world, and where should the hunters arrive when crossing the dungeon exit? Area travel stays in one world instead of loading another scene (Decided). The boss-room connection and boss-defeat exit unlock are also Decided.
 - Contents of the four small dormitory rooms and of `HiddenChest`.
 
 ## UI
