@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/Lighting/IndoorMask.gd" id="1"]
+[ext_resource type="TileSet" path="res://Resources/Lighting/IndoorMarkerTileSet.tres" id="2"]
+
+[node name="IndoorMask" type="TileMapLayer"]
+tile_set = ExtResource("2")
+collision_enabled = false
+navigation_enabled = false
+script = ExtResource("1")
