@@ -65,7 +65,7 @@ func _process(delta: float) -> void:
 		light.energy = energy * (1.0 + _noise.get_noise_1d(_phase + _elapsed * flickerSpeed) * flickerAmount)
 
 func _apply() -> void:
-	var light := get_node_or_null("PointLight2D") as PointLight2D if is_inside_tree() else null
+	var light := get_node_or_null("PointLight2D") as PointLight2D
 	if light == null:
 		return
 	light.enabled = enabled

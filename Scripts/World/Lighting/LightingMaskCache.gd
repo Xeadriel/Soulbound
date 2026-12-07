@@ -55,8 +55,9 @@ func _rasterize(mask: IndoorMask, chunk: Vector2i, tileSize: int) -> Image:
 	var source := Image.create(haloSize, haloSize, false, Image.FORMAT_L8)
 	source.fill(Color.BLACK)
 	var found := false
-	for y in range(-1, CHUNK_CELLS + 1):
-		for x in range(-1, CHUNK_CELLS + 1):
+	var margin := ceili(float(SOFTEN_PIXELS) / tileSize)
+	for y in range(-margin, CHUNK_CELLS + margin):
+		for x in range(-margin, CHUNK_CELLS + margin):
 			if mask.get_cell_source_id(chunk * CHUNK_CELLS + Vector2i(x, y)) < 0:
 				continue
 			found = true

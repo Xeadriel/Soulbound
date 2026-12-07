@@ -17,8 +17,11 @@ var _gridSignature: Array = []
 var _maskId := 0
 var _blockers: LightingBlockers
 
+func _enter_tree() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	refreshLighting.call_deferred()
+
 func _ready() -> void:
-	refreshLighting()
 	_blockers = LightingBlockers.new()
 	_blockers.name = "Blockers"
 	add_child(_blockers)
@@ -29,22 +32,30 @@ func refreshBlockers() -> void:
 		_blockers.refreshBlockers()
 
 func _process(_delta: float) -> void:
-	var maskId := indoorMask.get_instance_id() if is_instance_valid(indoorMask) else 0
+	var maskId := indoorMask.get_instance_id() if _usableMask() else 0
 	var grid := _currentGrid()
-	if maskId != _maskId or grid != _gridSignature or outdoorAmbient != _lastOutdoor or indoorAmbient != _lastIndoor:
+	if maskId != _maskId or grid != _gridSignature:
 		refreshLighting()
+	elif outdoorAmbient != _lastOutdoor or indoorAmbient != _lastIndoor:
+		_updateColors()
 	if is_instance_valid(_mask) and _corrections != null:
 		_corrections.global_transform = _mask.global_transform
 
 func _get_configuration_warnings() -> PackedStringArray:
-	if not is_instance_valid(indoorMask):
+	if not _usableMask():
 		return ["Assign IndoorMask for sheltered ambient lighting. Without it, only outdoor ambient applies."]
 	if not indoorMask.isSupported():
 		return ["IndoorMask needs square tiles on an orthogonal stacked grid."]
 	return []
 
+func _usableMask() -> bool:
+	if not is_instance_valid(indoorMask) or not indoorMask.is_inside_tree() or not is_inside_tree():
+		return false
+	var root := get_parent()
+	return root != null and (root == indoorMask or root.is_ancestor_of(indoorMask)) and indoorMask.get_canvas() == get_canvas()
+
 func _currentGrid() -> Array:
-	if not is_instance_valid(indoorMask) or indoorMask.tile_set == null:
+	if not _usableMask() or indoorMask.tile_set == null:
 		return []
 	return [indoorMask.tile_set, indoorMask.tile_set.tile_size, indoorMask.tile_set.tile_shape, indoorMask.tile_set.tile_layout]
 
@@ -54,7 +65,7 @@ func refreshLighting() -> void:
 		return
 	if is_instance_valid(_mask) and _mask.shelterChanged.is_connected(_onShelterChanged):
 		_mask.shelterChanged.disconnect(_onShelterChanged)
-	_mask = indoorMask if is_instance_valid(indoorMask) else null
+	_mask = indoorMask if _usableMask() else null
 	_maskId = _mask.get_instance_id() if _mask != null else 0
 	_gridSignature = _currentGrid()
 	_lastOutdoor = outdoorAmbient
@@ -80,7 +91,7 @@ func refreshLighting() -> void:
 		_updateChunk(chunk)
 
 func _onShelterChanged(cells: Array[Vector2i]) -> void:
-	if not _mask.isSupported():
+	if not _usableMask() or not _mask.isSupported():
 		refreshLighting()
 		return
 	for chunk: Vector2i in _cache.updateCells(_mask, cells):
@@ -108,15 +119,10 @@ func _updateChunk(chunk: Vector2i) -> void:
 	_addCorrection(ImageTexture.create_from_image(padded), origin + size / 2.0, size + Vector2.ONE * 2.0, holder)
 
 func _addCorrection(maskTexture: Texture2D, center: Vector2, dimensions: Vector2, parent: Node2D = null) -> void:
-	var delta := indoorAmbient - outdoorAmbient
 	for subtract: bool in [false, true]:
-		var signValue := -1.0 if subtract else 1.0
-		var difference := Color(maxf(delta.r * signValue, 0.0), maxf(delta.g * signValue, 0.0), maxf(delta.b * signValue, 0.0), 1.0)
-		if difference.r == 0.0 and difference.g == 0.0 and difference.b == 0.0:
-			continue
 		var light := PointLight2D.new()
 		light.texture = maskTexture
-		light.color = difference
+		_colorCorrection(light, subtract)
 		light.energy = 1.0
 		# Ambient correction should stay uniform for flat normal-map receivers too.
 		light.height = 1000000.0
@@ -127,3 +133,18 @@ func _addCorrection(maskTexture: Texture2D, center: Vector2, dimensions: Vector2
 		light.position = center
 		light.scale = dimensions / Vector2(maskTexture.get_size())
 		(parent if parent != null else _corrections).add_child(light)
+
+func _colorCorrection(light: PointLight2D, subtract: bool) -> void:
+	var delta := indoorAmbient - outdoorAmbient
+	var signValue := -1.0 if subtract else 1.0
+	var difference := Color(maxf(delta.r * signValue, 0.0), maxf(delta.g * signValue, 0.0), maxf(delta.b * signValue, 0.0), 1.0)
+	light.color = difference
+	light.enabled = difference.r > 0.0 or difference.g > 0.0 or difference.b > 0.0
+
+func _updateColors() -> void:
+	_lastOutdoor = outdoorAmbient
+	_lastIndoor = indoorAmbient
+	_ambient.color = Color(outdoorAmbient.r, outdoorAmbient.g, outdoorAmbient.b, 1.0)
+	for holder: Node2D in _chunkNodes.values():
+		for light: PointLight2D in holder.get_children():
+			_colorCorrection(light, light.blend_mode == Light2D.BLEND_MODE_SUB)

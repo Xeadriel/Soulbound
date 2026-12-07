@@ -15,11 +15,21 @@ class SourceEntry extends RefCounted:
 var _entries: Dictionary[int, SourceEntry] = {}
 var _tilePollElapsed := 0.0
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().node_added.connect(_onNodeAdded)
 	get_tree().node_removed.connect(_onNodeRemoved)
-	refreshBlockers.call_deferred()
+	_initialize.call_deferred()
+
+func _initialize() -> void:
+	if not is_inside_tree():
+		return
+	# Reentry does not run _ready again; discard old holders after the tree unlocks.
+	for child: Node in get_children():
+		child.free()
+	for entry: SourceEntry in _entries.values():
+		entry.holder = null
+	refreshBlockers()
 
 func _exit_tree() -> void:
 	get_tree().node_added.disconnect(_onNodeAdded)
@@ -53,6 +63,8 @@ func refreshBlockers() -> void:
 	_scan(_mapRoot())
 	for id: int in _entries.keys():
 		_entries[id].dirty = true
+		if _entries[id].source is TileMapLayer:
+			_entries[id].cells = _entries[id].source.tile_map_data
 		_syncEntry(id)
 
 func _mapRoot() -> Node:
