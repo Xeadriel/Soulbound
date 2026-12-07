@@ -8,6 +8,10 @@ signal exitReached
 @export var players: Array[Player] = []
 ## Optional shared camera for deliberate preview teleports and overview.
 @export var camera: AutoCamera
+## The live world paints the temple in its shared TileMap; the reference scene has a child layer.
+@export var tileMapLayer: TileMapLayer
+## Limits the temple overview to its cells when the TileMap also contains other areas.
+@export var tileBounds := Rect2i()
 ## Authoring shortcuts are opt-in so an instance cannot intercept the host's controls.
 @export var enablePreviewControls := false
 ## Three rooms per preview step demonstrate nested escapes; campaign death rules remain open.
@@ -32,6 +36,8 @@ var _cameraProcessing := true
 var _borderMode: ProcessMode
 
 func _ready() -> void:
+	if tileMapLayer == null:
+		tileMapLayer = get_node_or_null("TileMap") as TileMapLayer
 	_usesHostPlayers = players.is_empty()
 	$HUD.hide()
 	set_process_unhandled_key_input(enablePreviewControls)
@@ -124,8 +130,8 @@ func _setOverview(enabled: bool) -> void:
 		_borderMode = camera.get_node("CameraBorder").process_mode
 		camera.set_physics_process(false)
 		camera.get_node("CameraBorder").process_mode = Node.PROCESS_MODE_DISABLED
-		var tiles: TileMapLayer = $TileMap
-		var bounds := tiles.get_used_rect()
+		var tiles := tileMapLayer
+		var bounds := tileBounds if tileBounds.has_area() else tiles.get_used_rect()
 		var dimensions := Vector2(bounds.size * tiles.tile_set.tile_size) * tiles.global_scale.abs() + Vector2(128, 128)
 		var zoom := minf(get_viewport_rect().size.x / dimensions.x, get_viewport_rect().size.y / dimensions.y)
 		camera.camera.zoom = Vector2.ONE * zoom

@@ -25,7 +25,7 @@ Concept sketches are in [images/](images/).
 
 **Status:** Decided
 
-The game uses one persistent world map. Buildings, dungeons and other areas occupy different positions in that world; travelling between them moves the existing hunters and snaps their shared camera instead of replacing the world scene. The death temple is saved as local nodes under `DeathTemple` in [DraftJungleDungeon.tscn](../Scenes/World/Maps/DraftJungleDungeon.tscn), with no runtime dependency on `DeathTemple.tscn`. Separate map scenes can remain authoring sources or isolated prototypes. Automatic death/revival travel and future area destinations remain separate work.
+The game uses one persistent world map. Buildings, dungeons and other areas occupy different positions in that world; travelling between them moves the existing hunters and snaps their shared camera instead of replacing the world scene. Jungle and death-temple tiles are painted in the **same existing `TileMap` node** in [DraftJungleDungeon.tscn](../Scenes/World/Maps/DraftJungleDungeon.tscn), with one shared navigation region. The `DeathTemple` branch holds supporting rooms, doors, NPC, spawn markers and encounter logic; it has no separate tilemap and no runtime dependency on `DeathTemple.tscn`. Separate map scenes can remain authoring sources or isolated prototypes. Automatic death/revival travel and future area destinations remain separate work.
 
 ## Sprite frame standard
 
