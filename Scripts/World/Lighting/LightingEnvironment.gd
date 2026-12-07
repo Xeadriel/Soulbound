@@ -15,9 +15,18 @@ var _lastOutdoor: Color
 var _lastIndoor: Color
 var _gridSignature: Array = []
 var _maskId := 0
+var _blockers: LightingBlockers
 
 func _ready() -> void:
 	refreshLighting()
+	_blockers = LightingBlockers.new()
+	_blockers.name = "Blockers"
+	add_child(_blockers)
+
+## Reconciles generated shadows after custom collision changes.
+func refreshBlockers() -> void:
+	if is_instance_valid(_blockers):
+		_blockers.refreshBlockers()
 
 func _process(_delta: float) -> void:
 	var maskId := indoorMask.get_instance_id() if is_instance_valid(indoorMask) else 0
