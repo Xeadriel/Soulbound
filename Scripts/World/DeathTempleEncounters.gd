@@ -1,11 +1,11 @@
 class_name DeathTempleEncounters extends Node
-## Owns the temple preview's combat lifecycle without pausing unrelated maps or Bob's UI.
+## Owns temple combat without pausing the host world or Bob's UI.
 
 ## Explicit room references limit encounter management to the three authored test rooms.
 @export var rooms: Array[Room] = []
-## Disabling this container also holds grab damage, whips and charged shots.
-@export var playersRoot: Node2D
-## Light shots must use this map's root so pause and reset cover every temple attack.
+## Shared hunters are bound by the temple without disabling their containing world.
+var players: Array[Player] = []
+## Holds map-local attacks; shared hunters' effects are tracked separately in the host.
 @export var projectilesRoot: Node2D
 ## The first spawn must wait for this region, even if another map already has navigation.
 @export var navigation: EnemyNavigation
@@ -52,8 +52,11 @@ func setPaused(reason: StringName, paused: bool) -> void:
 	for spawner in _spawners:
 		spawner.setSuspended(&"combat", suspended)
 	if suspended:
-		_freeze(playersRoot)
+		for player in players:
+			_freeze(player)
 		_freeze(projectilesRoot)
+		for effect in _playerEffects():
+			_freeze(effect)
 		for spawner in _spawners:
 			for enemy in spawner.ownedEnemies():
 				_freeze(enemy)
@@ -89,17 +92,31 @@ func beginReset() -> void:
 	for spawner in _spawners:
 		spawner.setSuspended(&"reset", true)
 		spawner.stop(true)
-	for player in playersRoot.get_children():
-		if player is Player:
+	for player in players:
+		if is_instance_valid(player):
 			player.releaseGrabs()
 			player.stateMachine.interrupt("StateIdle")
 			player.velocity = Vector2.ZERO
 			if player is Player2:
 				player.heavyAttackCharges.clear()
-	for root in [playersRoot, projectilesRoot]:
-		for effect in root.find_children("*", "", true, false):
-			if effect is Projectile or effect is WhipAttack:
-				effect.queue_free()
+	for effect in _playerEffects():
+		effect.queue_free()
+	for effect in projectilesRoot.find_children("*", "", true, false):
+		if effect is Projectile or effect is WhipAttack:
+			effect.queue_free()
+
+func _playerEffects() -> Array[Node]:
+	var effects: Array[Node] = []
+	# Released shots may live beside the host hunters or under its projectile root.
+	for node in get_tree().root.find_children("*", "", true, false):
+		if node is MagicShot and players.has(node.player):
+			effects.append(node)
+		elif node is WhipAttack:
+			for player in players:
+				if is_instance_valid(player) and node.playerIndex == player.playerIndex:
+					effects.append(node)
+					break
+	return effects
 
 ## Refresh after overlaps settle; a reset inside the same room may emit no entry signal.
 func endReset() -> void:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://77cpsv2wwd6c"]
+[gd_scene load_steps=19 format=4 uid="uid://77cpsv2wwd6c"]
 
 [ext_resource type="Script" uid="uid://bd42tkrd03pwm" path="res://Scripts/World/DeathTemple.gd" id="1_tvqtt"]
 [ext_resource type="TileSet" uid="uid://b01hm1cu6glv3" path="res://Resources/TileSets/DeathTemple.tres" id="2_nc2ho"]
@@ -6,10 +6,6 @@
 [ext_resource type="Script" uid="uid://dldk0s0g0yn6y" path="res://Scripts/World/WorldObjects/Properties/PropertyDetectingPlayer.gd" id="4_y54xm"]
 [ext_resource type="PackedScene" uid="uid://yxpocneli8ug" path="res://Scenes/World/WorldObjects/DoorTrigger.tscn" id="5_vriem"]
 [ext_resource type="PackedScene" uid="uid://gmsqxr0sxmb6" path="res://Scenes/World/WorldObjects/Door.tscn" id="6_wnill"]
-[ext_resource type="PackedScene" uid="uid://rafcdskaova5" path="res://Scenes/Players/Player.tscn" id="7_5wip4"]
-[ext_resource type="PackedScene" uid="uid://b6653e24vrnxw" path="res://Scenes/Players/WhipAttack.tscn" id="8_u08id"]
-[ext_resource type="PackedScene" uid="uid://ceausjasnh7kj" path="res://Scenes/Players/Player2.tscn" id="9_pd064"]
-[ext_resource type="PackedScene" uid="uid://dbu1akcu0w885" path="res://Scenes/UserInterface/AutoCamera.tscn" id="10_r0mkx"]
 [ext_resource type="PackedScene" uid="uid://rtkm5aww5ewf" path="res://Scenes/World/WorldObjects/Npc.tscn" id="11_npc"]
 [ext_resource type="Resource" uid="uid://33xx0b81ij84" path="res://Resources/Dialogue/DeathTempleStranger.dialogue" id="12_dialogue"]
 [ext_resource type="Script" uid="uid://bw6ikurratexn" path="res://Scripts/Enemies/EnemySpawner.gd" id="13_spawner"]
@@ -1044,21 +1040,6 @@ scale = Vector2(2, 2)
 isHorizontal = false
 metadata/joinsRooms = Vector2i(33, 34)
 
-[node name="Players" type="Node2D" parent="2DObjects"]
-
-[node name="Sword" parent="2DObjects/Players" instance=ExtResource("7_5wip4")]
-position = Vector2(2976, 320)
-whipAttackSpawner = ExtResource("8_u08id")
-
-[node name="Mage" parent="2DObjects/Players" node_paths=PackedStringArray("projectileParent") instance=ExtResource("9_pd064")]
-modulate = Color(0.72, 0.92, 1, 1)
-position = Vector2(2976, 384)
-projectileParent = NodePath("../../../Projectiles")
-whipAttackSpawner = ExtResource("8_u08id")
-
-[node name="AutoCamera" parent="2DObjects" instance=ExtResource("10_r0mkx")]
-position = Vector2(3176, 356)
-
 [node name="ReturnSanctuary" type="Node2D" parent="2DObjects"]
 position = Vector2(4865, 0)
 
@@ -1076,10 +1057,9 @@ script = ExtResource("4_y54xm")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="2DObjects/ReturnSanctuary/ExitDetector"]
 shape = SubResource("RectangleShape2D_7gu1k")
 
-[node name="Bob" parent="2DObjects/ReturnSanctuary" node_paths=PackedStringArray("players") instance=ExtResource("11_npc")]
+[node name="Bob" parent="2DObjects/ReturnSanctuary" instance=ExtResource("11_npc")]
 position = Vector2(-160, 160)
 dialogue = ExtResource("12_dialogue")
-players = [NodePath("../../Players/Sword"), NodePath("../../Players/Mage")]
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 
@@ -1131,17 +1111,17 @@ metadata/roomIndex = 32
 position = Vector2(7427, 5623)
 metadata/roomIndex = 35
 
-[node name="Projectiles" type="Node2D" parent="." groups=["ProjectileNode"]]
+[node name="Projectiles" type="Node2D" parent="."]
 
-[node name="Encounters" type="Node" parent="." node_paths=PackedStringArray("rooms", "playersRoot", "projectilesRoot", "navigation", "npc")]
+[node name="Encounters" type="Node" parent="." node_paths=PackedStringArray("rooms", "projectilesRoot", "navigation", "npc")]
 script = ExtResource("15_encounters")
 rooms = [NodePath("../2DObjects/Rooms/Temple01ReturnSanctuary"), NodePath("../2DObjects/Rooms/Temple02ThresholdOfAsh"), NodePath("../2DObjects/Rooms/Temple03AwakeningChapel")]
-playersRoot = NodePath("../2DObjects/Players")
 projectilesRoot = NodePath("../Projectiles")
 navigation = NodePath("../TileMap/EnemyNavigation")
 npc = NodePath("../2DObjects/ReturnSanctuary/Bob")
 
 [node name="HUD" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="Status" type="Label" parent="HUD"]
 offset_left = 10.0

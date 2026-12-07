@@ -287,18 +287,6 @@ func _build() -> void:
 		else:
 			door.position.y -= 32
 		door.set_meta("joinsRooms", Vector2i(index, index + 1))
-	var players := _node(objects, Node2D.new(), "Players")
-	for index in 2:
-		var scenePath := "res://Scenes/Players/Player.tscn" if index == 0 else "res://Scenes/Players/Player2.tscn"
-		var player: Node2D = load(scenePath).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
-		_node(players, player, "Sword" if index == 0 else "Mage")
-		player.position = centers[2] + Vector2(0, -32 if index == 0 else 32)
-		player.set("whipAttackSpawner", load("res://Scenes/Players/WhipAttack.tscn"))
-		if index == 1:
-			player.modulate = Color(0.72, 0.92, 1)
-	var camera: Node2D = load("res://Scenes/UserInterface/AutoCamera.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
-	_node(objects, camera, "AutoCamera")
-	camera.position = centers[2]
 	var spawnParent := _node(temple, Node2D.new(), "SpawnPoints")
 	for index in rooms.size() / 3:
 		var marker := _node(spawnParent, Marker2D.new(), "Death%02d" % (index + 1)) as Marker2D
@@ -316,23 +304,17 @@ func _build() -> void:
 	_node(sanctuary, stranger, "Bob")
 	stranger.position = Vector2(-160, 160)
 	stranger.set("dialogue", load("res://Resources/Dialogue/DeathTempleStranger.dialogue"))
-	# Copy the typed array so scene packing records an override, without an early Player dependency.
-	var participants: Array = stranger.get("players").duplicate()
-	participants.assign([players.get_node("Sword"), players.get_node("Mage")])
-	stranger.set("players", participants)
 	var projectiles := _node(temple, Node2D.new(), "Projectiles")
-	projectiles.add_to_group("ProjectileNode", true)
-	players.get_node("Mage").set("projectileParent", projectiles)
 	var encounters := _node(temple, Node.new(), "Encounters")
 	encounters.set_script(load("res://Scripts/World/DeathTempleEncounters.gd"))
 	var encounterRooms: Array = encounters.get("rooms").duplicate()
 	encounterRooms.assign(roomParent.get_children().slice(0, ENCOUNTER_POINTS.size()))
 	encounters.set("rooms", encounterRooms)
-	encounters.set("playersRoot", players)
 	encounters.set("projectilesRoot", projectiles)
 	encounters.set("navigation", navigation)
 	encounters.set("npc", stranger)
 	var hud := _node(temple, CanvasLayer.new(), "HUD")
+	hud.hide()
 	var label := _node(hud, Label.new(), "Status") as Label
 	label.position = Vector2(10, 7)
 	label.add_theme_font_size_override("font_size", 12)
