@@ -1,9 +1,10 @@
-[gd_scene load_steps=14 format=3 uid="uid://rafcdskaova5"]
+[gd_scene load_steps=15 format=3 uid="uid://rafcdskaova5"]
 
 [ext_resource type="PackedScene" uid="uid://cxe3gl4qxx6l6" path="res://Scenes/Players/PlayerBase.tscn" id="0_base"]
 [ext_resource type="SpriteFrames" uid="uid://ctcdtu1cfmhjb" path="res://Resources/SpriteFrames/Player1Frames.tres" id="0_frames"]
 [ext_resource type="Script" uid="uid://0jorh7okrj40" path="res://Scripts/Players/Player1.gd" id="1_rpqav"]
 [ext_resource type="Script" uid="uid://c3u2oumh8xcms" path="res://Scripts/StateMachine/StatesPlayer/StateHeavyAttack.gd" id="7_u0nk7"]
+[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="7_x1kdy"]
 [ext_resource type="Script" uid="uid://cbvpqgchavdp7" path="res://Scripts/StateMachine/StatesPlayer/StateBlock.gd" id="8_block"]
 [ext_resource type="Resource" path="res://Resources/Input/Player1Input.tres" id="input_profile"]
 
@@ -166,6 +167,10 @@ z_index = 20
 
 [node name="ShieldMarkerPivot" parent="." index="5"]
 z_index = 20
+
+[node name="PropertyLight" parent="." index="6" instance=ExtResource("7_x1kdy")]
+color = Color(0.915257, 0.523174, 0.239337, 1)
+energy = 0.5
 
 [connection signal="body_entered" from="AttackPivotPoint/LightAttacks/LightAttack0" to="." method="lightAttackHitSomething"]
 [connection signal="body_entered" from="AttackPivotPoint/LightAttacks/LightAttack1" to="." method="lightAttackHitSomething"]

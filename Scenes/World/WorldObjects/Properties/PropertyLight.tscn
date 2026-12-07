@@ -1,13 +1,13 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=3 format=3 uid="uid://8nl6xdwkd3vg"]
 
-[ext_resource type="Script" path="res://Scripts/World/WorldObjects/Properties/PropertyLight.gd" id="1"]
-[ext_resource type="Texture2D" path="res://Resources/Lighting/RadialLight.tres" id="2"]
+[ext_resource type="Script" uid="uid://c0putuem5tumr" path="res://Scripts/World/WorldObjects/Properties/PropertyLight.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cupsi5v86wckx" path="res://Resources/Lighting/RadialLight.tres" id="2"]
 
 [node name="PropertyLight" type="Node2D"]
 script = ExtResource("1")
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
-texture = ExtResource("2")
 energy = 0.8
-height = 32.0
 shadow_enabled = true
+texture = ExtResource("2")
+height = 32.0
