@@ -19,6 +19,11 @@ func _queueChanges() -> void:
 		_queued = true
 		_publishChanges.call_deferred()
 
+func _update_cells(coords: Array[Vector2i], _forcedCleanup: bool) -> void:
+	# Godot 4.4 does not emit changed for set_cell/erase_cell. This callback does.
+	if not coords.is_empty():
+		_queueChanges()
+
 func _publishChanges() -> void:
 	_queued = false
 	var current: Dictionary[Vector2i, bool] = {}

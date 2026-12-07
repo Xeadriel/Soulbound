@@ -99,7 +99,13 @@ func _updateChunk(chunk: Vector2i) -> void:
 	var size := Vector2(image.get_size())
 	# map_to_local includes the tile-center offset; collision and mask origins agree.
 	var origin := _mask.map_to_local(chunk * LightingMaskCache.CHUNK_CELLS) - Vector2(_mask.tile_set.tile_size) / 2.0
-	_addCorrection(ImageTexture.create_from_image(image), origin + size / 2.0, size, holder)
+	# Native light-atlas filtering samples half a texel beyond a chunk's edge.
+	# A black gutter makes neighboring sampling footprints sum to the original mask
+	# even when a chunk corner is rotated or falls between screen pixels.
+	var padded := Image.create(image.get_width() + 2, image.get_height() + 2, false, Image.FORMAT_L8)
+	padded.fill(Color.BLACK)
+	padded.blit_rect(image, Rect2i(Vector2i.ZERO, image.get_size()), Vector2i.ONE)
+	_addCorrection(ImageTexture.create_from_image(padded), origin + size / 2.0, size + Vector2.ONE * 2.0, holder)
 
 func _addCorrection(maskTexture: Texture2D, center: Vector2, dimensions: Vector2, parent: Node2D = null) -> void:
 	var delta := indoorAmbient - outdoorAmbient

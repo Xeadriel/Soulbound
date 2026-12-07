@@ -6,9 +6,11 @@ const CHUNK_CELLS := 16
 const SOFTEN_PIXELS := 2
 
 var _images: Dictionary[Vector2i, Image] = {}
+var _cells: Dictionary[Vector2i, bool] = {}
 
 func rebuild(mask: IndoorMask) -> void:
 	_images.clear()
+	_cells.clear()
 	updateCells(mask, mask.get_used_cells())
 
 ## Returns dirty chunk coordinates, including chunks removed by erasing shelter.
@@ -17,6 +19,13 @@ func updateCells(mask: IndoorMask, cells: Array[Vector2i]) -> Array[Vector2i]:
 	var tileSize := mask.tile_set.tile_size.x
 	var chunkSize := tileSize * CHUNK_CELLS
 	for cell: Vector2i in cells:
+		var occupied := mask.get_cell_source_id(cell) >= 0
+		if occupied == _cells.has(cell):
+			continue
+		if occupied:
+			_cells[cell] = true
+		else:
+			_cells.erase(cell)
 		var first := Vector2i(floori(float(cell.x * tileSize - SOFTEN_PIXELS) / chunkSize), floori(float(cell.y * tileSize - SOFTEN_PIXELS) / chunkSize))
 		var last := Vector2i(floori(float((cell.x + 1) * tileSize + SOFTEN_PIXELS - 1) / chunkSize), floori(float((cell.y + 1) * tileSize + SOFTEN_PIXELS - 1) / chunkSize))
 		for y in range(first.y, last.y + 1):
