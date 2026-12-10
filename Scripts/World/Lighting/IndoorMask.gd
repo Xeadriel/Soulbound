@@ -1,4 +1,3 @@
-@tool
 class_name IndoorMask extends TileMapLayer
 ## Painted cells mark shelter; the visible marker never becomes gameplay geometry.
 

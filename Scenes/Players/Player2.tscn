@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://ceausjasnh7kj"]
+[gd_scene load_steps=9 format=3 uid="uid://ceausjasnh7kj"]
 
 [ext_resource type="PackedScene" uid="uid://cxe3gl4qxx6l6" path="res://Scenes/Players/PlayerBase.tscn" id="0_base"]
 [ext_resource type="SpriteFrames" uid="uid://cxfl8ikj7ylqf" path="res://Resources/SpriteFrames/Player2Frames.tres" id="0_frames"]
 [ext_resource type="Script" uid="uid://cc45sc7rs3o0b" path="res://Scripts/Players/Player2.gd" id="1_gv048"]
 [ext_resource type="PackedScene" uid="uid://bkrktx4p7r5ug" path="res://Scenes/Players/MagicShot.tscn" id="2_p0nx4"]
+[ext_resource type="PackedScene" uid="uid://8nl6xdwkd3vg" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="5_p0nx4"]
 [ext_resource type="Script" uid="uid://dhfuuek8vxv6m" path="res://Scripts/StateMachine/StatesPlayer/StateChargeUpAttack.gd" id="8_bfxnb"]
 [ext_resource type="Script" uid="uid://butqqxl8aknvm" path="res://Scripts/StateMachine/StatesPlayer/StateBlockRedirect.gd" id="9_blockredirect"]
 [ext_resource type="Resource" path="res://Resources/Input/Player2Input.tres" id="input_profile"]
@@ -14,7 +15,11 @@ magicShotSpawner = ExtResource("2_p0nx4")
 playerIndex = 1
 inputProfile = ExtResource("input_profile")
 
-[node name="AnimatedSprite2D" parent="." index="0"]
+[node name="PropertyLight" parent="." index="0" instance=ExtResource("5_p0nx4")]
+color = Color(0.245957, 0.6642, 1, 1)
+energy = 0.5
+
+[node name="AnimatedSprite2D" parent="." index="1"]
 sprite_frames = ExtResource("0_frames")
 animation = &"idleFront"
 

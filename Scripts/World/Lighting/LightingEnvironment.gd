@@ -1,4 +1,3 @@
-@tool
 class_name LightingEnvironment extends Node2D
 ## Owns ambient illumination on the map's canvas without changing receiver materials.
 

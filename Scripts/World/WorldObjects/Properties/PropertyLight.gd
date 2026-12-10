@@ -1,4 +1,3 @@
-@tool
 class_name PropertyLight extends Node2D
 ## Attachable native light; flicker multiplies rather than edits the configured energy.
 

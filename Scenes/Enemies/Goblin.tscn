@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://wv24yvld0ns6" path="res://Assets/GoblinSpriteSheet.png" id="8_0td7v"]
 [ext_resource type="Script" uid="uid://bf2js1oj25nid" path="res://Scripts/StateMachine/StatesEnemy/StateTelegraph.gd" id="8_f0wnp"]
 [ext_resource type="Script" uid="uid://bsnvrj26xn6db" path="res://Scripts/StateMachine/StatesEnemy/StateStunned.gd" id="9_6trl6"]
-[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="11_yhhi5"]
+[ext_resource type="PackedScene" uid="uid://8nl6xdwkd3vg" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="11_yhhi5"]
 [ext_resource type="Script" uid="uid://b1rrq2x1k3pvw" path="res://Scripts/Enemies/DirectionalHitboxes.gd" id="melee_hitboxes"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bhhdu"]

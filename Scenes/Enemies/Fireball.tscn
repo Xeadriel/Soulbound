@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpnsoaj4crx7c" path="res://Scripts/Enemies/Fireball.gd" id="1_bcuy3"]
 [ext_resource type="Texture2D" uid="uid://tn1ytl3fxhm7" path="res://Assets/Wizard/fireball.png" id="2_bcuy3"]
-[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="3_6t018"]
+[ext_resource type="PackedScene" uid="uid://8nl6xdwkd3vg" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="3_6t018"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bcuy3"]
 atlas = ExtResource("2_bcuy3")
