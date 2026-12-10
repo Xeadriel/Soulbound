@@ -730,7 +730,7 @@ maxHp = 3
 sprite_frames = SubResource("SpriteFrames_lc4gu")
 animation = &"runLeft"
 autoplay = "idleFront"
-frame_progress = 0.510683
+frame_progress = 0.759991
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
