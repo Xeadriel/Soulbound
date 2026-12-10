@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="1"]
+
+[node name="TorchLight" instance=ExtResource("1")]
+color = Color(1, 0.752941, 0.501961, 1)
+flickerEnabled = true

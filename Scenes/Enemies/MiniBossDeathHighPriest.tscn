@@ -1,4 +1,4 @@
-[gd_scene load_steps=293 format=3 uid="uid://k5le5iauuik8"]
+[gd_scene load_steps=294 format=3 uid="uid://k5le5iauuik8"]
 
 [ext_resource type="Script" uid="uid://bcn44g4gb3bcc" path="res://Scripts/Enemies/MiniBossDeathHighPriest.gd" id="1_3l0ll"]
 [ext_resource type="PackedScene" uid="uid://buwms73pcarwm" path="res://Scenes/Enemies/DaggerCircling.tscn" id="2_tg00k"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dwsxioxj6xx5c" path="res://Scenes/Enemies/DaggerCone.tscn" id="3_gyvv3"]
 [ext_resource type="Texture2D" uid="uid://bql0yr1v0lyt8" path="res://Assets/spritesheetShield.png" id="3_lppw1"]
 [ext_resource type="Script" uid="uid://ctap3ttkvlrey" path="res://Scripts/StateMachine/StatesEnemy/MiniBossDeathHighPriest/StateIdle.gd" id="4_eoms6"]
+[ext_resource type="PackedScene" uid="uid://8nl6xdwkd3vg" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="4_gyvv3"]
 [ext_resource type="Script" uid="uid://cjdagsts0n8yh" path="res://Scripts/StateMachine/StatesEnemy/MiniBossDeathHighPriest/StateStrafe.gd" id="5_hy7xe"]
 [ext_resource type="Script" uid="uid://bnk5kbmdqbrvp" path="res://Scripts/StateMachine/StatesEnemy/MiniBossDeathHighPriest/StateTeleport.gd" id="6_x02iw"]
 [ext_resource type="Script" uid="uid://b6j1dce8bo67a" path="res://Scripts/StateMachine/StatesEnemy/MiniBossDeathHighPriest/StateTelegraphSwipe.gd" id="7_lppw1"]
@@ -2169,6 +2170,10 @@ script = ExtResource("1_3l0ll")
 daggerCircleScene = ExtResource("2_tg00k")
 daggerConeScene = ExtResource("3_gyvv3")
 maxHp = 9
+
+[node name="PropertyLight" parent="." instance=ExtResource("4_gyvv3")]
+color = Color(0.913725, 0, 0.239216, 1)
+energy = 0.5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_lc4gu")

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="1"]
+
+[node name="FireplaceLight" instance=ExtResource("1")]
+color = Color(1, 0.678431, 0.4, 1)
+energy = 1.0
+size = 1.5
+flickerEnabled = true
+flickerAmount = 0.08
+flickerSpeed = 1.5

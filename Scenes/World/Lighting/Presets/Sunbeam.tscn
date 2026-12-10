@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://Resources/Lighting/SunbeamLight.tres" id="2"]
+
+[node name="SunbeamLight" instance=ExtResource("1")]
+color = Color(1, 0.941176, 0.8, 1)
+energy = 0.25
+texture = ExtResource("2")
+lightHeight = 64.0
+
+[node name="PointLight2D" parent="." index="0"]
+shadow_enabled = false

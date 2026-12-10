@@ -1,4 +1,4 @@
-[gd_scene load_steps=93 format=3 uid="uid://cuxujo6x2vj3e"]
+[gd_scene load_steps=94 format=3 uid="uid://cuxujo6x2vj3e"]
 
 [ext_resource type="Script" uid="uid://1gwroofxr02d" path="res://Scripts/Enemies/EliteWizard.gd" id="1_3ty7g"]
 [ext_resource type="Texture2D" uid="uid://dgklakanbqlt6" path="res://Assets/EliteWizardSpriteSheet.png" id="2_0bbbb"]
@@ -8,8 +8,9 @@
 [ext_resource type="Script" uid="uid://dxv5sn1aoc86a" path="res://Scripts/StateMachine/StatesEnemy/EliteWizard/StateRunEliteWizard.gd" id="6_2u3gb"]
 [ext_resource type="Script" uid="uid://cmh0dmwy8nmdk" path="res://Scripts/StateMachine/StatesEnemy/StateAtk.gd" id="7_cfgtw"]
 [ext_resource type="Script" uid="uid://bf2js1oj25nid" path="res://Scripts/StateMachine/StatesEnemy/StateTelegraph.gd" id="8_6ahxr"]
-[ext_resource type="Script" uid="uid://bsnvrj26xn6db" path="res://Scripts/StateMachine/StatesEnemy/StateStunned.gd" id="stunned"]
 [ext_resource type="Script" uid="uid://dk2l6ks0icnu4" path="res://Scripts/StateMachine/StatesEnemy/StateTaunt.gd" id="9_ssyqf"]
+[ext_resource type="PackedScene" uid="uid://8nl6xdwkd3vg" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="11_12gck"]
+[ext_resource type="Script" uid="uid://bsnvrj26xn6db" path="res://Scripts/StateMachine/StatesEnemy/StateStunned.gd" id="stunned"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bhhdu"]
 atlas = ExtResource("2_0bbbb")
@@ -675,18 +676,18 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0td7v"]
-radius = 22
-height = 54
+radius = 22.0
+height = 54.0
 
 [node name="EliteWizard" type="CharacterBody2D"]
 collision_layer = 2
 collision_mask = 9
 motion_mode = 1
 script = ExtResource("1_3ty7g")
-maxHp = 3
 fireballScene = ExtResource("2_3ty7g")
 atkRange = 400.0
 aggroRange = 400.0
+maxHp = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_lc4gu")
@@ -729,3 +730,7 @@ script = ExtResource("9_ssyqf")
 entity = NodePath("../..")
 
 [node name="AtkSpawnPoint" type="Node2D" parent="."]
+
+[node name="PropertyLight" parent="." instance=ExtResource("11_12gck")]
+color = Color(0.866424, 0.000604907, 0.867774, 1)
+energy = 0.5

@@ -1,4 +1,4 @@
-[gd_scene load_steps=97 format=3 uid="uid://c3weh3qljrsjs"]
+[gd_scene load_steps=102 format=3 uid="uid://c3weh3qljrsjs"]
 
 [ext_resource type="Script" uid="uid://dbhfk6b273blh" path="res://Scripts/Enemies/Goblin.gd" id="1_adqnq"]
 [ext_resource type="Script" uid="uid://c77840fmq6cp" path="res://Scripts/StateMachine/StateMachine.gd" id="3_g722j"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://wv24yvld0ns6" path="res://Assets/GoblinSpriteSheet.png" id="8_0td7v"]
 [ext_resource type="Script" uid="uid://bf2js1oj25nid" path="res://Scripts/StateMachine/StatesEnemy/StateTelegraph.gd" id="8_f0wnp"]
 [ext_resource type="Script" uid="uid://bsnvrj26xn6db" path="res://Scripts/StateMachine/StatesEnemy/StateStunned.gd" id="9_6trl6"]
+[ext_resource type="PackedScene" uid="uid://8nl6xdwkd3vg" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="11_yhhi5"]
 [ext_resource type="Script" uid="uid://b1rrq2x1k3pvw" path="res://Scripts/Enemies/DirectionalHitboxes.gd" id="melee_hitboxes"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bhhdu"]
@@ -235,21 +236,37 @@ region = Rect2(128, 256, 64, 64)
 atlas = ExtResource("8_0td7v")
 region = Rect2(192, 256, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_01r87"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhrs3"]
 atlas = ExtResource("8_0td7v")
 region = Rect2(0, 384, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jhxql"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjkxq"]
 atlas = ExtResource("8_0td7v")
 region = Rect2(64, 384, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ilb4b"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_sba5v"]
 atlas = ExtResource("8_0td7v")
 region = Rect2(128, 384, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tlew5"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xl1f1"]
 atlas = ExtResource("8_0td7v")
 region = Rect2(192, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66byp"]
+atlas = ExtResource("8_0td7v")
+region = Rect2(256, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdqro"]
+atlas = ExtResource("8_0td7v")
+region = Rect2(320, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urfk0"]
+atlas = ExtResource("8_0td7v")
+region = Rect2(384, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4ctf"]
+atlas = ExtResource("8_0td7v")
+region = Rect2(448, 384, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dqj3d"]
 atlas = ExtResource("8_0td7v")
@@ -573,20 +590,32 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_01r87")
+"texture": SubResource("AtlasTexture_dhrs3")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jhxql")
+"texture": SubResource("AtlasTexture_kjkxq")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ilb4b")
+"texture": SubResource("AtlasTexture_sba5v")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tlew5")
+"texture": SubResource("AtlasTexture_xl1f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66byp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdqro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urfk0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4ctf")
 }],
 "loop": true,
 "name": &"runLeft",
-"speed": 4.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -699,9 +728,9 @@ maxHp = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_lc4gu")
-animation = &"idleFront"
+animation = &"runLeft"
 autoplay = "idleFront"
-frame_progress = 0.00337942
+frame_progress = 0.510683
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
@@ -813,6 +842,10 @@ up = NodePath("../AttackUp")
 down = NodePath("../AttackDown")
 left = NodePath("../AttackLeft")
 right = NodePath("../AttackRight")
+
+[node name="PropertyLight" parent="." instance=ExtResource("11_yhhi5")]
+color = Color(0.313815, 0.558032, 0, 1)
+energy = 0.5
 
 [connection signal="body_entered" from="AttackUp" to="." method="hitSomething"]
 [connection signal="body_entered" from="AttackDown" to="." method="hitSomething"]

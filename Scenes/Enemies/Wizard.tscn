@@ -1,4 +1,4 @@
-[gd_scene load_steps=92 format=3 uid="uid://55caaw7yatfk"]
+[gd_scene load_steps=93 format=3 uid="uid://55caaw7yatfk"]
 
 [ext_resource type="Script" uid="uid://bpj3ehc46o68r" path="res://Scripts/Enemies/Wizard.gd" id="1_abp8v"]
 [ext_resource type="Texture2D" uid="uid://bllrcv3c4m1fm" path="res://Assets/WizardSpriteSheet.png" id="2_lcgba"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cmh0dmwy8nmdk" path="res://Scripts/StateMachine/StatesEnemy/StateAtk.gd" id="7_lcgba"]
 [ext_resource type="Script" uid="uid://bf2js1oj25nid" path="res://Scripts/StateMachine/StatesEnemy/StateTelegraph.gd" id="8_abp8v"]
 [ext_resource type="Script" uid="uid://bsnvrj26xn6db" path="res://Scripts/StateMachine/StatesEnemy/StateStunned.gd" id="9_lcgba"]
+[ext_resource type="PackedScene" uid="uid://8nl6xdwkd3vg" path="res://Scenes/World/WorldObjects/Properties/PropertyLight.tscn" id="10_n0y0a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bhhdu"]
 atlas = ExtResource("2_lcgba")
@@ -723,3 +724,7 @@ script = ExtResource("9_lcgba")
 entity = NodePath("../..")
 
 [node name="AtkSpawnPoint" type="Node2D" parent="."]
+
+[node name="PropertyLight" parent="." instance=ExtResource("10_n0y0a")]
+color = Color(0.486275, 0, 0.796078, 1)
+energy = 0.5

@@ -17,6 +17,7 @@ Soulbound is a local two-player co-op, top-down action adventure in the style of
 | [design/dungeon-1.md](design/dungeon-1.md) | The first dungeon (jungle goblin dungeon / tutorial) |
 | [design/ui.md](design/ui.md) | Pause menu, inventory, quick slots, dungeon map |
 | [open-questions.md](open-questions.md) | Everything still undecided, in one place |
+| [lighting-toolkit.md](lighting-toolkit.md) | Indoor masks, reusable light presets, automatic shadows, placement and rendering limits |
 | [archive/old-concepts-de.md](archive/old-concepts-de.md) | Earlier, abandoned game concepts (German) |
 
 Concept sketches are in [images/](images/).
