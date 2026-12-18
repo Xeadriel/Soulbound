@@ -110,3 +110,62 @@ func assignQuickSlot(playerIndex : int, slot : GlobalConstants.QuickSlotIndices,
 func markRoomVisited(roomName : String) -> void:
 	currentRoom = roomName
 	seenRooms[roomName] = true
+
+## Transfer value data only. Slot arrays must not alias a running session.
+func captureShared() -> Dictionary:
+	return {"items":inventory.values(), "slots":quickSlots.duplicate(true),
+		"bottles":bottles.duplicate(), "rooms":seenRooms.keys(), "room":currentRoom,
+		"dungeon":currentDungeon, "choices":chaliceChoices.duplicate()}
+
+func applyShared(data: Dictionary) -> Error:
+	for field in ["items","slots","bottles","rooms"]:
+		if not data.get(field) is Array:
+			return ERR_INVALID_DATA
+	if not data.get("room") is String or not data.get("dungeon") is String or not data.get("choices") is Dictionary:
+		return ERR_INVALID_DATA
+	if data.items.size() != inventory.size() or data.slots.size() != PLAYER_COUNT:
+		return ERR_INVALID_DATA
+	for count in data.items:
+		if not _integer(count,1000000):
+			return ERR_INVALID_DATA
+	for row in data.slots:
+		if not row is Array or row.size() != QUICK_SLOT_COUNT:
+			return ERR_INVALID_DATA
+		for item in row:
+			if not _integer(item,inventory.size()-1):
+				return ERR_INVALID_DATA
+	if data.items[GlobalConstants.ItemIndices.BOTTLE] != data.bottles.size():
+		return ERR_INVALID_DATA
+	for content in data.bottles:
+		if not _integer(content,GlobalConstants.BottleContent.size()-1):
+			return ERR_INVALID_DATA
+	for room in data.rooms:
+		if not room is String:
+			return ERR_INVALID_DATA
+	for boss in data.choices:
+		if not (boss is String or boss is StringName) or not _integer(data.choices[boss],GlobalConstants.ChaliceChoice.size()-1):
+			return ERR_INVALID_DATA
+	for i in inventory:
+		inventory[i] = int(data.items[i])
+	for i in PLAYER_COUNT:
+		quickSlots[i] = data.slots[i].map(func(v): return int(v))
+	bottles.clear()
+	for content in data.bottles:
+		bottles.append(int(content))
+	seenRooms.clear()
+	for room in data.rooms:
+		seenRooms[room] = true
+	currentRoom = data.room
+	currentDungeon = data.dungeon
+	chaliceChoices.clear()
+	for boss in data.choices:
+		chaliceChoices[StringName(boss)] = int(data.choices[boss])
+	for i in inventory:
+		inventoryChanged.emit(i,inventory[i])
+	bottlesChanged.emit()
+	for i in PLAYER_COUNT:
+		quickSlotsChanged.emit(i)
+	return OK
+
+func _integer(value: Variant, highest: int) -> bool:
+	return (value is int or value is float) and value >= 0 and value <= highest and value == int(value)

@@ -97,6 +97,7 @@ func join(id: String) -> Error:
 
 func leave() -> void:
 	_pending = false
+	_transfers.clear()
 	_id = ""
 	_expected = ""
 	_members = []
@@ -138,7 +139,10 @@ func _receive(sender: String, bytes: PackedByteArray) -> void:
 func _dispatch(user: String, kind: StringName, body: Dictionary) -> void:
 	if playing:
 		if user in lobby.members:
-			message.emit(user,kind,body)
+			if kind == &"chunk" and not isHost():
+				_chunk(body)
+			else:
+				message.emit(user,kind,body)
 		return
 	if kind == &"hello" and isHost() and not lobby.members[1]:
 		lobby.reset(selfId(),user)
@@ -178,3 +182,44 @@ func _start() -> void:
 	if isHost() and not local:
 		provider.setJoinable(false)
 	startRequested.emit()
+
+signal blobReceived(kind: StringName, bytes: PackedByteArray)
+var _transfers := {}
+var _serial := 0
+
+func sendBlob(kind: StringName, bytes: PackedByteArray) -> Error:
+	if bytes.size() > 8388608 or bytes.is_empty():
+		return ERR_INVALID_DATA
+	_serial += 1
+	var digest := _checksum(bytes)
+	for i in range(0,bytes.size(),900):
+		var err := send(&"chunk",{"kind":kind,"id":_serial,"offset":i,"size":bytes.size(),
+			"digest":digest,"bytes":bytes.slice(i,i+900)})
+		if err:
+			return err
+	return OK
+
+func _checksum(bytes: PackedByteArray) -> String:
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	ctx.update(bytes)
+	return ctx.finish().hex_encode()
+
+func _chunk(frame: Dictionary) -> void:
+	if not frame.get("bytes") is PackedByteArray or not frame.get("size") is int or not frame.get("offset") is int:
+		return
+	if frame.size < 1 or frame.size > 8388608 or frame.bytes.size() > 900 or frame.get("kind") not in [&"initial",&"live"]:
+		return
+	var kind: StringName = frame.kind
+	if frame.offset == 0:
+		_transfers[kind] = {"id":frame.id,"bytes":PackedByteArray()}
+	var current: Dictionary = _transfers.get(kind,{})
+	if current.get("id") != frame.id or current.bytes.size() != frame.offset:
+		return
+	if frame.offset+frame.bytes.size() > frame.size:
+		return
+	current.bytes.append_array(frame.bytes)
+	if current.bytes.size() == frame.size:
+		_transfers.erase(kind)
+		if _checksum(current.bytes) == frame.digest:
+			blobReceived.emit(kind,current.bytes)

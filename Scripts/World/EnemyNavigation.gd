@@ -6,6 +6,8 @@ class_name EnemyNavigation extends NavigationRegion2D
 ## Every map with enemies that should walk around walls needs one of these.
 
 ## Static bodies (and the TileMapLayer) in this group are carved out of the mesh.
+signal navigationReady
+
 const OBSTACLE_GROUP := &"navigationObstacles"
 
 ## The map's tiles. Defaults to the parent node.
@@ -27,6 +29,7 @@ func _ready() -> void:
 	tileMapLayer.add_to_group(OBSTACLE_GROUP)
 	navigation_polygon = _createNavigationPolygon()
 
+	_rebakeTimer.process_mode = PROCESS_MODE_ALWAYS
 	_rebakeTimer.one_shot = true
 	_rebakeTimer.wait_time = rebakeDelay
 	_rebakeTimer.timeout.connect(_rebake)
@@ -54,6 +57,8 @@ func _onBakeFinished() -> void:
 	if _rebakeQueued:
 		_rebakeQueued = false
 		_rebake()
+	elif _rebakeTimer.is_stopped():
+		navigationReady.emit()
 
 func _createNavigationPolygon() -> NavigationPolygon:
 	var polygon := NavigationPolygon.new()
