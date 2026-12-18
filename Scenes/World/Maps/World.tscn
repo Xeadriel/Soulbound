@@ -27,7 +27,6 @@
 [ext_resource type="PackedScene" uid="uid://ckb4js3ol8fj4" path="res://Scenes/UserInterface/HealthUI.tscn" id="25_lhknt"]
 [ext_resource type="PackedScene" uid="uid://h0citg7sqvl1" path="res://Scenes/UserInterface/Menu/GameUI.tscn" id="26_5w241"]
 [ext_resource type="PackedScene" uid="uid://csvo4bhjc4m03" path="res://Scenes/UserInterface/ItemQuickSelect.tscn" id="27_m8c86"]
-
 [ext_resource type="PackedScene" uid="uid://rtkm5aww5ewf" path="res://Scenes/World/WorldObjects/Npc.tscn" id="28_npc"]
 [ext_resource type="Resource" uid="uid://33xx0b81ij84" path="res://Resources/Dialogue/DeathTempleStranger.dialogue" id="29_dialogue"]
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/GraspingShadow.tscn" id="30_grabber"]
@@ -35,14 +34,6 @@
 [ext_resource type="Texture2D" uid="uid://d4jfbe5we6qgd" path="res://Assets/DeathWorld/Shadow.svg" id="32_shadow"]
 [ext_resource type="Texture2D" uid="uid://d11xubvv8lq1r" path="res://Assets/DeathWorld/Spectre.svg" id="33_spectre"]
 [ext_resource type="Script" uid="uid://c87fuorvuaf77" path="res://Scripts/World/DeathTempleEncounters.gd" id="34_encounters"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_shadowWarning"]
-atlas = ExtResource("32_shadow")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_spectreWarning"]
-atlas = ExtResource("33_spectre")
-region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cs1ky"]
 texture = ExtResource("1_8i0o1")
@@ -203,6 +194,14 @@ size = Vector2(322, 293)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgay6"]
 size = Vector2(540, 490)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shadowWarning"]
+atlas = ExtResource("32_shadow")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_spectreWarning"]
+atlas = ExtResource("33_spectre")
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_enemynav"]
 
@@ -1211,7 +1210,6 @@ enemyScenes = Array[PackedScene]([ExtResource("30_grabber")])
 spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
 countOwnedEnemies = true
 pauseWhenRoomEmpty = true
-maxAlive = 4
 initialDelay = 3.0
 minInterval = 4.0
 maxInterval = 4.0
@@ -1246,7 +1244,7 @@ polygon = PackedVector2Array(0, 0, 640, 0, 640, 448, 0, 448)
 [node name="EnemySpawnPoints" type="Node2D" parent="2DObjects/Rooms/TempleMiddle"]
 
 [node name="Point1" type="Marker2D" parent="2DObjects/Rooms/TempleMiddle/EnemySpawnPoints"]
-position = Vector2(160, 96)
+position = Vector2(324, 99)
 
 [node name="Point2" type="Marker2D" parent="2DObjects/Rooms/TempleMiddle/EnemySpawnPoints"]
 position = Vector2(544, 288)
@@ -1260,7 +1258,6 @@ enemyScenes = Array[PackedScene]([ExtResource("30_grabber")])
 spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
 countOwnedEnemies = true
 pauseWhenRoomEmpty = true
-maxAlive = 4
 initialDelay = 3.0
 minInterval = 4.0
 maxInterval = 4.0
@@ -1489,12 +1486,6 @@ grow_horizontal = 0
 playerIndex = 1
 metadata/_edit_use_anchors_ = true
 
-[connection signal="body_entered" from="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" method="_on_body_exited"]
-[connection signal="body_entered" from="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" method="_on_body_entered"]
-[connection signal="body_exited" from="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" method="_on_body_exited"]
 [connection signal="body_entered" from="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" to="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" method="_on_body_entered"]
 [connection signal="body_exited" from="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" to="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" method="_on_body_exited"]
 [connection signal="leverFlipped" from="2DObjects/Rooms/MainHallway/Lever" to="2DObjects/Rooms/MainHallway/DungeonExit" method="onTriggered"]
@@ -1543,3 +1534,9 @@ metadata/_edit_use_anchors_ = true
 [connection signal="body_entered" from="2DObjects/Rooms/RuinedDormitoryBig/PropertyDetectingPlayer" to="2DObjects/Rooms/RuinedDormitoryBig/PropertyDetectingPlayer" method="_on_body_entered"]
 [connection signal="body_exited" from="2DObjects/Rooms/RuinedDormitoryBig/PropertyDetectingPlayer" to="2DObjects/Rooms/RuinedDormitoryBig/PropertyDetectingPlayer" method="_on_body_exited"]
 [connection signal="enemiesCleared" from="2DObjects/Rooms/RuinedDormitoryBig/EnemiesCounter" to="2DObjects/Rooms/RuinedDormitoryBig/KeyChest" method="appear"]
+[connection signal="body_entered" from="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" method="_on_body_exited"]
