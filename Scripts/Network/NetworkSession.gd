@@ -208,18 +208,14 @@ func _checksum(bytes: PackedByteArray) -> String:
 func _chunk(frame: Dictionary) -> void:
 	if not frame.get("bytes") is PackedByteArray or not frame.get("size") is int or not frame.get("offset") is int:
 		return
-	if frame.size < 1 or frame.size > 8388608 or frame.bytes.size() > 900 or frame.get("kind") not in [&"initial",&"live"]:
+	if frame.size < 1 or frame.size > 8388608 or frame.get("kind") not in [&"initial",&"live"]:
+		return
+	if not frame.get("id") is int or not frame.get("digest") is String or frame.offset % 900 != 0:
 		return
 	var kind: StringName = frame.kind
-	if frame.offset == 0:
-		_transfers[kind] = {"id":frame.id,"bytes":PackedByteArray()}
-	var current: Dictionary = _transfers.get(kind,{})
-	if current.get("id") != frame.id or current.bytes.size() != frame.offset:
-		return
-	if frame.offset+frame.bytes.size() > frame.size:
-		return
-	current.bytes.append_array(frame.bytes)
-	if current.bytes.size() == frame.size:
-		_transfers.erase(kind)
-		if _checksum(current.bytes) == frame.digest:
-			blobReceived.emit(kind,current.bytes)
+	if not _transfers.has(kind):
+		_transfers[kind] = SnapshotBuffer.new()
+	var buffer: SnapshotBuffer = _transfers[kind]
+	if buffer.push(lobby.revision,frame.id,frame.offset/900,ceili(frame.size/900.0),frame.bytes,frame.digest):
+		if buffer.complete.size() == frame.size:
+			blobReceived.emit(kind,buffer.complete)

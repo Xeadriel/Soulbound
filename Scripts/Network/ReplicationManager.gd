@@ -20,6 +20,8 @@ func _ready() -> void:
 
 func begin() -> void:
 	live = false
+	latest = {}
+	_repair = false
 	_remoteDigest = ""
 	_stateReady = false
 	_navReady = false
@@ -67,6 +69,16 @@ func _verify() -> void:
 		_ack()
 
 func _blob(kind: StringName, bytes: PackedByteArray) -> void:
+	if kind == &"live" and not GameSessionController.isWorldAuthority():
+		var full = bytes_to_var(bytes)
+		if not full is Dictionary or full.get("epoch") != _loadEpoch or not full.get("registry") is Dictionary or full.registry.get("digest") != registry.registryDigest():
+			return
+		if _repair or not live:
+			if snapshot.restore(world,full) != OK:
+				return
+			_repair = false
+		latest = full
+		return
 	if kind == &"initial" and not GameSessionController.isWorldAuthority() and _deadline:
 		var data = bytes_to_var(bytes)
 		if not data is Dictionary or not data.get("session") is Dictionary or GlobalStates.session.applyShared(data.session) != OK:
@@ -92,6 +104,11 @@ func _ack() -> void:
 
 func _message(sender: String, kind: StringName, data: Dictionary) -> void:
 	if not _deadline:
+		if kind == &"repair" and GameSessionController.isWorldAuthority():
+			sendSnapshot()
+		if kind == &"check" and not GameSessionController.isWorldAuthority() and data.get("revision") == transactions.revision:
+			if snapshot.digest(transactions.capture()) != data.get("digest"):
+				requestRepair()
 		if live and kind == &"frame":
 			_frame(sender,data)
 		return
@@ -130,6 +147,12 @@ func _process(_delta: float) -> void:
 			transactions.publishChanges()
 		shots.tick(world,clock.due("shot",Time.get_ticks_msec()))
 		enemies.tick(world,clock.due("enemy",Time.get_ticks_msec()))
+	if live and GameSessionController.isOnline() and GameSessionController.isWorldAuthority() and is_instance_valid(world):
+		var now := Time.get_ticks_msec()
+		if clock.due("recovery",now):
+			sendSnapshot()
+		if clock.due("check",now):
+			NetworkSession.send(&"check",{"revision":transactions.revision,"digest":snapshot.digest(transactions.capture())})
 	if _deadline and Time.get_ticks_msec() > _deadline:
 		_abort("World synchronization timed out")
 
@@ -148,6 +171,7 @@ func publish(kind: StringName, id: int, data: Dictionary, reliable: bool = true)
 	NetworkSession.send(&"frame",{"epoch":_loadEpoch,"seq":seq,"kind":kind,"id":id,"data":data,"reliable":reliable},reliable)
 
 func requestRepair() -> void:
+	_repair = true
 	NetworkSession.send(&"repair",{})
 
 func _frame(sender: String, frame: Dictionary) -> void:
@@ -221,3 +245,24 @@ func _applyFrame(_sender: String, kind: StringName, id: int, data: Dictionary) -
 		enemies.receive(kind,id,data)
 	if kind in [&"pose",&"action"] and registry.resolve(id) is Player:
 		twins[id-1].apply(registry.resolve(id),data)
+
+var snapshot := LiveSnapshot.new()
+var latest := {}
+var _repair := false
+
+func epoch() -> int:
+	return _loadEpoch
+
+func sequence() -> int:
+	return _sequences.get("event",0)
+
+func acceptBaseline(value: int) -> void:
+	_lastReliable = value
+	_window.reset(_loadEpoch)
+	_window.accept(_loadEpoch,NetworkSession.lobby.members[0],"event",value)
+
+func sendSnapshot() -> void:
+	if not GameSessionController.isWorldAuthority() or not is_instance_valid(world):
+		return
+	latest = snapshot.capture(world)
+	NetworkSession.sendBlob(&"live",var_to_bytes(latest))

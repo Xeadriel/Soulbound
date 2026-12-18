@@ -113,3 +113,12 @@ func apply(data: Dictionary) -> void:
 			var node := ReplicationManager.registry.resolve(id)
 			if node is WorldObject or node is SlippyBoxPushPuzzle:
 				node.applyLive(data.delta[id])
+
+func versions() -> Dictionary:
+	return _versions.duplicate()
+
+func restoreRevision(value: int, versionsById: Dictionary, state: Dictionary) -> void:
+	revision = value-1
+	apply({"revision":value,"delta":state})
+	_versions = versionsById.duplicate()
+	_previous = state.duplicate(true)
