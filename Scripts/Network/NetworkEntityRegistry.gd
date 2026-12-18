@@ -69,6 +69,8 @@ func allocate(author: int, node: Node) -> int:
 	return id if bindSpawn(id,node) == OK else 0
 
 func retire(id: int) -> void:
+	if id >= (1 << 48):
+		_retired[id] = true
 	if _nodes.has(id):
 		_ids.erase(_nodes[id])
 		_nodes.erase(id)

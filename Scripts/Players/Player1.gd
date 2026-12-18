@@ -36,6 +36,8 @@ func stopAttackHeavy() -> void:
 		setHitboxActive(atk, false)
 
 func setHitboxActive(hitbox: Area2D, active: bool) -> void:
+	if active:
+		ReplicationManager.combat.beginSwing(playerIndex)
 	hitbox.visible = active
 	hitbox.process_mode = PROCESS_MODE_INHERIT if active else PROCESS_MODE_DISABLED
 
@@ -43,10 +45,20 @@ func setHitboxActive(hitbox: Area2D, active: bool) -> void:
 func lightAttackHitSomething(body: Node2D) -> void:
 	if body is Enemy:
 		var enemy : Enemy = body
-		enemy.takeDamage(LIGHT_DAMAGE, self)
+		if GameSessionController.isOnline():
+			var id := ReplicationManager.registry.idFor(enemy)
+			if ReplicationManager.combat.recordContact(playerIndex,id):
+				ReplicationManager.combat.reportHit(playerIndex,id,&"light")
+		else:
+			enemy.takeDamage(LIGHT_DAMAGE, self)
 
 # signal when one of the heavy attacks area2D collides with something
 func heavyAttackHitSomething(body: Node2D) -> void:
 	if body is Enemy:
 		var enemy : Enemy = body
-		enemy.takeDamage(HEAVY_DAMAGE, self)
+		if GameSessionController.isOnline():
+			var id := ReplicationManager.registry.idFor(enemy)
+			if ReplicationManager.combat.recordContact(playerIndex,id):
+				ReplicationManager.combat.reportHit(playerIndex,id,&"heavy")
+		else:
+			enemy.takeDamage(HEAVY_DAMAGE, self)

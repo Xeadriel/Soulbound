@@ -11,6 +11,9 @@ var direction : Vector2
 static func spawnParent(tree: SceneTree) -> Node:
 	return tree.get_first_node_in_group(&"ProjectileNode")
 
+func _enter_tree() -> void:
+	add_to_group(&"NetworkShots")
+
 func launch(dir: Vector2) -> void:
 	direction = dir.normalized()
 
@@ -27,10 +30,27 @@ func _ignores(_node: Node) -> bool:
 	return false
 
 func _on_area_entered(area: Area2D) -> void:
+	if GameSessionController.isOnline() and not GameSessionController.isWorldAuthority() and self is EnemyProjectile:
+		return
 	if not _ignores(area.owner):
 		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
+	if GameSessionController.isOnline():
+		if self is MagicShot:
+			if not GameSessionController.isLocallyControlled(1):
+				return
+			if body is Enemy:
+				ReplicationManager.combat.reportHit(1,ReplicationManager.registry.idFor(body),&"magic")
+				queue_free()
+				return
+		elif body is Player:
+			if not GameSessionController.isLocallyControlled(body.playerIndex) or is_queued_for_deletion():
+				return
+			if not GameSessionController.isWorldAuthority():
+				ReplicationManager.publish(&"impact",ReplicationManager.registry.idFor(self),{})
+		elif not GameSessionController.isWorldAuthority():
+			return
 	if _isValidTarget(body):
 		body.takeDamage(damage, self)
 	if not _ignores(body):

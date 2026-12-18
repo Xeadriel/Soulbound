@@ -19,5 +19,8 @@ func _physics_process(delta: float) -> void:
 
 func hitSomething(body: Node2D) -> void:
 	if body is Enemy:
-		body.onItemHit(item, playerIndex)
+		if GameSessionController.isOnline():
+			ReplicationManager.combat.reportHit(playerIndex,ReplicationManager.registry.idFor(body),&"whip")
+		else:
+			body.onItemHit(item, playerIndex)
 	queue_free()

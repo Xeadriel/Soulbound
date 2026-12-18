@@ -14,6 +14,7 @@ var angle := 0.0
 var isLaunching := false
 
 func _enter_tree() -> void:
+	super._enter_tree()
 	# off before the dagger takes part in physics, so it can't hit anything on spawn
 	$CollisionShape2D.disabled = true
 

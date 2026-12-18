@@ -167,6 +167,8 @@ func canQuickSlotItemBeUsed(index : GlobalConstants.QuickSlotIndices) -> bool:
 	return GlobalStates.session.getItemCount(getQuickSlotItemID(index)) >= 1
 
 func takeDamage(amount: int, source: Node2D = null) -> void:
+	if not GameSessionController.isLocallyControlled(playerIndex):
+		return
 	if hp <= 0:
 		return
 	if source != null and _blocksHitFrom(source):

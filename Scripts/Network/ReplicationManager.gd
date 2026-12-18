@@ -34,6 +34,7 @@ func begin() -> void:
 func bindWorld(root: Node) -> Error:
 	twins = [PlayerReplica.new(),PlayerReplica.new()]
 	_lastAction.clear()
+	shots = ProjectileReplica.new()
 	enemies = EnemyReplica.new()
 	world = root
 	registry = NetworkEntityRegistry.new()
@@ -113,6 +114,7 @@ func _abort(reason: String) -> void:
 func _process(_delta: float) -> void:
 	if live and GameSessionController.isOnline() and not get_tree().paused and is_instance_valid(world):
 		_tickPlayers()
+		shots.tick(world,clock.due("shot",Time.get_ticks_msec()))
 		enemies.tick(world,clock.due("enemy",Time.get_ticks_msec()))
 	if _deadline and Time.get_ticks_msec() > _deadline:
 		_abort("World synchronization timed out")
@@ -163,6 +165,8 @@ func _frame(sender: String, frame: Dictionary) -> void:
 		_lastReliable = frame.seq
 	accepted.emit(sender,kind,id,frame.data)
 
+var combat := CombatEvents.new()
+var shots := ProjectileReplica.new()
 var enemies := EnemyReplica.new()
 var twins := [PlayerReplica.new(),PlayerReplica.new()]
 var _lastAction := []
@@ -187,6 +191,10 @@ func _tickPlayers() -> void:
 			player.global_position = replica.sample(now-80)
 
 func _applyFrame(_sender: String, kind: StringName, id: int, data: Dictionary) -> void:
+	if kind in [&"shot",&"retire",&"impact"]:
+		shots.receive(_sender,kind,id,data)
+	if kind == &"hit" and GameSessionController.isWorldAuthority():
+		combat.reportHit(id-1,data.target,data.attack)
 	if kind in [&"enemy",&"spawnEnemy"]:
 		enemies.receive(kind,id,data)
 	if kind in [&"pose",&"action"] and registry.resolve(id) is Player:
