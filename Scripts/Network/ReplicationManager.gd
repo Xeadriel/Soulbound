@@ -24,6 +24,9 @@ func begin() -> void:
 	_navReady = false
 	_sent = false
 	_loadEpoch = NetworkSession.lobby.revision
+	_window.reset(_loadEpoch)
+	_lastReliable = 0
+	_sequences.clear()
 	_gate.begin(_loadEpoch,NetworkSession.lobby.members)
 	_deadline = Time.get_ticks_msec()+30000
 
@@ -72,6 +75,8 @@ func _ack() -> void:
 
 func _message(sender: String, kind: StringName, data: Dictionary) -> void:
 	if not _deadline:
+		if live and kind == &"frame":
+			_frame(sender,data)
 		return
 	match kind:
 		&"digest":
@@ -104,3 +109,49 @@ func _abort(reason: String) -> void:
 func _process(_delta: float) -> void:
 	if _deadline and Time.get_ticks_msec() > _deadline:
 		_abort("World synchronization timed out")
+
+signal accepted(sender: String, kind: StringName, id: int, data: Dictionary)
+var _window := FrameWindow.new()
+var clock := ReplicaClock.new()
+var _sequences := {}
+var _lastReliable := 0
+
+func publish(kind: StringName, id: int, data: Dictionary, reliable: bool = true) -> void:
+	if not live or not GameSessionController.isOnline():
+		return
+	var stream := "event" if reliable else "%s/%d" % [kind,id]
+	var seq := int(_sequences.get(stream,0))+1
+	_sequences[stream] = seq
+	NetworkSession.send(&"frame",{"epoch":_loadEpoch,"seq":seq,"kind":kind,"id":id,"data":data,"reliable":reliable},reliable)
+
+func requestRepair() -> void:
+	NetworkSession.send(&"repair",{})
+
+func _frame(sender: String, frame: Dictionary) -> void:
+	if not frame.get("id") is int or not frame.get("seq") is int or frame.get("epoch") != _loadEpoch:
+		return
+	if not frame.get("data") is Dictionary or not frame.get("reliable") is bool or not frame.get("kind") is StringName:
+		return
+	var id: int = frame.id
+	var kind: StringName = frame.kind
+	match kind:
+		&"pose",&"action",&"hit",&"interaction",&"cursor",&"pauseRequest":
+			if id not in [1,2] or GameSessionController.getCharacterOwner(id-1) != sender:
+				return
+		&"enemy",&"world",&"menu",&"travel",&"spawnEnemy":
+			if sender != NetworkSession.lobby.members[0]:
+				return
+		&"shot",&"retire",&"impact":
+			if id < (1<<48):
+				return
+		_:
+			return
+	var stream := "event" if frame.reliable else "%s/%d" % [kind,id]
+	if frame.reliable and frame.seq > _lastReliable+1:
+		requestRepair()
+		return
+	if not _window.accept(_loadEpoch,sender,stream,frame.seq):
+		return
+	if frame.reliable:
+		_lastReliable = frame.seq
+	accepted.emit(sender,kind,id,frame.data)
