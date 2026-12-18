@@ -37,6 +37,7 @@ func bindWorld(root: Node) -> Error:
 	shots = ProjectileReplica.new()
 	enemies = EnemyReplica.new()
 	transactions = WorldTransactions.new()
+	interactions = InteractionReplica.new()
 	world = root
 	registry = NetworkEntityRegistry.new()
 	if registry.indexWorld(root) != OK:
@@ -168,6 +169,7 @@ func _frame(sender: String, frame: Dictionary) -> void:
 		_lastReliable = frame.seq
 	accepted.emit(sender,kind,id,frame.data)
 
+var interactions := InteractionReplica.new()
 var transactions := WorldTransactions.new()
 var combat := CombatEvents.new()
 var shots := ProjectileReplica.new()
@@ -195,6 +197,8 @@ func _tickPlayers() -> void:
 			player.global_position = replica.sample(now-80)
 
 func _applyFrame(_sender: String, kind: StringName, id: int, data: Dictionary) -> void:
+	if kind == &"travel":
+		interactions.apply(data)
 	if kind == &"interaction":
 		transactions.receive(id-1,data)
 	elif kind == &"world":

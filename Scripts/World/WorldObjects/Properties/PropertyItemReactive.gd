@@ -11,4 +11,10 @@ signal triggered(playerIndex: int)
 func onAreaEntered(area: Area2D) -> void:
 	if area is ItemHitbox and area.item in reactsTo:
 		area.queue_free()
-		triggered.emit(area.playerIndex)
+		if GameSessionController.isWorldAuthority():
+			triggered.emit(area.playerIndex)
+		else:
+			ReplicationManager.transactions.request(area.playerIndex,ReplicationManager.registry.idFor(self),&"item",{"item":area.item})
+
+func _enter_tree() -> void:
+	add_to_group(&"NetworkEntities")

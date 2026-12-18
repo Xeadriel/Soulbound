@@ -23,3 +23,12 @@ func onInteract(playerIndex: int) -> void:
 ## Preview teleports and overview must not leave the hunters in a conversation state.
 func endConversation() -> void:
 	conversation.finish()
+
+func captureLive() -> Dictionary:
+	var data := super.captureLive()
+	data.dialogue = conversation.captureLive()
+	return data
+
+func applyLive(data: Dictionary) -> void:
+	super.applyLive(data)
+	conversation.applyLive(data.dialogue)

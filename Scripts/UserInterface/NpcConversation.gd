@@ -49,10 +49,10 @@ func _process(_delta: float) -> void:
 	var input := _initiator.inputProfile
 
 	if input and InputBuffer.consumePress(input.interact) and not _loading:
-		if _text.is_typing:
-			_text.skip_typing()
-		elif _line != null:
-			_showLine(_line.next_id)
+		if GameSessionController.isWorldAuthority():
+			advance(_initiator.playerIndex)
+		else:
+			ReplicationManager.transactions.request(_initiator.playerIndex,ReplicationManager.registry.idFor(get_parent()),&"talk",{})
 
 func _showLine(key: String) -> void:
 	_loading = true
@@ -98,3 +98,48 @@ func _exit_tree() -> void:
 func _actionName(action: StringName) -> String:
 	var events := InputMap.action_get_events(action)
 	return events[0].as_text().trim_suffix(" (Physical)") if not events.is_empty() else String(action)
+
+func currentLineKey() -> String:
+	return str(_line.id) if _line else ""
+
+func captureLive() -> Dictionary:
+	if not active or not _line:
+		return {}
+	return {"key":currentLineKey(),"speaker":_speaker.text,"text":_line.text,
+		"initiator":_initiator.playerIndex,"next":_line.next_id}
+
+func applyLive(data: Dictionary) -> void:
+	if data.is_empty():
+		finish()
+		return
+	if not active:
+		var npc := get_parent() as Npc
+		_resource = npc.dialogue
+		_participants = npc.players.duplicate()
+		for participant in _participants:
+			if participant.playerIndex == data.initiator:
+				_initiator = participant
+		if not _initiator:
+			return
+		active = true
+		for participant in _participants:
+			participant.stateMachine.interrupt("StateConversation",{"conversation":self})
+		show()
+		set_process(true)
+		_hint.text = "%s: continue" % _actionName(_initiator.inputProfile.interact) if _initiator.inputProfile else ""
+		conversationStarted.emit()
+	if currentLineKey() != data.key:
+		_line = DialogueLine.new()
+		_line.id = data.key
+		_line.text = data.text
+		_line.next_id = data.next
+		_speaker.text = data.speaker
+		_text.text = data.text
+
+func advance(twin: int) -> void:
+	if not active or _loading or not _line or twin != _initiator.playerIndex:
+		return
+	if _text.is_typing:
+		_text.skip_typing()
+	else:
+		_showLine(_line.next_id)

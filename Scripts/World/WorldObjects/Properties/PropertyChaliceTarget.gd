@@ -21,3 +21,6 @@ func _onBodyExited(body: Node2D) -> void:
 ## Overlap includes the hunter's capsule, but chalice reach is measured between centres.
 func canUse(player: Player) -> bool:
 	return eligible and global_position.distance_squared_to(player.global_position) <= _circle.radius ** 2
+
+func _enter_tree() -> void:
+	add_to_group(&"NetworkEntities")

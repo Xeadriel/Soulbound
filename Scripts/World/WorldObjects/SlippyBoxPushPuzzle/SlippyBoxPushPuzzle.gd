@@ -106,11 +106,14 @@ func _physics_process(delta: float) -> void:
 		if InputBuffer.consumePress(togglerInput.hit):
 			toggleBlocks()
 
-	if state == PuzzleState.SLIDING:
+	if GameSessionController.isWorldAuthority() and state == PuzzleState.SLIDING:
 		_advanceSlide(delta)
 
 ## Starts sliding the box in [param direction], unless the next cell is blocked.
 func pushBox(direction : Vector2i) -> void:
+	if not GameSessionController.isWorldAuthority():
+		ReplicationManager.transactions.request(0,ReplicationManager.registry.idFor(self),&"push",{"dir":direction})
+		return
 	if _isBlocked(_boxCell + direction):
 		return
 	_slideDirection = direction
@@ -123,6 +126,9 @@ func pushBox(direction : Vector2i) -> void:
 ## colored block's cell (solid or not), because the box would end up inside a
 ## solid block. While sliding between two cells the box overlaps both.
 func toggleBlocks() -> void:
+	if not GameSessionController.isWorldAuthority():
+		ReplicationManager.transactions.request(1,ReplicationManager.registry.idFor(self),&"toggle",{})
+		return
 	for cell in _occupiedCells():
 		if _blockCells.has(cell):
 			return
@@ -194,3 +200,21 @@ func _positionOf(cell : Vector2i) -> Vector2:
 
 func _enter_tree() -> void:
 	add_to_group(&"NetworkEntities")
+
+func captureLive() -> Dictionary:
+	return {"cell":_boxCell,"slide":_slideDirection,"progress":_slideProgress,"count":_slidCells,
+		"state":state,"visible":visible,"solid":greens[0].isSolid()}
+
+func applyLive(data: Dictionary) -> void:
+	_boxCell = data.cell
+	_slideDirection = data.slide
+	_slideProgress = data.progress
+	_slidCells = data.count
+	state = data.state
+	visible = data.visible
+	if visible:
+		global_position = camera.global_position
+	if greens[0].isSolid() != data.solid:
+		for block in greens + reds:
+			block.toggle()
+	blueBox.position = _positionOf(_boxCell) + Vector2(_slideDirection) * _slideProgress * CELL_SIZE

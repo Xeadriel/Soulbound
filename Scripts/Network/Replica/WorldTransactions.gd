@@ -20,7 +20,7 @@ func receive(twin: int, data: Dictionary) -> void:
 	if not GameSessionController.isWorldAuthority() or not data.get("object") is int or not data.get("args") is Dictionary:
 		return
 	var id: int = data.object
-	var allowed: bool = data.get("version") == _versions.get(id,0)
+	var allowed: bool = data.action in [&"toggle",&"talk"] or data.get("version") == _versions.get(id,0)
 	var result := allowed and commit(twin,id,data.action,data.args)
 	if data.action == &"drink":
 		ReplicationManager.publish(&"world",0,{"drink":twin,"granted":result})
@@ -42,6 +42,28 @@ func commit(twin: int, id: int, action: StringName, args: Dictionary) -> bool:
 			if player and player.global_position.distance_to(node.global_position) > 160:
 				return false
 			node.onInteract(twin)
+		&"talk":
+			if not node is Npc:
+				return false
+			node.conversation.advance(twin)
+		&"push":
+			if twin != 0 or not node is SlippyBoxPushPuzzle or not node.visible or node.state != SlippyBoxPushPuzzle.PuzzleState.ACTIVE:
+				return false
+			if args.get("dir") not in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+				return false
+			node.pushBox(args.dir)
+		&"toggle":
+			if twin != 1 or not node is SlippyBoxPushPuzzle or not node.visible:
+				return false
+			node.toggleBlocks()
+		&"item":
+			if not node is PropertyItemReactive or args.get("item") not in node.reactsTo:
+				return false
+			node.triggered.emit(twin)
+		&"chalice":
+			if not node is PropertyChaliceTarget or not node.canUse(player):
+				return false
+			node.chaliceUsed.emit(player)
 		&"equip":
 			if args.get("slot") not in GlobalConstants.QuickSlotIndices.values() or args.get("item") not in GlobalConstants.ItemIndices.values():
 				return false
@@ -58,7 +80,7 @@ func capture() -> Dictionary:
 	var state := {0:GlobalStates.session.captureShared()}
 	for id in registry.ids():
 		var node := registry.resolve(id)
-		if node is WorldObject:
+		if node is WorldObject or node is SlippyBoxPushPuzzle:
 			state[id] = node.captureLive()
 	return state
 
@@ -89,5 +111,5 @@ func apply(data: Dictionary) -> void:
 			GlobalStates.session.applyShared(data.delta[id])
 		else:
 			var node := ReplicationManager.registry.resolve(id)
-			if node is WorldObject:
+			if node is WorldObject or node is SlippyBoxPushPuzzle:
 				node.applyLive(data.delta[id])

@@ -157,7 +157,10 @@ func tryUseChalice() -> void:
 				closestDistance = distance
 				nearest = target
 	if nearest != null and InputBuffer.consumePress(inputProfile.chalice):
-		nearest.chaliceUsed.emit(self)
+		if GameSessionController.isWorldAuthority():
+			nearest.chaliceUsed.emit(self)
+		else:
+			ReplicationManager.transactions.request(playerIndex,ReplicationManager.registry.idFor(nearest),&"chalice",{})
 
 func getQuickSlotItemID(index : GlobalConstants.QuickSlotIndices) -> GlobalConstants.ItemIndices:
 	return GlobalStates.session.getQuickSlotItem(playerIndex, index)
