@@ -1,5 +1,6 @@
-[gd_scene load_steps=52 format=4 uid="uid://cy4vn64vtg0f7"]
+[gd_scene load_steps=53 format=4 uid="uid://cy4vn64vtg0f7"]
 
+[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Checkpoint.tscn" id="cp"]
 [ext_resource type="Script" path="res://Scripts/World/World.gd" id="world_start"]
 [ext_resource type="Texture2D" uid="uid://bao6e6slw0mpr" path="res://Assets/TileSet/wall_sheetx2.png" id="1_8i0o1"]
 [ext_resource type="PackedScene" uid="uid://vl0i6np4jxk2" path="res://Scenes/World/Lighting/LightingEnvironment.tscn" id="2_2ay2e"]
@@ -1297,6 +1298,14 @@ offset_bottom = 53.0
 grow_horizontal = 0
 playerIndex = 1
 metadata/_edit_use_anchors_ = true
+
+
+[node name="StartCheckpoint" parent="." instance=ExtResource("cp")]
+position = Vector2(580, -315)
+
+
+[node name="PriestApproach" parent="." instance=ExtResource("cp")]
+position = Vector2(-1184, 1760)
 
 [connection signal="body_entered" from="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" to="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" method="_on_body_entered"]
 [connection signal="body_exited" from="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" to="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" method="_on_body_exited"]

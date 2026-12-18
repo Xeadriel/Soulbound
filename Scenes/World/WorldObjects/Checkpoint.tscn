@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/Checkpoint.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(188, 80)
+
+[node name="Checkpoint" type="Node2D" groups=["NetworkEntities"]]
+script = ExtResource("1")
+
+[node name="ActivationArea" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActivationArea"]
+shape = SubResource("shape")
+
+[node name="MeleeSpawn" type="Marker2D" parent="."]
+position = Vector2(-34, 0)
+
+[node name="MageSpawn" type="Marker2D" parent="."]
+position = Vector2(34, 0)

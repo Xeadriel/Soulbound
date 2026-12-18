@@ -24,6 +24,11 @@ const QUICK_SLOT_COUNT := 4
 ## Results of completed boss encounters, keyed by boss name.
 @export var chaliceChoices: Dictionary[StringName, GlobalConstants.ChaliceChoice] = {}
 
+var checkpointKey := ""
+var bosses: Array[String] = []
+var flags := {}
+var playtime := 0
+
 func _init() -> void:
 	for item in GlobalConstants.ItemIndices.values():
 		inventory[item] = 0
@@ -113,7 +118,7 @@ func markRoomVisited(roomName : String) -> void:
 
 ## Transfer value data only. Slot arrays must not alias a running session.
 func captureShared() -> Dictionary:
-	return {"items":inventory.values(), "slots":quickSlots.duplicate(true),
+	return {"checkpoint":checkpointKey,"bosses":bosses.duplicate(),"flags":flags.duplicate(true),"playtime":playtime,"items":inventory.values(), "slots":quickSlots.duplicate(true),
 		"bottles":bottles.duplicate(), "rooms":seenRooms.keys(), "room":currentRoom,
 		"dungeon":currentDungeon, "choices":chaliceChoices.duplicate()}
 
@@ -145,6 +150,15 @@ func applyShared(data: Dictionary) -> Error:
 	for boss in data.choices:
 		if not (boss is String or boss is StringName) or not _integer(data.choices[boss],GlobalConstants.ChaliceChoice.size()-1):
 			return ERR_INVALID_DATA
+	if not data.get("bosses") is Array or not data.get("flags") is Dictionary or not data.get("checkpoint") is String or not _integer(data.get("playtime"),2147483647):
+		return ERR_INVALID_DATA
+	for key in data.bosses:
+		if not key is String:
+			return ERR_INVALID_DATA
+	checkpointKey = data.checkpoint
+	bosses.assign(data.bosses)
+	flags = data.flags.duplicate(true)
+	playtime = int(data.playtime)
 	for i in inventory:
 		inventory[i] = int(data.items[i])
 	for i in PLAYER_COUNT:
