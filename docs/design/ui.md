@@ -41,6 +41,6 @@ Each player's hearts are shown in the HUD ([HealthUI.gd](../../Scripts/Players/H
 
 ## Main menu
 
-**Status:** Open
+**Status:** Decided
 
-Not built. The game starts a new session directly (`GlobalStates.startNewGame()` has a TODO to call it from a main menu).
+Start Game hosts a private Steam lobby. Local Game works offline. Join Friend appears for available friend lobbies. Choose different twins and ready up. Online participants both use their own Player 1 controls.

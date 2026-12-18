@@ -11,9 +11,11 @@ const START_BOUNDARY := -200.0
 @onready var hint: Label = $HUD/Hint
 var ending := ""
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	# Skip normal/debug starting supplies; this encounter needs only basic combat.
 	GlobalStates.session = GameSession.new()
+
+func _ready() -> void:
 	for hunter in hunters:
 		hunter.canDie = false
 		hunter.died.connect(_finish.bind("Hunter down"))

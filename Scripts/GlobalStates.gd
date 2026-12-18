@@ -14,8 +14,6 @@ var projectileNode: Node
 
 func _ready() -> void:
 	EventBus.itemReceived.connect(onItemReceived)
-	# TODO: call this from the main menu once it exists
-	startNewGame()
 
 func startNewGame() -> void:
 	session = GameSession.new()

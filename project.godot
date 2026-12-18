@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Soulbound"
-run/main_scene="uid://cy4vn64vtg0f7"
+run/main_scene="res://Scenes/UserInterface/Menu/MainMenu.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="uid://bm0b6v365mixn"
 
@@ -24,6 +24,7 @@ EventBus="*res://Scripts/EventBus.gd"
 GlobalStates="*res://Scripts/GlobalStates.gd"
 GameSessionController="*res://Scripts/Session/GameSessionController.gd"
 NetworkSession="*res://Scripts/Network/NetworkSession.gd"
+WorldStart="*res://Scripts/Session/WorldStart.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 
 [display]

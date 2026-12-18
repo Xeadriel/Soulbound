@@ -24,9 +24,11 @@ const HINTS := {
 	&"StateRoll": "Rolling  ·  dodge ricochets, intercept with the whip",
 }
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	GlobalStates.startNewGame()
 	GlobalStates.session.setItemCount(GlobalConstants.ItemIndices.WHIP, 1)
+
+func _ready() -> void:
 	for p in [first, second]:
 		p.canDie = false
 		GlobalStates.session.assignQuickSlot(p.playerIndex, GlobalConstants.QuickSlotIndices.BOTTOM, GlobalConstants.ItemIndices.WHIP)

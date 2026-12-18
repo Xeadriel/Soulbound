@@ -55,5 +55,3 @@ See [death-world design](design/death-world.md#open-questions). Chalice use affe
 - Contents of the four small dormitory rooms and of `HiddenChest`.
 
 ## UI
-
-- Main menu. ([ui.md](design/ui.md#main-menu))
