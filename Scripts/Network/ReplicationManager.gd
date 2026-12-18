@@ -14,6 +14,7 @@ var _loadEpoch := 0
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
+	accepted.connect(_applyFrame)
 	NetworkSession.message.connect(_message)
 	NetworkSession.blobReceived.connect(_blob)
 
@@ -31,6 +32,8 @@ func begin() -> void:
 	_deadline = Time.get_ticks_msec()+30000
 
 func bindWorld(root: Node) -> Error:
+	twins = [PlayerReplica.new(),PlayerReplica.new()]
+	_lastAction.clear()
 	world = root
 	registry = NetworkEntityRegistry.new()
 	if registry.indexWorld(root) != OK:
@@ -107,6 +110,8 @@ func _abort(reason: String) -> void:
 	get_tree().change_scene_to_file("res://Scenes/UserInterface/Menu/MainMenu.tscn")
 
 func _process(_delta: float) -> void:
+	if live and GameSessionController.isOnline() and not get_tree().paused and is_instance_valid(world):
+		_tickPlayers()
 	if _deadline and Time.get_ticks_msec() > _deadline:
 		_abort("World synchronization timed out")
 
@@ -155,3 +160,29 @@ func _frame(sender: String, frame: Dictionary) -> void:
 	if frame.reliable:
 		_lastReliable = frame.seq
 	accepted.emit(sender,kind,id,frame.data)
+
+var twins := [PlayerReplica.new(),PlayerReplica.new()]
+var _lastAction := []
+
+func _tickPlayers() -> void:
+	var now := Time.get_ticks_msec()
+	var due := clock.due("pose",now)
+	for twin in 2:
+		var player := registry.resolve(twin+1) as Player
+		if not player:
+			continue
+		var replica: PlayerReplica = twins[twin]
+		if GameSessionController.isLocallyControlled(twin):
+			var data := replica.capture(player)
+			var action := [data.machine.name,data.hp,data.block,data.redirect,data.solid,data.anim]
+			if action != _lastAction:
+				_lastAction = action
+				publish(&"action",twin+1,data)
+			elif due:
+				publish(&"pose",twin+1,data,false)
+		elif not replica._times.is_empty():
+			player.global_position = replica.sample(now-80)
+
+func _applyFrame(_sender: String, kind: StringName, id: int, data: Dictionary) -> void:
+	if kind in [&"pose",&"action"] and registry.resolve(id) is Player:
+		twins[id-1].apply(registry.resolve(id),data)

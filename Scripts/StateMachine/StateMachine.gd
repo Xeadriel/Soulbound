@@ -61,3 +61,15 @@ func _transition_to_next_state(targetStatePath: String, data: Dictionary = {}) -
 	currentState = get_node(targetStatePath)
 	currentState.isActive = true
 	currentState.enter(previousStatePath, data)
+
+func captureState() -> Dictionary:
+	return {"name":currentState.name,"values":currentState.captureState()}
+
+## Do not replay enter/exit effects on replicas or a promoted host.
+func restoreState(data: Dictionary) -> Error:
+	for child in get_children():
+		if child is State and child.name == data.get("name"):
+			currentState.isActive = false
+			currentState = child
+			return currentState.restoreState(data.values)
+	return ERR_INVALID_DATA
