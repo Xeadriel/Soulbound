@@ -1,6 +1,5 @@
-[gd_scene load_steps=20 format=4 uid="uid://77cpsv2wwd6c"]
+[gd_scene load_steps=19 format=4 uid="uid://77cpsv2wwd6c"]
 
-[ext_resource type="PackedScene" path="res://Scenes/World/WorldObjects/Checkpoint.tscn" id="cp"]
 [ext_resource type="Script" uid="uid://bd42tkrd03pwm" path="res://Scripts/World/DeathTemple.gd" id="1_tvqtt"]
 [ext_resource type="TileSet" uid="uid://b01hm1cu6glv3" path="res://Resources/TileSets/DeathTemple.tres" id="2_nc2ho"]
 [ext_resource type="Script" uid="uid://cpsglkwpt5min" path="res://Scripts/World/WorldObjects/Room.gd" id="3_5djjn"]
@@ -1143,10 +1142,6 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 12
 text = "WASD / IJKL: move · E / O: interact · Shift: dash · M: overview
 PageDown / PageUp: deeper / shallower · Home / End: first / deepest · R: reset"
-
-
-[node name="TempleCheckpoint" parent="." instance=ExtResource("cp")]
-position = Vector2(4793, 275)
 
 [connection signal="body_entered" from="2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" to="2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" method="_on_body_entered"]
 [connection signal="body_exited" from="2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" to="2DObjects/Rooms/Temple01ReturnSanctuary/PropertyDetectingPlayer" method="_on_body_exited"]
