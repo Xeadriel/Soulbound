@@ -81,7 +81,7 @@ func tryInteract() -> void:
 	var object : WorldObject = player.interactableObject
 	if object == null:
 		return
-	object.onInteract(player.playerIndex)
+	interactWith(object)
 	if object.locksPlayerWhileInteracting:
 		transition(STATEINTERACTING)
 
@@ -92,3 +92,9 @@ func aimFromInput() -> void:
 	if dir:
 		player.setPlayerDirection(dir)
 		player.setAttackRotationFromDirection(dir)
+
+func interactWith(object: WorldObject) -> void:
+	if GameSessionController.isOnline():
+		ReplicationManager.transactions.request(player.playerIndex,ReplicationManager.registry.idFor(object),&"interact",{})
+	else:
+		object.onInteract(player.playerIndex)

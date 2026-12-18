@@ -8,6 +8,7 @@ class_name StateUseBottle extends StatePlayer
 ## Tint pulsing on the player while drinking, until there is a drinking animation.
 @export var DRINK_TINT := Color(0.6, 1.0, 0.6)
 
+var waiting := false
 var drinkTimer : float = 0
 
 func enter(_previous_state_path: String, _data := {}) -> void:
@@ -20,14 +21,27 @@ func enter(_previous_state_path: String, _data := {}) -> void:
 			return
 		# the bottle is emptied right away, so with one potion left only the
 		# player who started drinking first gets it
-		session.takeFromBottle(GlobalConstants.BottleContent.POTION)
+		if GameSessionController.isOnline():
+			waiting = true
+			ReplicationManager.transactions.drinkResolved.connect(_resolved)
+			ReplicationManager.transactions.request(player.playerIndex,0,&"drink",{})
+		else:
+			session.takeFromBottle(GlobalConstants.BottleContent.POTION)
 		player.velocity = Vector2.ZERO
 		player.idleAnimation()
 	else:
 		# all bottles empty
 		transition(STATEIDLE)
 
+func _resolved(twin: int, granted: bool) -> void:
+	if twin == player.playerIndex:
+		waiting = false
+		if not granted:
+			transition(STATEIDLE)
+
 func process(delta: float) -> void:
+	if waiting:
+		return
 	drinkTimer += delta
 	player.velocity = Vector2.ZERO
 	# pulses twice while drinking
@@ -39,5 +53,8 @@ func process(delta: float) -> void:
 		transition(STATEIDLE)
 
 func exit() -> void:
+	if ReplicationManager.transactions.drinkResolved.is_connected(_resolved):
+		ReplicationManager.transactions.drinkResolved.disconnect(_resolved)
+	waiting = false
 	drinkTimer = 0
 	player.animatedSprite.modulate = Color.WHITE

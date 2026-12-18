@@ -36,6 +36,7 @@ func bindWorld(root: Node) -> Error:
 	_lastAction.clear()
 	shots = ProjectileReplica.new()
 	enemies = EnemyReplica.new()
+	transactions = WorldTransactions.new()
 	world = root
 	registry = NetworkEntityRegistry.new()
 	if registry.indexWorld(root) != OK:
@@ -114,6 +115,8 @@ func _abort(reason: String) -> void:
 func _process(_delta: float) -> void:
 	if live and GameSessionController.isOnline() and not get_tree().paused and is_instance_valid(world):
 		_tickPlayers()
+		if GameSessionController.isWorldAuthority() and Engine.get_process_frames()%6 == 0:
+			transactions.publishChanges()
 		shots.tick(world,clock.due("shot",Time.get_ticks_msec()))
 		enemies.tick(world,clock.due("enemy",Time.get_ticks_msec()))
 	if _deadline and Time.get_ticks_msec() > _deadline:
@@ -165,6 +168,7 @@ func _frame(sender: String, frame: Dictionary) -> void:
 		_lastReliable = frame.seq
 	accepted.emit(sender,kind,id,frame.data)
 
+var transactions := WorldTransactions.new()
 var combat := CombatEvents.new()
 var shots := ProjectileReplica.new()
 var enemies := EnemyReplica.new()
@@ -191,6 +195,10 @@ func _tickPlayers() -> void:
 			player.global_position = replica.sample(now-80)
 
 func _applyFrame(_sender: String, kind: StringName, id: int, data: Dictionary) -> void:
+	if kind == &"interaction":
+		transactions.receive(id-1,data)
+	elif kind == &"world":
+		transactions.apply(data)
 	if kind in [&"shot",&"retire",&"impact"]:
 		shots.receive(_sender,kind,id,data)
 	if kind == &"hit" and GameSessionController.isWorldAuthority():

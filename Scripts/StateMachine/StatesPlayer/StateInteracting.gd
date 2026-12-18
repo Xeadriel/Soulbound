@@ -4,7 +4,7 @@ func physicsProcess(_delta: float) -> void:
 	var object : WorldObject = player.interactableObject
 	if InputBuffer.consumePress(input.interact):
 		if object != null and object.locksPlayerWhileInteracting:
-			object.onInteract(player.playerIndex)
+			interactWith(object)
 		transition(STATEIDLE)
 
 	if player.interactableObject == null:

@@ -17,3 +17,37 @@ func appear():
 
 func _enter_tree() -> void:
 	add_to_group(&"NetworkEntities")
+
+## Applying a replica must never emit a second reward or lever event.
+func captureLive() -> Dictionary:
+	var data := {"visible":visible,"animation":animation}
+	if self is DoorBase:
+		data.open = (self as DoorBase).propertyCollidable.process_mode == PROCESS_MODE_DISABLED
+	if self is Door:
+		data.unlocked = (self as Door).unlocked
+	if self is Lever:
+		data.lever = (self as Lever).leverState
+	if self is PuzzleTerminal:
+		data.users = (self as PuzzleTerminal).whoActivated.duplicate()
+	return data
+
+func applyLive(data: Dictionary) -> void:
+	visible = data.visible
+	if self is Door:
+		(self as Door).unlocked = data.unlocked
+		(self as Door).isOpen = data.open
+	if self is DoorBase:
+		(self as DoorBase).setOpen(data.open)
+	elif sprite_frames and sprite_frames.has_animation(data.animation):
+		play(data.animation)
+	if self is Lever:
+		(self as Lever).leverState = data.lever
+	if self is PuzzleTerminal:
+		(self as PuzzleTerminal).whoActivated = data.users.duplicate()
+
+func captureProgress() -> Dictionary:
+	if self is Chest and animation == "open":
+		return captureLive()
+	if self is Door and (self as Door).unlocked and (self as Door).key != GlobalConstants.ItemIndices.NOTHING:
+		return captureLive()
+	return {}

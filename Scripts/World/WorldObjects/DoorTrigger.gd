@@ -9,4 +9,5 @@ func _ready() -> void:
 	setOpen(open, OPEN + "ed" if open else CLOSE + "d")
 
 func onTriggered(state : bool = true) -> void:
-	setOpen(state)
+	if GameSessionController.isWorldAuthority():
+		setOpen(state)
