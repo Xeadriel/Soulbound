@@ -248,7 +248,9 @@ The host orders conflicting shared-state changes. It never recalculates whether 
 
 No manual IDs, editor-generated IDs or extra placement steps. Integrate automatic registration into shared base classes and components. The NetworkEntityRegistry owns lookup, registration and removal notifications, duplicate detection, snapshot restore and diagnostic reporting.
 
-Use fixed twin identifiers. At world load the host discovers authored enemies, doors, chests, levers, NPCs, breakables, checkpoints and encounter controllers, assigns compact integer IDs and shares the mapping by scene-relative lookup key. Verify both registries before playing. Never depend on traversal order or Godot instance IDs.
+The `NetworkEntities` Godot group defines which placed nodes need network IDs. Set membership once in base scenes or scripts. After scene entry and before applying saves or spawning runtime actors, each machine independently iterates group members beneath the current world in scene-tree order. Reserve 1 and 2 for the twins by character index. Assign the remaining members consecutive IDs starting at 3. Never reindex live nodes after removals.
+
+Compare SHA-256 digests of the initial ordered IDs, relative paths and types before starting or rejoining. Exchange the digest instead of the full ID mapping. Reject mismatches with a diagnostic and return to the lobby. Keep the original digest for reconnects.
 
 Runtime spawns use the spawning authority and a monotonic counter preserved through migration. The host assigns enemies and owners assign projectiles. Melee uses per-swing collision tracking and reliable event sequencing.
 
@@ -603,7 +605,7 @@ Use temporary Godot test scenes and an in-process test double for the provider c
 
 Test:
 
-- Entity ID uniqueness and stable registration.
+- Group-only discovery, matching IDs across identical worlds, rejection of divergent group order or membership, and stable IDs after removals.
 - State serialization and restoration.
 - Snapshot ordering, duplication and missing messages.
 - Authority enforcement.

@@ -40,7 +40,7 @@ For new APIs, use the method names and types in each Interfaces block in the mat
 |---|---|---|
 | Sessions and inputs | Scripts/Session, Scripts/Input, existing character and UI consumers | Tasks 1–2, local authority and swapped profiles |
 | Transport and admission | Scripts/Network, Scripts/Network/Steam, Scripts/UserInterface | Tasks 3–6, Steam handshake, lobby and menu |
-| World start and frames | Scripts/Network, Scripts/World/EnemyNavigation.gd | Tasks 7–9, mapping, loading and ordered state |
+| World start and frames | Scripts/Network, Scripts/World/EnemyNavigation.gd | Tasks 7–9, registry verification, loading and ordered state |
 | Combat and world | Scripts/Network/Replica and existing owners | Tasks 10–14, host AI, owner contact and atomic interactions |
 | Pause and saves | Scripts/Session, Scripts/UserInterface, Scripts/World | Tasks 15–18, two cursors, checkpoints and local files |
 | Recovery and release | Scripts/Network, Tools/Coop, docs | Tasks 19–21, migration, fault injection and live acceptance |
@@ -283,33 +283,44 @@ git commit -m "Launch local and online sessions through a shared lobby" -m "Pres
 
 **Files:**
 - Create: `Scripts/Network/NetworkEntityRegistry.gd`
+- Modify: `project.godot`, `Scenes/Players/PlayerBase.tscn`, `Scripts/Enemies/{Enemy,EnemySpawner}.gd`, `Scripts/World/DeathTempleEncounters.gd`, `Scripts/World/WorldObjects/{WorldObject,Room,EnemyCounter}.gd`, `Scripts/World/WorldObjects/SlippyBoxPushPuzzle/SlippyBoxPushPuzzle.gd`
 - Test: `Tools/Coop/Registry.gd`
 
 **Interfaces:**
 - Consumes: `Task 1 getCharacterOwner(characterIndex: int) -> String, Node.get_path_to(node: Node) -> NodePath`
-- Produces: `NetworkEntityRegistry.indexWorld(world: Node) -> Dictionary, bindWorld(world: Node, manifest: Dictionary) -> Error, keyFor(node: Node) -> String, idFor(node: Node) -> int, resolve(id: int) -> Node, allocate(author: int, node: Node) -> int, bindSpawn(id: int, node: Node) -> Error, retire(id: int) -> void, capture() -> Dictionary, restore(data: Dictionary) -> Error, registered(id: int), removed(id: int)`
+- Produces: `NetworkEntityRegistry.indexWorld(world: Node) -> Error, registryDigest() -> String, keyFor(node: Node) -> String, idFor(node: Node) -> int, resolve(id: int) -> Node, allocate(author: int, node: Node) -> int, bindSpawn(id: int, node: Node) -> Error, retire(id: int) -> void, capture() -> Dictionary, restore(data: Dictionary) -> Error, registered(id: int), removed(id: int)`
 
 - [ ] **Step 1: Write the failing Registry case**
 
-Instantiate two copies of World outside the tree, append Chest.new() named Bonus under each root, reverse sibling order on guest. Use registries a and b. Also remove a door before binding to prove rejection.
+Build two small fixture roots with identical relative paths, both twins and two sibling chests named Bonus and Second, in that order. Attach both to the same SceneTree before indexing. Include an ungrouped node named Decoration and another grouped node outside both roots. Use fresh registries a and b. Repeat the test against the actual World scene on separate loads.
 
 ```gdscript
-var manifest = a.indexWorld(hostWorld)
-assert(b.bindWorld(guestWorld,manifest) == OK)
+assert(a.indexWorld(hostWorld) == OK)
+assert(b.indexWorld(guestWorld) == OK)
+assert(a.registryDigest() == b.registryDigest())
+assert(a.idFor(hostWorld.get_node("Decoration")) == 0)
+assert(a.idFor(guestWorld.get_node("Bonus")) == 0)
 var id = a.idFor(hostWorld.get_node("Bonus"))
 assert(id > 2 and b.resolve(id) == guestWorld.get_node("Bonus"))
+guestWorld.move_child(guestWorld.get_node("Bonus"), -1)
+var changed := NetworkEntityRegistry.new()
+assert(changed.indexWorld(guestWorld) == OK)
+assert(changed.registryDigest() != a.registryDigest())
+var secondId = a.idFor(hostWorld.get_node("Second"))
 a.retire(id)
 assert(a.resolve(id) == null)
+assert(a.idFor(hostWorld.get_node("Second")) == secondId)
 ```
 
 - [ ] **Step 2: Run** `Invoke-CoopCase Registry`. Expected: FAIL on missing NetworkEntityRegistry.
-- [ ] **Step 3:** Discover by class and scene-relative path under the TileMap root. Include twins, Enemy, WorldObject, Room, EnemySpawner, EnemyCounter, SlippyBoxPushPuzzle, DeathTempleEncounters and the networkEntities group for new types. Index authored nodes before dynamic spawns. Use world resource path plus relative node path for disk keys. Reject duplicate keys, type mismatches and incomplete mappings.
-- [ ] **Step 4:** Reserve 0 invalid, 1–2 twins, 3 onward host-authored. For dynamic IDs use ((author + 1) << 48) + serial, author 0/1 twin or 2 world. Restore counters, retired IDs and live bindings on migration. Connect tree_exiting to idempotent retirement. Test same-counter simultaneous shots and restored counters.
-- [ ] **Step 5: Verify** `Invoke-CoopCase Registry`. Expected: `PASS Registry` with no script errors.
-- [ ] **Step 6: Commit** after staging the listed changes and checking the diff.
+- [ ] **Step 3:** Declare `NetworkEntities` in Global Groups. Add membership once in PlayerBase and in the listed base scripts via _enter_tree, preserving inherited hooks. New types opt in through their base scene or script. No per-instance setup. After the world enters the tree and before saves, spawns or removals, iterate `world.get_tree().get_nodes_in_group(&"NetworkEntities")` once. Filter with `world.is_ancestor_of(node)` and preserve scene-tree order. No class discovery list. Verify actual World membership including doors, chests and counters.
+- [ ] **Step 4:** Reserve 0 invalid and 1–2 for twins by playerIndex. Independently number the remaining authored members from 3 in filtered order. Reject missing or duplicate twins. Freeze bindings for this world load. Hash an ordered JSON array of [id, world-relative path, native class, script resource path] records in ID order using SHA-256. Cache this initial digest even after nodes leave. Never renumber survivors. Disk keys still use world resource path plus relative node path.
+- [ ] **Step 5:** For dynamic IDs use ((author + 1) << 48) + serial, author 0/1 twin or 2 world. Restore counters, retired IDs and live bindings on migration. Connect tree_exiting to idempotent retirement. Test same-counter simultaneous shots and restored counters.
+- [ ] **Step 6: Verify** `Invoke-CoopCase Registry`. Expected: `PASS Registry` with no script errors.
+- [ ] **Step 7: Commit** after staging the listed changes and checking the diff.
 
 ```powershell
-git commit -m "Identify placed objects without editor bookkeeping" -m "Bind authored nodes by path once and preserve spawn counters through role changes."
+git commit -m "Identify placed objects without editor bookkeeping" -m "Index the NetworkEntities group once per world and preserve spawn counters through role changes."
 ```
 
 ### Task 8: Gate world startup on both loaded replicas
@@ -320,8 +331,8 @@ git commit -m "Identify placed objects without editor bookkeeping" -m "Bind auth
 - Test: `Tools/Coop/Loading.gd`
 
 **Interfaces:**
-- Consumes: `Task 5 submit(kind: StringName, body: Dictionary) -> void, Task 6 begin(owners: Array[String], online: bool, initial: Dictionary) -> Error, Task 7 indexWorld(world: Node) -> Dictionary, bindWorld(world: Node, manifest: Dictionary) -> Error`
-- Produces: `LoadBarrier.begin(epoch: int, members: Array[String]) -> void, acknowledge(epoch: int, user: String) -> bool, GameSession.captureShared() -> Dictionary, applyShared(data: Dictionary) -> Error, ReplicationManager.registry: NetworkEntityRegistry, bindWorld(world: Node, manifest: Dictionary) -> Error, EnemyNavigation.navigationReady(), NetworkSession.sendBlob(kind: StringName, bytes: PackedByteArray) -> Error, signal blobReceived(kind: StringName, bytes: PackedByteArray)`
+- Consumes: `Task 5 submit(kind: StringName, body: Dictionary) -> void, Task 6 begin(owners: Array[String], online: bool, initial: Dictionary) -> Error, Task 7 indexWorld(world: Node) -> Error, registryDigest() -> String`
+- Produces: `LoadBarrier.begin(epoch: int, members: Array[String]) -> void, acknowledge(epoch: int, user: String) -> bool, GameSession.captureShared() -> Dictionary, applyShared(data: Dictionary) -> Error, ReplicationManager.registry: NetworkEntityRegistry, bindWorld(world: Node) -> Error, verifyRegistry(remoteDigest: String) -> Error, EnemyNavigation.navigationReady(), NetworkSession.sendBlob(kind: StringName, bytes: PackedByteArray) -> Error, signal blobReceived(kind: StringName, bytes: PackedByteArray)`
 
 - [ ] **Step 1: Write the failing Loading case**
 
@@ -337,8 +348,8 @@ assert(gate.acknowledge(8,"h"))
 
 - [ ] **Step 2: Run** `Invoke-CoopCase Loading`. Expected: FAIL on missing LoadBarrier.
 - [ ] **Step 3:** Register ReplicationManager as an autoload. Exchange validated primitive copies of inventory, bottle contents, slots, seen/current rooms, dungeon and chalice choices. Rebuild typed arrays and enum keys, notify views once, never add rewards during apply.
-- [ ] **Step 4:** Load with gameplay paused before adding World. Configure twin ownership and create the initial GameSession before changing scenes, then exchange scene manifest and initial state. Split large reliable payloads with NetworkSession.sendBlob described below. Keep the loader and navigation rebake timer processing while paused. Await final bake after applying obstacles, with no pending rebake. Ignore stale acknowledgements.
-- [ ] **Step 5:** Only the host emits start once both users acknowledge the same load. Release the loading reason on that message. Abort after 30 seconds or any invalid mapping, tear down partially loaded state and restore a usable lobby. Test late join acknowledgement, missing entity and timeout.
+- [ ] **Step 4:** Load with gameplay paused before adding World. Configure twin ownership and create the initial GameSession before changing scenes, then bind the world locally. Online peers exchange only the initial registry digest for identity verification, including on rejoin. Require both digests to match before applying initial or recovery state. No ID table is transmitted. Local play skips the exchange. Split large reliable payloads with NetworkSession.sendBlob described below. Keep the loader and navigation rebake timer processing while paused. Await final bake after applying obstacles, with no pending rebake. Ignore stale acknowledgements.
+- [ ] **Step 5:** Only the host emits start once both users acknowledge the same load. Release the loading reason on that message. Abort after 30 seconds or a registry mismatch (report both digests), tear down partially loaded state and restore a usable lobby. Test late join acknowledgement and timeout. Assert verifyRegistry returns ERR_INVALID_DATA for missing, reordered or retyped entities and neither client enters play.
 - [ ] **Step 6:** Use reliable blob frames with generation, transfer ID, kind, chunk index/count, length and SHA-256. Start with 900 bytes of data per chunk, lower if the probe requires it. Bound assembly to 8 MiB per transfer and one pending transfer per kind. Reject stale, incomplete and oversized input. Test round trip at 901 bytes and failure at 8 MiB + 1.
 - [ ] **Step 7: Verify** `Invoke-CoopCase Loading`. Expected: `PASS Loading` with no script errors.
 - [ ] **Step 8: Commit** after staging the listed changes and checking the diff.
@@ -618,7 +629,7 @@ assert(codec.restore(renamedWorld,data) != OK)
 ```
 
 - [ ] **Step 2: Run** `Invoke-CoopCase Checkpoints`. Expected: FAIL on missing CheckpointState.
-- [ ] **Step 3:** Create invisible Checkpoint with ActivationArea, collision shape and MeleeSpawn/MageSpawn markers in networkEntities. Place at safe start, before MiniBossRoom and at the temple travel destination. Verify unobstructed twin positions and avoid retrigger loops. Only the host commits activation by either twin. Do not autosave on entry.
+- [ ] **Step 3:** Create invisible Checkpoint with ActivationArea, collision shape and MeleeSpawn/MageSpawn markers. Add only its scene root to NetworkEntities. Place at safe start, before MiniBossRoom and at the temple travel destination. Verify unobstructed twin positions and avoid retrigger loops. Only the host commits activation by either twin. Do not autosave on entry.
 - [ ] **Step 4:** Capture typed session progression, completed encounters, permanent unlocks, puzzle results, chest claims, NPC/quest flags, chalice choices, seen rooms and elapsed playtime. Derive keys at runtime. Store schema and content revisions. Apply explicit old-to-new path mappings before validation. Fail safely on unmapped required keys.
 - [ ] **Step 5:** Apply after indexing a fresh scene but before release. Reset regular enemies, temporary gates, effects and unfinished encounters; suppress defeated bosses and their locks. Restore inventory, bottles, slots and progress, set full HP, recompute current room, snap camera and wait for rebake. Verify both twins activate, fresh mobs return and renamed keys cannot reissue loot.
 - [ ] **Step 6: Verify** `Invoke-CoopCase Checkpoints`. Expected: `PASS Checkpoints` with no script errors.
