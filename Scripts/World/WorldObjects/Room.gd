@@ -51,15 +51,21 @@ func isOccupied() -> bool:
 	return false
 
 func _onPlayerEntered() -> void:
+	if not GameSessionController.isWorldAuthority():
+		return
 	GlobalStates.session.markRoomVisited(name)
 	if not wakeWhenBothPlayersInside:
 		_wake()
 	occupancyChanged.emit(isOccupied())
 
 func _onPlayerExited() -> void:
+	if not GameSessionController.isWorldAuthority():
+		return
 	occupancyChanged.emit(isOccupied())
 
 func _onBothPlayersIn() -> void:
+	if not GameSessionController.isWorldAuthority():
+		return
 	if not _bothPlayersWereIn:
 		_bothPlayersWereIn = true
 		bothPlayersEntered.emit()

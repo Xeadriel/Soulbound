@@ -54,6 +54,11 @@ func _ready() -> void:
 	hp = maxHp
 	add_to_group(GROUP)
 	players = get_tree().get_nodes_in_group("Players")
+	if not GameSessionController.isWorldAuthority():
+		stateMachine.startOnReady = false
+		set_physics_process(false)
+		idle()
+		return
 	# until our room wakes up we only idle: body, hitbox and idle animation stay live,
 	# but the state machine (aggro, attacks) doesn't start
 	var room := Room.containing(self)
@@ -65,6 +70,8 @@ func _ready() -> void:
 
 ## Lets the enemy start fighting.
 func wake() -> void:
+	if not GameSessionController.isWorldAuthority():
+		return
 	_isAwake = true
 	stateMachine.start()
 

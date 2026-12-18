@@ -84,7 +84,7 @@ func _ready() -> void:
 	process_mode = _baseProcessMode if _suspensions.is_empty() else Node.PROCESS_MODE_DISABLED
 
 func start() -> void:
-	if _running:
+	if _running or not GameSessionController.isWorldAuthority():
 		return
 	_running = true
 	_spawnDue = true
@@ -260,3 +260,36 @@ func _materialize(pos: Vector2, scene: PackedScene) -> void:
 
 func _enter_tree() -> void:
 	add_to_group(&"NetworkEntities")
+
+func captureWave() -> Dictionary:
+	var pending := []
+	for entry in _warnings.values():
+		var timer: Timer = entry.node.get_child(-1)
+		pending.append([entry.node.global_position,enemyScenes.find(entry.scene),timer.time_left])
+	var ids := []
+	for enemy in ownedEnemies():
+		ids.append(ReplicationManager.registry.idFor(enemy))
+	return {"running":_running,"remaining":_timer.time_left,"pending":pending,
+		"owned":ids,"due":_spawnDue,"holds":_suspensions.keys()}
+
+func restoreWave(data: Dictionary) -> Error:
+	stop()
+	_owned.clear()
+	for id in data.owned:
+		var enemy := ReplicationManager.registry.resolve(id) as Enemy
+		if enemy:
+			_owned.append(enemy)
+	_running = data.running
+	_spawnDue = data.due
+	_suspensions.clear()
+	for reason in data.holds:
+		_suspensions[reason] = true
+	process_mode = _baseProcessMode if _suspensions.is_empty() else Node.PROCESS_MODE_DISABLED
+	if _running and data.remaining > 0:
+		_timer.start(data.remaining)
+	for warning in data.pending:
+		if warning[1] < 0 or warning[1] >= enemyScenes.size():
+			return ERR_INVALID_DATA
+		_spawnAt(warning[0],enemyScenes[warning[1]])
+		_warnings[_nextWarningId-1].node.get_child(-1).start(maxf(warning[2],0.001))
+	return OK

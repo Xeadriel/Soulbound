@@ -34,6 +34,7 @@ func begin() -> void:
 func bindWorld(root: Node) -> Error:
 	twins = [PlayerReplica.new(),PlayerReplica.new()]
 	_lastAction.clear()
+	enemies = EnemyReplica.new()
 	world = root
 	registry = NetworkEntityRegistry.new()
 	if registry.indexWorld(root) != OK:
@@ -112,6 +113,7 @@ func _abort(reason: String) -> void:
 func _process(_delta: float) -> void:
 	if live and GameSessionController.isOnline() and not get_tree().paused and is_instance_valid(world):
 		_tickPlayers()
+		enemies.tick(world,clock.due("enemy",Time.get_ticks_msec()))
 	if _deadline and Time.get_ticks_msec() > _deadline:
 		_abort("World synchronization timed out")
 
@@ -161,6 +163,7 @@ func _frame(sender: String, frame: Dictionary) -> void:
 		_lastReliable = frame.seq
 	accepted.emit(sender,kind,id,frame.data)
 
+var enemies := EnemyReplica.new()
 var twins := [PlayerReplica.new(),PlayerReplica.new()]
 var _lastAction := []
 
@@ -184,5 +187,7 @@ func _tickPlayers() -> void:
 			player.global_position = replica.sample(now-80)
 
 func _applyFrame(_sender: String, kind: StringName, id: int, data: Dictionary) -> void:
+	if kind in [&"enemy",&"spawnEnemy"]:
+		enemies.receive(kind,id,data)
 	if kind in [&"pose",&"action"] and registry.resolve(id) is Player:
 		twins[id-1].apply(registry.resolve(id),data)

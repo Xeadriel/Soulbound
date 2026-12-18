@@ -73,3 +73,10 @@ func restoreState(data: Dictionary) -> Error:
 			currentState = child
 			return currentState.restoreState(data.values)
 	return ERR_INVALID_DATA
+
+## Promotion must not replay the current state's start effects.
+func resumeReplica() -> void:
+	_started = true
+	currentState.isActive = true
+	set_process(true)
+	set_physics_process(true)
