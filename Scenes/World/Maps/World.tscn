@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=4 uid="uid://cy4vn64vtg0f7"]
+[gd_scene load_steps=60 format=4 uid="uid://cy4vn64vtg0f7"]
 
 [ext_resource type="Texture2D" uid="uid://bao6e6slw0mpr" path="res://Assets/TileSet/wall_sheetx2.png" id="1_8i0o1"]
 [ext_resource type="PackedScene" uid="uid://vl0i6np4jxk2" path="res://Scenes/World/Lighting/LightingEnvironment.tscn" id="2_2ay2e"]
@@ -30,6 +30,19 @@
 
 [ext_resource type="PackedScene" uid="uid://rtkm5aww5ewf" path="res://Scenes/World/WorldObjects/Npc.tscn" id="28_npc"]
 [ext_resource type="Resource" uid="uid://33xx0b81ij84" path="res://Resources/Dialogue/DeathTempleStranger.dialogue" id="29_dialogue"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/GraspingShadow.tscn" id="30_grabber"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/DashingSpectre.tscn" id="31_charger"]
+[ext_resource type="Texture2D" uid="uid://d4jfbe5we6qgd" path="res://Assets/DeathWorld/Shadow.svg" id="32_shadow"]
+[ext_resource type="Texture2D" uid="uid://d11xubvv8lq1r" path="res://Assets/DeathWorld/Spectre.svg" id="33_spectre"]
+[ext_resource type="Script" uid="uid://c87fuorvuaf77" path="res://Scripts/World/DeathTempleEncounters.gd" id="34_encounters"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shadowWarning"]
+atlas = ExtResource("32_shadow")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_spectreWarning"]
+atlas = ExtResource("33_spectre")
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cs1ky"]
 texture = ExtResource("1_8i0o1")
@@ -1169,6 +1182,156 @@ y_sort_enabled = true
 position = Vector2(216, 0)
 trackedEnemies = [NodePath("../EliteWizard")]
 
+[node name="TempleLeft" type="Node2D" parent="2DObjects/Rooms"]
+y_sort_enabled = true
+position = Vector2(1408, -2496)
+script = ExtResource("8_shnw1")
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/Rooms/TempleLeft"]
+collision_layer = 0
+script = ExtResource("9_byy3r")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(0, 0, 576, 0, 576, 448, 0, 448)
+
+[node name="EnemySpawnPoints" type="Node2D" parent="2DObjects/Rooms/TempleLeft"]
+
+[node name="Point1" type="Marker2D" parent="2DObjects/Rooms/TempleLeft/EnemySpawnPoints"]
+position = Vector2(96, 96)
+
+[node name="Point2" type="Marker2D" parent="2DObjects/Rooms/TempleLeft/EnemySpawnPoints"]
+position = Vector2(480, 160)
+
+[node name="Point3" type="Marker2D" parent="2DObjects/Rooms/TempleLeft/EnemySpawnPoints"]
+position = Vector2(288, 352)
+
+[node name="GrabberSpawner" type="Node2D" parent="2DObjects/Rooms/TempleLeft" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("22_5cg1m")
+enemyScenes = Array[PackedScene]([ExtResource("30_grabber")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 4
+initialDelay = 3.0
+minInterval = 4.0
+maxInterval = 4.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_shadowWarning")
+
+[node name="ChargerSpawner" type="Node2D" parent="2DObjects/Rooms/TempleLeft" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("22_5cg1m")
+enemyScenes = Array[PackedScene]([ExtResource("31_charger")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 1
+initialDelay = 6.0
+minInterval = 12.0
+maxInterval = 12.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_spectreWarning")
+
+[node name="TempleMiddle" type="Node2D" parent="2DObjects/Rooms"]
+y_sort_enabled = true
+position = Vector2(2048, -2496)
+script = ExtResource("8_shnw1")
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/Rooms/TempleMiddle"]
+collision_layer = 0
+script = ExtResource("9_byy3r")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 448, 0, 448)
+
+[node name="EnemySpawnPoints" type="Node2D" parent="2DObjects/Rooms/TempleMiddle"]
+
+[node name="Point1" type="Marker2D" parent="2DObjects/Rooms/TempleMiddle/EnemySpawnPoints"]
+position = Vector2(160, 96)
+
+[node name="Point2" type="Marker2D" parent="2DObjects/Rooms/TempleMiddle/EnemySpawnPoints"]
+position = Vector2(544, 288)
+
+[node name="Point3" type="Marker2D" parent="2DObjects/Rooms/TempleMiddle/EnemySpawnPoints"]
+position = Vector2(96, 352)
+
+[node name="GrabberSpawner" type="Node2D" parent="2DObjects/Rooms/TempleMiddle" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("22_5cg1m")
+enemyScenes = Array[PackedScene]([ExtResource("30_grabber")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 4
+initialDelay = 3.0
+minInterval = 4.0
+maxInterval = 4.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_shadowWarning")
+
+[node name="ChargerSpawner" type="Node2D" parent="2DObjects/Rooms/TempleMiddle" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("22_5cg1m")
+enemyScenes = Array[PackedScene]([ExtResource("31_charger")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 1
+initialDelay = 6.0
+minInterval = 12.0
+maxInterval = 12.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_spectreWarning")
+
+[node name="TempleNorth" type="Node2D" parent="2DObjects/Rooms"]
+y_sort_enabled = true
+position = Vector2(2752, -3136)
+script = ExtResource("8_shnw1")
+
+[node name="PropertyDetectingPlayer" type="Area2D" parent="2DObjects/Rooms/TempleNorth"]
+collision_layer = 0
+script = ExtResource("9_byy3r")
+
+[node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer"]
+polygon = PackedVector2Array(0, 0, 512, 0, 512, 896, 0, 896)
+
+[node name="EnemySpawnPoints" type="Node2D" parent="2DObjects/Rooms/TempleNorth"]
+
+[node name="Point1" type="Marker2D" parent="2DObjects/Rooms/TempleNorth/EnemySpawnPoints"]
+position = Vector2(416, 160)
+
+[node name="Point2" type="Marker2D" parent="2DObjects/Rooms/TempleNorth/EnemySpawnPoints"]
+position = Vector2(96, 352)
+
+[node name="Point3" type="Marker2D" parent="2DObjects/Rooms/TempleNorth/EnemySpawnPoints"]
+position = Vector2(352, 544)
+
+[node name="Point4" type="Marker2D" parent="2DObjects/Rooms/TempleNorth/EnemySpawnPoints"]
+position = Vector2(224, 800)
+
+[node name="GrabberSpawner" type="Node2D" parent="2DObjects/Rooms/TempleNorth" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("22_5cg1m")
+enemyScenes = Array[PackedScene]([ExtResource("30_grabber")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3"), NodePath("../EnemySpawnPoints/Point4")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 8
+initialDelay = 3.0
+minInterval = 4.0
+maxInterval = 4.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_shadowWarning")
+
+[node name="ChargerSpawner" type="Node2D" parent="2DObjects/Rooms/TempleNorth" node_paths=PackedStringArray("spawnPoints")]
+script = ExtResource("22_5cg1m")
+enemyScenes = Array[PackedScene]([ExtResource("31_charger")])
+spawnPoints = [NodePath("../EnemySpawnPoints/Point1"), NodePath("../EnemySpawnPoints/Point2"), NodePath("../EnemySpawnPoints/Point3"), NodePath("../EnemySpawnPoints/Point4")]
+countOwnedEnemies = true
+pauseWhenRoomEmpty = true
+maxAlive = 2
+initialDelay = 6.0
+minInterval = 12.0
+maxInterval = 12.0
+intervalJitter = 0.0
+warningTexture = SubResource("AtlasTexture_spectreWarning")
+
 [node name="TempleWestDoor" parent="2DObjects" instance=ExtResource("14_6bk0b")]
 position = Vector2(2016, -2280)
 scale = Vector2(1, 1.5)
@@ -1189,6 +1352,12 @@ scale = Vector2(2, 1)
 position = Vector2(2848, -3040)
 dialogue = ExtResource("29_dialogue")
 players = [NodePath("../Players/Player"), NodePath("../Players/Player2")]
+
+[node name="TempleEncounters" type="Node" parent="2DObjects" node_paths=PackedStringArray("rooms", "navigation", "npc")]
+script = ExtResource("34_encounters")
+rooms = [NodePath("../Rooms/TempleLeft"), NodePath("../Rooms/TempleMiddle"), NodePath("../Rooms/TempleNorth")]
+navigation = NodePath("../../EnemyNavigation")
+npc = NodePath("../Bob")
 
 [node name="Projectiles" type="Node" parent="2DObjects" groups=["ProjectileNode"]]
 
@@ -1320,6 +1489,12 @@ grow_horizontal = 0
 playerIndex = 1
 metadata/_edit_use_anchors_ = true
 
+[connection signal="body_entered" from="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer" method="_on_body_exited"]
+[connection signal="body_entered" from="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" method="_on_body_entered"]
+[connection signal="body_exited" from="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" to="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer" method="_on_body_exited"]
 [connection signal="body_entered" from="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" to="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" method="_on_body_entered"]
 [connection signal="body_exited" from="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" to="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" method="_on_body_exited"]
 [connection signal="leverFlipped" from="2DObjects/Rooms/MainHallway/Lever" to="2DObjects/Rooms/MainHallway/DungeonExit" method="onTriggered"]
