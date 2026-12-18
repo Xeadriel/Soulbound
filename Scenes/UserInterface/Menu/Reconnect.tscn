@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UserInterface/Reconnect.gd" id="1"]
+
+[node name="Reconnect" type="CanvasLayer"]
+script = ExtResource("1")
+layer = 100
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 155.0
+offset_top = 92.0
+offset_right = 485.0
+offset_bottom = 268.0
+
+[node name="Actions" type="VBoxContainer" parent="Panel"]
+
+[node name="Title" type="Label" parent="Panel/Actions"]
+text = "Partner disconnected • Game paused"
+horizontal_alignment = 1
+
+[node name="Invite" type="Button" parent="Panel/Actions"]
+text = "Reinvite partner"
+
+[node name="Retry" type="Button" parent="Panel/Actions"]
+text = "Autosave failed • Retry"
+
+[node name="Exit" type="Button" parent="Panel/Actions"]
+text = "Exit to menu"

@@ -20,6 +20,7 @@ var _retry := 0
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
+	lost.connect(_lost)
 
 func attach(value: NetworkProvider) -> void:
 	if provider:
@@ -29,6 +30,11 @@ func attach(value: NetworkProvider) -> void:
 	provider = value
 	if not value.get_parent():
 		add_child(value)
+	value.ownerChanged.connect(func(id):
+		if provider == value:
+			_platformOwner = id
+			if recovery.active and id == selfId():
+				_replace.call_deferred())
 	value.invited.connect(func(id):
 		if provider == value:
 			join(id))
@@ -36,6 +42,10 @@ func attach(value: NetworkProvider) -> void:
 		if provider == value and _pending and (not _expected or _expected == id):
 			_pending = false
 			_id = id
+			_platformOwner = owner
+			if recovery.active:
+				recovery.confirmSuccessor(owner,recovery.epoch)
+				return
 			lobby.reset(owner,"")
 			changed.emit())
 	value.membersChanged.connect(func(ids):
@@ -96,6 +106,7 @@ func join(id: String) -> Error:
 	return result
 
 func leave() -> void:
+	recovery = HostRecovery.new()
 	_pending = false
 	_transfers.clear()
 	_id = ""
@@ -138,6 +149,9 @@ func _receive(sender: String, bytes: PackedByteArray) -> void:
 
 func _dispatch(user: String, kind: StringName, body: Dictionary) -> void:
 	if playing:
+		if recovery.active and kind == &"hello":
+			_rejoin(user)
+			return
 		if user in lobby.members:
 			if kind == &"chunk" and not isHost():
 				_chunk(body)
@@ -219,3 +233,52 @@ func _chunk(frame: Dictionary) -> void:
 	if buffer.push(lobby.revision,frame.id,frame.offset/900,ceili(frame.size/900.0),frame.bytes,frame.digest):
 		if buffer.complete.size() == frame.size:
 			blobReceived.emit(kind,buffer.complete)
+
+var recovery := HostRecovery.new()
+
+func _lost(user: String) -> void:
+	if not playing or not is_instance_valid(ReplicationManager.world):
+		return
+	if recovery.active:
+		recovery.admitted = false
+		provider.setJoinable(true)
+		return
+	recovery.reserve(selfId(),user,ReplicationManager.epoch())
+	recovery.lost(user)
+	ReplicationManager.live = false
+	ReplicationManager.world.add_child(load("res://Scenes/UserInterface/Menu/Reconnect.tscn").instantiate())
+	var migrating := not isHost()
+	lobby.members = [selfId(),user]
+	lobby.revision = recovery.epoch
+	GameSessionController.configure(selfId(),selfId(),lobby.owners,true)
+	if migrating:
+		ReplicationManager.promote()
+		recovery.save()
+		if _platformOwner == selfId():
+			_replace.call_deferred()
+	else:
+		recovery.confirmSuccessor(selfId(),recovery.epoch)
+		provider.setLobbyAccess(false)
+		provider.setJoinable(true)
+
+var _platformOwner := ""
+
+func _replace() -> void:
+	if not recovery.active or _pending or recovery.confirmed:
+		return
+	_id = ""
+	_expected = ""
+	_pending = true
+	if provider.recoverHost() != OK:
+		_pending = false
+		error.emit("Failed to recover Steam lobby")
+
+func _rejoin(user: String) -> void:
+	if not recovery.admit(user,lobby.revision):
+		return
+	provider.setJoinable(false)
+	lobby.confirmed = {}
+	for member in lobby.members:
+		lobby.confirmed[member] = true
+	send(&"state",lobby.capture())
+	ReplicationManager.beginRejoin()

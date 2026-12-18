@@ -65,6 +65,11 @@ func _verify() -> void:
 	if verifyRegistry(_remoteDigest) != OK:
 		_abort("World mismatch: %s vs %s" % [registry.registryDigest(),_remoteDigest])
 	elif GameSessionController.isWorldAuthority() and not _stateReady:
+		if NetworkSession.recovery.active:
+			sendSnapshot()
+			_stateReady = true
+			_ack()
+			return
 		_stateReady = NetworkSession.sendBlob(&"initial",var_to_bytes({"session":GlobalStates.session.captureShared(),"checkpoint":WorldStart.pending})) == OK
 		_ack()
 
@@ -78,6 +83,10 @@ func _blob(kind: StringName, bytes: PackedByteArray) -> void:
 				return
 			_repair = false
 		latest = full
+		if _deadline:
+			_stateReady = true
+			_navReady = false
+			world.get_node("EnemyNavigation").requestRebake()
 		return
 	if kind == &"initial" and not GameSessionController.isWorldAuthority() and _deadline:
 		var data = bytes_to_var(bytes)
@@ -126,6 +135,10 @@ func _message(sender: String, kind: StringName, data: Dictionary) -> void:
 				_release()
 
 func _release() -> void:
+	if NetworkSession.recovery.active:
+		NetworkSession.recovery.synchronized = true
+		if not NetworkSession.recovery.resume(_loadEpoch):
+			return
 	_deadline = 0
 	live = true
 	InputBuffer.resetInput()
@@ -134,6 +147,10 @@ func _release() -> void:
 func _abort(reason: String) -> void:
 	_deadline = 0
 	push_error(reason)
+	if NetworkSession.recovery.active:
+		NetworkSession.recovery.admitted = false
+		NetworkSession.provider.setJoinable(true)
+		return
 	PauseCoordinator.hold(&"loading",false)
 	GameSessionController.endSession()
 	NetworkSession.playing = false
@@ -266,3 +283,26 @@ func sendSnapshot() -> void:
 		return
 	latest = snapshot.capture(world)
 	NetworkSession.sendBlob(&"live",var_to_bytes(latest))
+
+func promote() -> void:
+	for id in registry.ids():
+		var node := registry.resolve(id)
+		if node is Enemy:
+			enemies.promote(node)
+		if node is EnemySpawner and latest.has("waves") and latest.waves.has(id):
+			node.restoreWave(latest.waves[id])
+		if node is Room and latest.has("rooms") and latest.rooms.has(id):
+			node.isAwake = latest.rooms[id][0]
+			node._bothPlayersWereIn = latest.rooms[id][1]
+	# Never reuse the previous host's runtime IDs.
+	var state := registry.capture()
+	for id in registry.ids()+state.retired.keys():
+		var author: int = (id >> 48)-1
+		if author in [0,1,2]:
+			state.counters[author] = maxi(state.counters[author],id & ((1<<48)-1))
+	registry.restore(state)
+
+func beginRejoin() -> void:
+	begin()
+	_navReady = true
+	NetworkSession.send(&"digest",{"value":registry.registryDigest()})
