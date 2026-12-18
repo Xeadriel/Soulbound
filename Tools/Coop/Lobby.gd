@@ -1,0 +1,20 @@
+extends Node
+
+func run() -> void:
+	var l = LobbyState.new()
+	l.reset("h","g")
+	assert(l.choose("h",1) and not l.choose("g",1))
+	assert(l.choose("g",0))
+	assert(l.ready("h",true) and l.ready("g",true) and l.canStart())
+	assert(not l.selectSave("g","other"))
+	assert(l.selectSave("h","slot1") and not l.canStart())
+	var old := FakeProvider.new()
+	var current := FakeProvider.new()
+	NetworkSession.attach(old)
+	NetworkSession.attach(current)
+	NetworkSession.localGame()
+	old.joined.emit("old","old")
+	old.failed.emit("late")
+	assert(NetworkSession.activeLobby() == "local")
+	NetworkSession.leave()
+	print("PASS Lobby")
