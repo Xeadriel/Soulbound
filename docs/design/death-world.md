@@ -26,7 +26,7 @@ The realm the players visit when they die. The existing death-god and escape-to-
 
 The NPC's identity, quest objectives, individual rewards, and completion/turn-in rules remain Open. Whether quest availability depends on death count or chalice-driven enemy progression is also Open.
 
-**Built first pass:** [DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn) has one stationary, collidable NPC beside its fixed exit, using a goblin frame only as temporary artwork. Either hunter can start a short placeholder conversation through Dialogue Manager 3.10.4. Both hunters wait and the initiating hunter controls the dialogue. The NPC node is named **Bob**; his displayed speaker name and lines are editable placeholders. This does not implement quests or decide his identity. See [NPC placement and controls](death-temple.md#npc-placement).
+**Built first pass:** [World.tscn](../../Scenes/World/Maps/World.tscn) has one stationary, collidable NPC beside its fixed exit, using a goblin frame only as temporary artwork. Either hunter can start a short placeholder conversation through Dialogue Manager 3.10.4. Both hunters wait and the initiating hunter controls the dialogue. The NPC node is named **Bob**; his displayed speaker name and lines are editable placeholders. This does not implement quests or decide his identity. See [NPC placement and controls](death-temple.md#npc-placement).
 
 ## Monsters
 
@@ -70,9 +70,9 @@ Both enemies use reusable `Enemy` scenes/state machines and SVG placeholder shee
 
 ## Timed temple encounters
 
-**Status:** Decided preview scope and starting tuning.
+**Status:** Decided for the three live rooms.
 
-The first three rooms of the authored temple repeatedly spawn grabbers every 4 seconds and chargers every 12 seconds, with separate caps of 8 and 3 alive per originating room. First warnings wait 3 and 6 seconds respectively; each warning lasts 0.75 seconds. Either hunter activates a room. Empty rooms pause production and warnings while existing monsters persist. Bob's dialogue and the overview pause temple combat, including grab damage. Preview reset removes encounters and re-arms the initial waits. These rules do not decide campaign visit persistence, chalice scaling or combat-clear requirements. See [settings and editable spawn positions](death-temple.md#first-three-room-encounters).
+The [three temple rooms](death-temple.md#first-three-room-encounters) each share spawn points between two independent spawners. The left and middle rooms each allow four grabbers and one charger. The north room allows eight grabbers and two chargers. Bob’s dialogue suspends combat in these rooms. Every death clears enemies and pending warnings.
 
 ## Built status
 
@@ -86,7 +86,7 @@ The first three rooms of the authored temple repeatedly spawn grabbers every 4 s
 - [Player.gd](../../Scripts/Players/Player.gd) emits `EventBus.playerDied` and handles shadow attachment, movement penalties and periodic damage.
 - [GameSession.gd](../../Scripts/Session/GameSession.gd) records completed boss kill/entrap outcomes in `chaliceChoices`. It does not yet track individual chalice uses, death-count spawn depth, enemy tiers or NPC quests.
 - The standalone first-visit environment, escape objective and both prototype enemies are implemented in [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn). It remains an earlier enemy test, separate from the temple map.
-- The [36-room temple](death-temple.md#built-temple-map) remains a separate architectural preview. The live world uses three rooms and shares its players, camera and navigation between the jungle and temple.
+- The [36-room layout](death-temple.md#built-temple-map) remains a design reference. The live world uses three rooms and shares its players, camera and navigation between the jungle and temple.
 - The sanctuary NPC uses [Npc.gd](../../Scripts/World/WorldObjects/Npc.gd), `PropertyInteractable` and `PropertyCollidable`. [NpcConversation.gd](../../Scripts/UserInterface/NpcConversation.gd) presents the separate dialogue file, and `StateConversation` holds the two explicitly assigned hunters. The current panel handles linear conversations; response-choice UI remains future work. Quest state still belongs to the game session when implemented.
 
 ## Open questions

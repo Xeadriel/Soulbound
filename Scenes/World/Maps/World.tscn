@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=4 uid="uid://cy4vn64vtg0f7"]
+[gd_scene load_steps=64 format=4 uid="uid://cy4vn64vtg0f7"]
 
 [ext_resource type="Texture2D" uid="uid://bao6e6slw0mpr" path="res://Assets/TileSet/wall_sheetx2.png" id="1_8i0o1"]
 [ext_resource type="PackedScene" uid="uid://vl0i6np4jxk2" path="res://Scenes/World/Lighting/LightingEnvironment.tscn" id="2_2ay2e"]
@@ -33,8 +33,10 @@
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/DashingSpectre.tscn" id="31_charger"]
 [ext_resource type="Texture2D" uid="uid://d4jfbe5we6qgd" path="res://Assets/DeathWorld/Shadow.svg" id="32_shadow"]
 [ext_resource type="Texture2D" uid="uid://d11xubvv8lq1r" path="res://Assets/DeathWorld/Spectre.svg" id="33_spectre"]
-[ext_resource type="Script" uid="uid://c87fuorvuaf77" path="res://Scripts/World/DeathTempleEncounters.gd" id="34_encounters"]
+[ext_resource type="Script" uid="uid://b84u6cxb0odog" path="res://Scripts/World/WorldObjects/Properties/PropertyRoomCombat.gd" id="34_roomCombat"]
 [ext_resource type="Script" uid="uid://b8f1obwwx63jj" path="res://Scripts/World/DeathTempleTravel.gd" id="35_travel"]
+[ext_resource type="Script" uid="uid://bvfawle5y7a41" path="res://Scripts/World/CombatSuspension.gd" id="36_combat"]
+[ext_resource type="Script" uid="uid://b2ayhnxu72jeb" path="res://Scripts/UserInterface/ScreenTransition.gd" id="37_transition"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_templeExit"]
 size = Vector2(112, 16)
@@ -1200,6 +1202,11 @@ polygon = PackedVector2Array(0, 0, 576, 0, 576, 448, 0, 448)
 [node name="PlayerSpawn" type="Marker2D" parent="2DObjects/Rooms/TempleLeft"]
 position = Vector2(224, 192)
 
+[node name="PropertyRoomCombat" type="Node" parent="2DObjects/Rooms/TempleLeft" node_paths=PackedStringArray("navigation", "combat")]
+script = ExtResource("34_roomCombat")
+navigation = NodePath("../../../../EnemyNavigation")
+combat = NodePath("../../../CombatSuspension")
+
 [node name="EnemySpawnPoints" type="Node2D" parent="2DObjects/Rooms/TempleLeft"]
 
 [node name="Point1" type="Marker2D" parent="2DObjects/Rooms/TempleLeft/EnemySpawnPoints"]
@@ -1248,6 +1255,11 @@ script = ExtResource("9_byy3r")
 [node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/Rooms/TempleMiddle/PropertyDetectingPlayer"]
 polygon = PackedVector2Array(0, 0, 640, 0, 640, 448, 0, 448)
 
+[node name="PropertyRoomCombat" type="Node" parent="2DObjects/Rooms/TempleMiddle" node_paths=PackedStringArray("navigation", "combat")]
+script = ExtResource("34_roomCombat")
+navigation = NodePath("../../../../EnemyNavigation")
+combat = NodePath("../../../CombatSuspension")
+
 [node name="EnemySpawnPoints" type="Node2D" parent="2DObjects/Rooms/TempleMiddle"]
 
 [node name="Point1" type="Marker2D" parent="2DObjects/Rooms/TempleMiddle/EnemySpawnPoints"]
@@ -1295,6 +1307,11 @@ script = ExtResource("9_byy3r")
 
 [node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/Rooms/TempleNorth/PropertyDetectingPlayer"]
 polygon = PackedVector2Array(0, 0, 512, 0, 512, 896, 0, 896)
+
+[node name="PropertyRoomCombat" type="Node" parent="2DObjects/Rooms/TempleNorth" node_paths=PackedStringArray("navigation", "combat")]
+script = ExtResource("34_roomCombat")
+navigation = NodePath("../../../../EnemyNavigation")
+combat = NodePath("../../../CombatSuspension")
 
 [node name="EnemySpawnPoints" type="Node2D" parent="2DObjects/Rooms/TempleNorth"]
 
@@ -1364,11 +1381,9 @@ position = Vector2(2848, -3040)
 dialogue = ExtResource("29_dialogue")
 players = [NodePath("../Players/Player"), NodePath("../Players/Player2")]
 
-[node name="TempleEncounters" type="Node" parent="2DObjects" node_paths=PackedStringArray("rooms", "navigation", "npc")]
-script = ExtResource("34_encounters")
-rooms = [NodePath("../Rooms/TempleLeft"), NodePath("../Rooms/TempleMiddle"), NodePath("../Rooms/TempleNorth")]
-navigation = NodePath("../../EnemyNavigation")
-npc = NodePath("../Bob")
+[node name="CombatSuspension" type="Node" parent="2DObjects" node_paths=PackedStringArray("conversation")]
+script = ExtResource("36_combat")
+conversation = NodePath("../Bob/Conversation")
 
 [node name="Projectiles" type="Node" parent="2DObjects" groups=["ProjectileNode"]]
 
@@ -1377,17 +1392,21 @@ navigation_polygon = SubResource("NavigationPolygon_enemynav")
 script = ExtResource("24_tvafl")
 tileMapLayer = NodePath("..")
 
-[node name="TempleTravel" type="CanvasLayer" parent="." node_paths=PackedStringArray("encounters", "camera", "spawn", "doors", "northDoor", "threshold")]
-layer = 100
+[node name="TempleTravel" type="Node" parent="." node_paths=PackedStringArray("combat", "transition", "camera", "spawn", "doors", "northDoor", "threshold")]
 script = ExtResource("35_travel")
-encounters = NodePath("../2DObjects/TempleEncounters")
+combat = NodePath("../2DObjects/CombatSuspension")
+transition = NodePath("../ScreenTransition")
 camera = NodePath("../2DObjects/AutoCamera")
 spawn = NodePath("../2DObjects/Rooms/TempleLeft/PlayerSpawn")
 doors = [NodePath("../2DObjects/TempleWestDoor"), NodePath("../2DObjects/TempleEastDoor"), NodePath("../2DObjects/TempleNorthDoor")]
 northDoor = NodePath("../2DObjects/TempleNorthDoor")
 threshold = NodePath("../2DObjects/TempleExit")
 
-[node name="White" type="ColorRect" parent="TempleTravel"]
+[node name="ScreenTransition" type="CanvasLayer" parent="."]
+layer = 100
+script = ExtResource("37_transition")
+
+[node name="White" type="ColorRect" parent="ScreenTransition"]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
@@ -1519,6 +1538,13 @@ grow_horizontal = 0
 playerIndex = 1
 metadata/_edit_use_anchors_ = true
 
+[connection signal="resetStarted" from="TempleTravel" to="2DObjects/Bob" method="endConversation"]
+[connection signal="resetStarted" from="TempleTravel" to="2DObjects/Rooms/TempleLeft/PropertyRoomCombat" method="beginReset"]
+[connection signal="resetFinished" from="TempleTravel" to="2DObjects/Rooms/TempleLeft/PropertyRoomCombat" method="endReset"]
+[connection signal="resetStarted" from="TempleTravel" to="2DObjects/Rooms/TempleMiddle/PropertyRoomCombat" method="beginReset"]
+[connection signal="resetFinished" from="TempleTravel" to="2DObjects/Rooms/TempleMiddle/PropertyRoomCombat" method="endReset"]
+[connection signal="resetStarted" from="TempleTravel" to="2DObjects/Rooms/TempleNorth/PropertyRoomCombat" method="beginReset"]
+[connection signal="resetFinished" from="TempleTravel" to="2DObjects/Rooms/TempleNorth/PropertyRoomCombat" method="endReset"]
 [connection signal="body_entered" from="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" to="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" method="_on_body_entered"]
 [connection signal="body_exited" from="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" to="2DObjects/Rooms/ChaliceAltarRoom/PropertyDetectingPlayer" method="_on_body_exited"]
 [connection signal="leverFlipped" from="2DObjects/Rooms/MainHallway/Lever" to="2DObjects/Rooms/MainHallway/DungeonExit" method="onTriggered"]

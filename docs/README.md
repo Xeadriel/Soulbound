@@ -26,7 +26,7 @@ Concept sketches are in [images/](images/).
 
 **Status:** Decided
 
-The jungle and three live temple rooms share the `TileMap` in [World.tscn](../Scenes/World/Maps/World.tscn). [Death and revival](design/death-world.md) move the existing hunters and their shared camera within that world. The separate temple scene remains an architectural preview.
+The jungle and the three temple rooms share the root `TileMap` in [World.tscn](../Scenes/World/Maps/World.tscn). [Death and revival](design/death-world.md) move the existing hunters and camera within that world. The standalone temple preview has been retired. Dynamic loading and unloading are future work.
 
 ## Sprite frame standard
 

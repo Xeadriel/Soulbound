@@ -92,17 +92,25 @@ The optional real-world quest per death-world visit remains the decided future d
 
 ## Built temple map
 
-**Status:** Built architectural preview; architectural composition and furnishing remain Draft for playtesting. The requested minimum five-times scale is retained by floor area.
+**Decided for the live world**
 
-Open [DraftJungleDungeon.tscn](../../Scenes/World/Maps/DraftJungleDungeon.tscn) and select its existing root **`TileMap`** node to edit either area. The jungle's 4,315 cells and the temple's 12,236 cells are painted in this single TileMapLayer, for 16,551 saved cells. There is no `DeathTemple/TileMap` node and no linked `DeathTemple.tscn` instance. Temple cells are offset by `(172, -61)` grid cells, corresponding to an origin of `(11008, -3904)` pixels. The original placement was shifted `(32, 17)` pixels to align with the shared 64 × 64 grid; supporting objects and the hunters placed inside the temple moved by the same amount.
+Edit the three rooms in [World.tscn](../../Scenes/World/Maps/World.tscn) under `2DObjects/Rooms`. Each uses the existing `Room`, `PropertyDetectingPlayer` and two `EnemySpawner` nodes. [PropertyRoomCombat](../../Scripts/World/WorldObjects/Properties/PropertyRoomCombat.gd) listens for navigation readiness and combat pauses and resets only the spawners in its own room.
 
-The `DeathTemple` branch now groups only supporting nodes: 36 named rooms and polygon detectors, doors, Bob, spawn markers, encounters and preview UI. Its `tileMapLayer` export points to the shared root `TileMap`; its encounter controller uses the world's existing `EnemyNavigation`. The `tileBounds` export keeps the optional overview focused on the temple portion of the shared grid. Geometry is not generated when the scene plays.
+[TempleTravel](../../Scripts/World/DeathTempleTravel.gd) moves both hunters and emits `resetStarted` and `resetFinished`. Connect each room’s `PropertyRoomCombat` to those signals. Assign both hunters to `TempleTravel.players` in the Inspector. [CombatSuspension](../../Scripts/World/CombatSuspension.gd) holds the participating actors and attacks during dialogue and travel. [ScreenTransition](../../Scripts/UserInterface/ScreenTransition.gd) draws the white fade.
 
-[DeathTemple.tscn](../../Scenes/World/Maps/DeathTemple.tscn) remains an authoring/reference scene. The combined world does not load it, and editing that source does not update the live tiles. Paint live geometry in the root `TileMap`; edit supporting objects under `DeathTemple`. Relocating the temple requires moving its selected cells in the shared grid and moving its supporting objects by the same grid-aligned offset. Moving only the `DeathTemple` branch does not move the tiles. F6 on the separate source alone is safe but provides no playable actors.
+### Retired 36-room preview
 
-**World integration (Decided):** all game areas belong to one persistent world, with travel moving the existing hunters and camera rather than switching world scenes. The jungle and temple share two hunters in the `Players` group and one `AutoCamera`. After scene setup, the temple binds these hunters to Bob and the encounter controller; entering a temple room refreshes automatic binding for hunters added later. Optional `players` and `camera` exports allow explicit references. A world replacing actors can also call `bindHost()`. Loading the world does not make the temple replace `GlobalStates.session`, change inventory or dungeon progress, heal or teleport hunters, or take ownership of the shared projectile group. Dialogue holds the shared hunters and their attacks while keeping the rest of the world and camera active. Removing the temple branch releases its participants and restores any preview camera settings.
+The following measurements and verification notes document the earlier layout. The standalone scene, controller and builder have been removed.
 
-In the architectural preview, `startPreview(depth)` selects a marker from `SpawnPoints/Death01` through `Death12`, resets encounters, heals and teleports the hunters, and snaps the camera. The preview emits `exitReached` when both hunters arrive at the gate. In the live world, either hunter can cross the open north door to bring both back.
+The former combined map placed 12,236 temple cells beside 4,315 jungle cells on one 64 × 64 grid.
+
+The former preview grouped room detectors, doors, NPCs and spawn markers under a separate temple branch.
+
+The [room plan](../../Resources/World/DeathTemplePlan.json) remains available as a design reference.
+
+The live world retains shared navigation, camera, players and session state. The old overview and depth shortcuts were preview tools.
+
+The former preview required both hunters at the gate. In the live world either hunter can cross the open north door.
 
 | Measure | Jungle dungeon | Death temple |
 |---|---|---|
@@ -124,7 +132,17 @@ The preview contains **map geometry, spawn-depth previews, one stationary conver
 
 ## First three room encounters
 
-**Status:** Decided preview scope and starting tuning; campaign visit persistence remains Open.
+**Decided for the live world**
+
+| Room | Shared points | Grabber cap | Charger cap |
+|---|---:|---:|---:|
+| TempleLeft | 3 | 4 | 1 |
+| TempleMiddle | 3 | 4 | 1 |
+| TempleNorth | 4 | 8 | 2 |
+
+Timers start on entry after navigation is ready. Both spawners pause when the room empties. Travel resets enemies and warnings even if both hunters restart in the same room.
+
+### Historical preview tuning
 
 Rooms 1–3 each have two `EnemySpawner` nodes, sharing three editable `Marker2D` children under `EnemySpawnPoints`. They produce the existing `GraspingShadow` grabber and `DashingSpectre` charger, one monster per attempt. The escape route passes these rooms in order 3 → 2 → 1 → fixed exit. Rooms 4–36 have no spawners in this pass.
 
@@ -150,11 +168,11 @@ Talking to Bob or opening the overview pauses all temple players, enemies, proje
 
 Both spirits use the temple's baked navigation mesh. The charger checks its full body width against world objects while warning and moving, and never exceeds its warned endpoint if a door opens. The grabber rechecks line of sight before attaching, preventing grabs through a closed door. Their standalone combat prototype retains direct movement when no navigation mesh exists.
 
-## Authoring and verification
+## Historical authoring and verification
 
-The authoring utility [BuildDeathTemple.gd](../../Tools/BuildDeathTemple.gd) stamps the explicit room plan, navigation, shared spawn markers and six spawners, then saves them using Godot's editor scene packing. To deliberately rebuild the reference scene, run `<godot> --headless --editor --path . --script res://Tools/BuildDeathTemple.gd`. Rebuilding replaces manual edits to that reference scene and its TileSet; it does not refresh the live shared TileMap or supporting temple nodes. Ordinary play and editor inspection do not run it.
+The retired builder produced the standalone temple preview from the room plan. The checks below describe that earlier version.
 
-The utility also places Bob and [DeathTempleStranger.dialogue](../../Resources/Dialogue/DeathTempleStranger.dialogue), leaving shared actor binding to runtime. It does not generate players or a camera. Dialogue Manager 3.10.4 is enabled and pinned in `addons/dialogue_manager`. The lowercase addon directory matches the plugin's resource paths. Game dialogue code lives outside the vendor files. One local vendor fix shallow-copies line data before attaching the runtime resource reference, preventing a resource from retaining itself after a conversation. Preserve or reassess that patch on upgrades.
+Dialogue Manager 3.10.4 is enabled and pinned in `addons/dialogue_manager`. The lowercase addon directory matches the plugin's resource paths. Game dialogue code lives outside the vendor files. One local vendor fix shallow-copies line data before attaching the runtime resource reference, preventing a resource from retaining itself after a conversation. Preserve or reassess that patch on upgrades.
 
 Validation uses throwaway scenes: connected floors; actual room graph exactly linear; player-sized physics routes through non-rectangular rooms, fixtures, turns and opened passages; safe placement at every depth preview; normal-view restoration and the shared exit. The jungle scene is also smoke-tested for regressions.
 

@@ -1,10 +1,16 @@
-extends CanvasLayer
+extends Node
 ## Keeps one return location per hunter across retries in the same world.
+
+## Connected rooms reset independently of how many spawners they contain.
+signal resetStarted
+signal resetFinished
 
 ## Both hunters travel together regardless of which one dies.
 @export var players: Array[Player] = []
-## Only the three live temple rooms participate in this trip.
-@export var encounters: DeathTempleEncounters
+## Keep both hunters still until they arrive at their destination.
+@export var combat: CombatSuspension
+## Hide the camera jump when the hunters leave the temple.
+@export var transition: ScreenTransition
 ## The camera's border colliders must move with the hunters.
 @export var camera: AutoCamera
 ## Both hunters start on opposite sides of this marker.
@@ -13,18 +19,17 @@ extends CanvasLayer
 @export var doors: Array[Door]
 ## Crossing the threshold counts only after opening the north door.
 @export var northDoor: Door
+## Opening the door alone should not start the return trip.
 @export var threshold: Area2D
 
 var _returnPositions: Array[Vector2] = []
 var _travelling := false
 
-@onready var _white: ColorRect = $White
-
 func _ready() -> void:
 	if players.size() != 2 or not is_instance_valid(players[0]) or not is_instance_valid(players[1]) or players[0] == players[1]:
 		push_error("Assign Player and Player2 to TempleTravel's Players array in World.tscn.")
 		return
-	encounters.players.assign(players)
+	combat.players.assign(players)
 	EventBus.playerDied.connect(_onPlayerDied)
 	PhysicsLayers.detectPlayerPresence(threshold)
 	threshold.body_entered.connect(_onThresholdEntered)
@@ -39,8 +44,19 @@ func _onPlayerDied(_playerIndex: int) -> void:
 	# Finish damage signals and physics callbacks before healing or moving bodies.
 	_restartTemple.call_deferred()
 
+func _beginTravel() -> void:
+	combat.setPaused(&"travel", true)
+	resetStarted.emit()
+	for player in players:
+		player.releaseGrabs()
+		player.stateMachine.interrupt("StateIdle")
+		player.velocity = Vector2.ZERO
+		if player is Player2:
+			player.heavyAttackCharges.clear()
+	combat.clearAttacks()
+
 func _restartTemple() -> void:
-	encounters.beginReset()
+	_beginTravel()
 	for door in doors:
 		door.isOpen = false
 		door.setOpen(false)
@@ -58,17 +74,13 @@ func _onThresholdEntered(body: Node2D) -> void:
 		_returnHome.call_deferred()
 
 func _returnHome() -> void:
-	encounters.beginReset()
-	var fade := create_tween()
-	fade.tween_property(_white, "modulate:a", 1.0, 0.25)
-	await fade.finished
+	_beginTravel()
+	await transition.fadeToWhite()
 	for i in players.size():
 		_place(players[i], _returnPositions[i])
 	_returnPositions.clear()
 	camera.snapToPlayers()
-	fade = create_tween()
-	fade.tween_property(_white, "modulate:a", 0.0, 0.25)
-	await fade.finished
+	await transition.fadeFromWhite()
 	_finishTravel()
 
 func _place(player: Player, destination: Vector2) -> void:
@@ -79,4 +91,5 @@ func _place(player: Player, destination: Vector2) -> void:
 func _finishTravel() -> void:
 	InputBuffer.discardPresses()
 	_travelling = false
-	encounters.endReset()
+	combat.setPaused(&"travel", false)
+	resetFinished.emit()
