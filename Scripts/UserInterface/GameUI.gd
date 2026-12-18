@@ -24,6 +24,8 @@ func _pressed(field: StringName) -> bool:
 	return pressed
 
 func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	PauseCoordinator.changed.connect(_menuChanged)
 	for page in pages:
 		page.focus_mode = Control.FOCUS_ALL
 	resized.connect(layoutPages)
@@ -43,12 +45,10 @@ func openMenu() -> void:
 	pages[currentPageIndex].grab_focus()
 	visible = true
 	inventory.updateInventoryState()
-	get_tree().paused = true
 	updateMapState()
 
 func closeMenu() -> void:
 	visible = false
-	get_tree().paused = false
 
 ## Shows the seen rooms on the map and marks the current one.
 ## Map sprites are named like the rooms in the world.
@@ -74,18 +74,24 @@ func _mapSprite(roomName : String) -> AnimatedSprite2D:
 		push_warning("Room \"%s\" has no sprite on the menu map" % roomName)
 	return sprite
 
+func _menuChanged(open: bool, page: int) -> void:
+	if not open:
+		closeMenu()
+		return
+	if not visible:
+		openMenu()
+	if page == 1:
+		updateMapState()
+	if currentPageIndex != page:
+		showPage(page)
+
 func _process(_delta: float) -> void:
 	if _pressed(&"pause"):
-		if visible:
-			closeMenu()
-		else:
-			openMenu()
-	elif visible && _pressed(&"interact"):
-		if currentPageIndex < pages.size() - 1:
-			showPage(currentPageIndex + 1)
-	elif visible && _pressed(&"block"):
-		if currentPageIndex > 0:
-			showPage(currentPageIndex - 1)
+		PauseCoordinator.requestMenu(not visible,0,PauseCoordinator.revision)
+	elif visible and _pressed(&"interact"):
+		PauseCoordinator.requestMenu(true,currentPageIndex+1,PauseCoordinator.revision)
+	elif visible and _pressed(&"block"):
+		PauseCoordinator.requestMenu(true,currentPageIndex-1,PauseCoordinator.revision)
 
 ## Slides the menu to the page with the given index and focuses it.
 func showPage(index : int) -> void:

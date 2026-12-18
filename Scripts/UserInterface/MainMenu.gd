@@ -64,6 +64,6 @@ func refresh() -> void:
 
 func _start() -> void:
 	if WorldStart.begin(NetworkSession.lobby.owners,not NetworkSession.local,{}) != OK:
-		get_tree().paused = false
+		PauseCoordinator.hold(&"loading",false)
 		NetworkSession.leave()
 		_error("World could not be loaded.")

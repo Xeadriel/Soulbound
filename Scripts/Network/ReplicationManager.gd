@@ -102,12 +102,12 @@ func _release() -> void:
 	_deadline = 0
 	live = true
 	InputBuffer.resetInput()
-	get_tree().paused = false
+	PauseCoordinator.hold(&"loading",false)
 
 func _abort(reason: String) -> void:
 	_deadline = 0
 	push_error(reason)
-	get_tree().paused = false
+	PauseCoordinator.hold(&"loading",false)
 	GameSessionController.endSession()
 	NetworkSession.playing = false
 	NetworkSession.lobby.confirmed.clear()

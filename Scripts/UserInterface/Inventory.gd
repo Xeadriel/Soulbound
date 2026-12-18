@@ -17,7 +17,12 @@ const QUICK_SLOT_CHECK_ORDER : Array[GlobalConstants.QuickSlotIndices] = [
 	GlobalConstants.QuickSlotIndices.BOTTOM,
 ]
 
+func _remoteCursor(twin: int, index: int) -> void:
+	playerSelectedIndex[twin] = index
+	updateSelector()
+
 func _ready() -> void:
+	PauseCoordinator.moved.connect(_remoteCursor)
 	updateSelector()
 
 func _process(_delta: float) -> void:
@@ -55,7 +60,7 @@ func handleQuickSlotInput(playerIndex: int) -> bool:
 	if input == null:
 		return false
 	for slot in QUICK_SLOT_CHECK_ORDER:
-		if InputBuffer.isHeld(input.quickSlots[slot]):
+		if InputBuffer.consumePress(input.quickSlots[slot]):
 			toQuickSlot(playerSelectedIndex[playerIndex], slot, playerIndex)
 			return true
 	return false
@@ -63,7 +68,7 @@ func handleQuickSlotInput(playerIndex: int) -> bool:
 func toQuickSlot(itemIndex: int, quickslot: GlobalConstants.QuickSlotIndices, playerIndex: int):
 	var itemSlot: Item = getItemInSlot(gridContainer.get_child(itemIndex))
 	if itemSlot != null && itemSlot.visible:
-		GlobalStates.session.assignQuickSlot(playerIndex, quickslot, itemSlot.id)
+		ReplicationManager.transactions.request(playerIndex,0,&"equip",{"slot":quickslot,"item":itemSlot.id})
 	else:
 		print("itemSlot is empty: " + str(itemIndex))
 
@@ -75,6 +80,7 @@ func moveSelector(dx: int, dy: int, playerNumber: int) -> void:
 	row = clamp(row, 0, rows - 1)
 	col = clamp(col, 0, columns - 1)
 	playerSelectedIndex[playerNumber] = row * columns + col
+	PauseCoordinator.move(playerNumber, playerSelectedIndex[playerNumber])
 	updateSelector()
 
 func updateSelector():

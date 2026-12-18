@@ -26,6 +26,7 @@ GameSessionController="*res://Scripts/Session/GameSessionController.gd"
 NetworkSession="*res://Scripts/Network/NetworkSession.gd"
 WorldStart="*res://Scripts/Session/WorldStart.gd"
 ReplicationManager="*res://Scripts/Network/ReplicationManager.gd"
+PauseCoordinator="*res://Scripts/Session/PauseCoordinator.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 
 [display]

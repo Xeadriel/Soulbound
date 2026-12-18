@@ -12,5 +12,6 @@ func begin(owners: Array[String], online: bool, _initial: Dictionary) -> Error:
 	GlobalStates.startNewGame()
 	if online:
 		ReplicationManager.begin()
-	get_tree().paused = online
+	PauseCoordinator.reset()
+	PauseCoordinator.hold(&"loading",online)
 	return get_tree().change_scene_to_file("res://Scenes/World/Maps/World.tscn")
