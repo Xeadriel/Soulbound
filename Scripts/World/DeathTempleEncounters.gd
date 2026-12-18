@@ -15,7 +15,8 @@ var players: Array[Player] = []
 var navigationReady := false
 var _spawners: Array[EnemySpawner] = []
 var _pauseReasons: Dictionary[StringName, bool] = {}
-var _savedModes: Dictionary[Node, int] = {}
+# A reset can free enemies while the screen fades. Keep IDs valid for iteration.
+var _savedModes: Dictionary[int, int] = {}
 var _resetGeneration := 0
 
 func _ready() -> void:
@@ -64,15 +65,16 @@ func setPaused(reason: StringName, paused: bool) -> void:
 		_restoreModes()
 
 func _freeze(node: Node) -> void:
-	if not is_instance_valid(node) or node.is_queued_for_deletion() or _savedModes.has(node):
+	if not is_instance_valid(node) or node.is_queued_for_deletion() or _savedModes.has(node.get_instance_id()):
 		return
-	_savedModes[node] = node.process_mode
+	_savedModes[node.get_instance_id()] = node.process_mode
 	node.process_mode = Node.PROCESS_MODE_DISABLED
 
 func _restoreModes() -> void:
-	for node in _savedModes:
+	for id in _savedModes:
+		var node := instance_from_id(id) as Node
 		if is_instance_valid(node) and not node.is_queued_for_deletion():
-			node.process_mode = _savedModes[node]
+			node.process_mode = _savedModes[id]
 	_savedModes.clear()
 
 func _onEnemySpawned(enemy: Enemy) -> void:
@@ -101,6 +103,9 @@ func beginReset() -> void:
 				player.heavyAttackCharges.clear()
 	for effect in _playerEffects():
 		effect.queue_free()
+	# The live world shares its projectile container with unrelated encounters.
+	if not is_instance_valid(projectilesRoot):
+		return
 	for effect in projectilesRoot.find_children("*", "", true, false):
 		if effect is Projectile or effect is WhipAttack:
 			effect.queue_free()

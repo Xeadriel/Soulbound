@@ -1,4 +1,4 @@
-[gd_scene load_steps=60 format=4 uid="uid://cy4vn64vtg0f7"]
+[gd_scene load_steps=62 format=4 uid="uid://cy4vn64vtg0f7"]
 
 [ext_resource type="Texture2D" uid="uid://bao6e6slw0mpr" path="res://Assets/TileSet/wall_sheetx2.png" id="1_8i0o1"]
 [ext_resource type="PackedScene" uid="uid://vl0i6np4jxk2" path="res://Scenes/World/Lighting/LightingEnvironment.tscn" id="2_2ay2e"]
@@ -34,6 +34,10 @@
 [ext_resource type="Texture2D" uid="uid://d4jfbe5we6qgd" path="res://Assets/DeathWorld/Shadow.svg" id="32_shadow"]
 [ext_resource type="Texture2D" uid="uid://d11xubvv8lq1r" path="res://Assets/DeathWorld/Spectre.svg" id="33_spectre"]
 [ext_resource type="Script" uid="uid://c87fuorvuaf77" path="res://Scripts/World/DeathTempleEncounters.gd" id="34_encounters"]
+[ext_resource type="Script" uid="uid://b8f1obwwx63jj" path="res://Scripts/World/DeathTempleTravel.gd" id="35_travel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_templeExit"]
+size = Vector2(112, 16)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cs1ky"]
 texture = ExtResource("1_8i0o1")
@@ -1193,6 +1197,9 @@ script = ExtResource("9_byy3r")
 [node name="RoomFootprint" type="CollisionPolygon2D" parent="2DObjects/Rooms/TempleLeft/PropertyDetectingPlayer"]
 polygon = PackedVector2Array(0, 0, 576, 0, 576, 448, 0, 448)
 
+[node name="PlayerSpawn" type="Marker2D" parent="2DObjects/Rooms/TempleLeft"]
+position = Vector2(224, 192)
+
 [node name="EnemySpawnPoints" type="Node2D" parent="2DObjects/Rooms/TempleLeft"]
 
 [node name="Point1" type="Marker2D" parent="2DObjects/Rooms/TempleLeft/EnemySpawnPoints"]
@@ -1345,6 +1352,13 @@ isHorizontal = false
 position = Vector2(3008, -3152)
 scale = Vector2(2, 1)
 
+[node name="TempleExit" type="Area2D" parent="2DObjects"]
+position = Vector2(3008, -3184)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="2DObjects/TempleExit"]
+shape = SubResource("RectangleShape2D_templeExit")
+
 [node name="Bob" parent="2DObjects" node_paths=PackedStringArray("players") instance=ExtResource("28_npc")]
 position = Vector2(2848, -3040)
 dialogue = ExtResource("29_dialogue")
@@ -1362,6 +1376,25 @@ npc = NodePath("../Bob")
 navigation_polygon = SubResource("NavigationPolygon_enemynav")
 script = ExtResource("24_tvafl")
 tileMapLayer = NodePath("..")
+
+[node name="TempleTravel" type="CanvasLayer" parent="." node_paths=PackedStringArray("encounters", "camera", "spawn", "doors", "northDoor", "threshold")]
+layer = 100
+script = ExtResource("35_travel")
+encounters = NodePath("../2DObjects/TempleEncounters")
+camera = NodePath("../2DObjects/AutoCamera")
+spawn = NodePath("../2DObjects/Rooms/TempleLeft/PlayerSpawn")
+doors = [NodePath("../2DObjects/TempleWestDoor"), NodePath("../2DObjects/TempleEastDoor"), NodePath("../2DObjects/TempleNorthDoor")]
+northDoor = NodePath("../2DObjects/TempleNorthDoor")
+threshold = NodePath("../2DObjects/TempleExit")
+
+[node name="White" type="ColorRect" parent="TempleTravel"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="HUD" type="CanvasLayer" parent="."]
 

@@ -15,7 +15,7 @@
 - **Chalice use changes enemies only:** using the chalice in the real world makes death-world enemies more powerful and introduces new, harder enemy types. It does not unlock rooms, expand the temple or change its architecture.
 - Death count increases spawn depth and return-route length; it does not independently increase enemy power. Chalice progression changes enemy strength and roster, not spawn depth.
 - This replaces both the open-wasteland concept and the later chalice-gated branching temple. No shortcut may bypass earlier rooms required by the deeper escape journey.
-- The existing optional NPC quests and rewards remain as described in [death-world.md](death-world.md). The full quest system and exact death/return rules remain unimplemented.
+- The [live three-room temple](death-world.md#built-status) supports death and return. The optional NPC quests and rewards remain future work.
 - The sketch establishes the route design. The [built temple map](#built-temple-map) now implements a walkable architectural preview; campaign death integration and encounters remain separate work.
 
 ## Repeated escape route
@@ -102,7 +102,7 @@ The `DeathTemple` branch now groups only supporting nodes: 36 named rooms and po
 
 **World integration (Decided):** all game areas belong to one persistent world, with travel moving the existing hunters and camera rather than switching world scenes. The jungle and temple share two hunters in the `Players` group and one `AutoCamera`. After scene setup, the temple binds these hunters to Bob and the encounter controller; entering a temple room refreshes automatic binding for hunters added later. Optional `players` and `camera` exports allow explicit references. A world replacing actors can also call `bindHost()`. Loading the world does not make the temple replace `GlobalStates.session`, change inventory or dungeon progress, heal or teleport hunters, or take ownership of the shared projectile group. Dialogue holds the shared hunters and their attacks while keeping the rest of the world and camera active. Removing the temple branch releases its participants and restores any preview camera settings.
 
-The host chooses when and where to enter the temple. The existing `SpawnPoints/Death01` through `Death12` markers provide instance-relative destinations; `startPreview(depth)` explicitly resets temple encounters, heals and teleports the shared hunters, and snaps the shared camera. `exitReached` emits once per joint arrival at the fixed return gate and re-arms when both hunters leave its detector. The host can connect that signal to its return flow. Campaign death counting, revival and travel are still separate, unimplemented work.
+In the architectural preview, `startPreview(depth)` selects a marker from `SpawnPoints/Death01` through `Death12`, resets encounters, heals and teleports the hunters, and snaps the camera. The preview emits `exitReached` when both hunters arrive at the gate. In the live world, either hunter can cross the open north door to bring both back.
 
 | Measure | Jungle dungeon | Death temple |
 |---|---|---|
@@ -120,7 +120,7 @@ Six spatial sections form one chain: Last Light, Veil Procession, Hall of Veils,
 
 There are **12 authoring previews**. The builder places them using three rooms per increment: first in room 3, fifth in room 15 and deepest in room 36. Manual edits to the saved scene moved `Death01` near the sanctuary NPC for dialogue testing and also repositioned `Death12`. Each preview follows the route toward room 1's fixed gate. These markers are layout-review aids, not a campaign death counter, decided room increment or campaign cap. Previewing preserves the host's existing session and inventory.
 
-The scene now contains **map geometry, spawn-depth previews, one stationary conversation NPC and timed encounters in the first three rooms**. Later-room populations, chalice tiers, NPC quests and real-world death/revival transitions remain unimplemented. Doors are not chalice locks or encounter-clear gates.
+The preview contains **map geometry, spawn-depth previews, one stationary conversation NPC and timed encounters in the first three rooms**. Later-room populations, chalice tiers and NPC quests remain unimplemented. Doors require neither chalice use nor clearing encounters.
 
 ## First three room encounters
 

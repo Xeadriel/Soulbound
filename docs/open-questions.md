@@ -21,14 +21,14 @@ Undecided things from all docs, in one place. When one gets decided, update the 
 
 - Player 2's projectiles vs. player 1: no collision, collision without damage, or collision with damage? Needs playtesting. ([players.md](design/players.md#friendly-fire))
 - Blocking is held in the game, but the design says "block only via timing". Keep the held block, or add the timed / quick-time block idea? ([players.md](design/players.md#combat-mechanic-idea-timed-block))
-- Player death: remaining co-op travel, revival, death-world failure and scripted tutorial death rules. Deeper spawns on successive deaths, fighting through earlier rooms to one fixed exit, chalice-driven enemy scaling, optional quests and spirit-like monsters are Decided; see [death-world design](design/death-world.md).
+- How should the scripted tutorial death work? See [death-world design](design/death-world.md).
 
 ## Death world
 
 - How many rooms or groups does each death add to the return route? What is the maximum supported depth, and what happens after it? The linear route, deeper spawns and required traversal of all earlier rooms are Decided; the [layout sketch](design/death-temple.md) has Draft architecture.
 - Which co-op death events advance depth, including simultaneous deaths and defeats inside the death world?
 - Which enemy attributes scale with chalice use, and which harder types appear at each tier? How do multiple uses within one boss encounter count?
-- How do enemies and encounter states reset between campaign visits, and which individual rooms require combat completion before proceeding? The [first three preview rooms](design/death-temple.md#first-three-room-encounters) now have Decided timer, cap, pause and preview-reset rules, without combat-clear locks.
+- Which later rooms require combat completion before proceeding? The three live rooms reset on each death and have no combat-clear locks.
 - Who is the quest NPC, and what quests and optional rewards does he offer?
 - What happens on a later visit if the previous quest is unfinished, and how are quests completed and rewards claimed?
 - Do death count or chalice-driven enemy tiers affect which quests are available?

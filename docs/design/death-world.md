@@ -76,12 +76,17 @@ The first three rooms of the authored temple repeatedly spawn grabbers every 4 s
 
 ## Built status
 
-**Built:** Separate standalone combat and architectural previews; the campaign loop is not implemented. Supporting code is noted below.
+**Decided and built in [World.tscn](../../Scenes/World/Maps/World.tscn)**
 
-- [Player.gd](../../Scripts/Players/Player.gd) implements shadow attachment slots, movement scaling and periodic grab damage. It emits `EventBus.playerDied`, but there is no listener implementing dungeon-to-death-world travel or revival.
+- When either hunter dies, both regain full health and appear beside `PlayerSpawn` in the leftmost room. Every attempt clears the temple enemies and spawn warnings, restarts the spawners and closes all three doors.
+- [DeathTempleTravel.gd](../../Scripts/World/DeathTempleTravel.gd) saves both hunters’ positions on the first death. Simultaneous deaths start one trip. Further deaths inside the temple restart the same route without replacing the saved positions.
+- Either hunter can open the north door and walk through it to return both hunters. The screen fades to white, the camera and hunters move back to the saved positions, and the screen clears. Both hunters return at full health.
+- The three-room route uses a fixed start for every attempt. The longer progression described above remains future work.
+
+- [Player.gd](../../Scripts/Players/Player.gd) emits `EventBus.playerDied` and handles shadow attachment, movement penalties and periodic damage.
 - [GameSession.gd](../../Scripts/Session/GameSession.gd) records completed boss kill/entrap outcomes in `chaliceChoices`. It does not yet track individual chalice uses, death-count spawn depth, enemy tiers or NPC quests.
 - The standalone first-visit environment, escape objective and both prototype enemies are implemented in [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn). It remains an earlier enemy test, separate from the temple map.
-- The [authored 36-room temple map](death-temple.md#built-temple-map) is painted in the same existing `TileMap` node as the jungle in [DraftJungleDungeon.tscn](../../Scenes/World/Maps/DraftJungleDungeon.tscn), with supporting nodes for functional doors, one exit, explicit spawn-depth previews and timed encounters in rooms 1–3. The temple and jungle occupy one persistent world and share navigation, two players, one camera and the existing session; area travel uses in-world repositioning instead of scene replacement. It exceeds the requested five-times jungle floor-area scale; the repeated 90-room layout has been replaced. Later-room encounters, campaign death progression, NPC quests, chalice enemy tiers and automatic death/return travel remain unimplemented.
+- The [36-room temple](death-temple.md#built-temple-map) remains a separate architectural preview. The live world uses three rooms and shares its players, camera and navigation between the jungle and temple.
 - The sanctuary NPC uses [Npc.gd](../../Scripts/World/WorldObjects/Npc.gd), `PropertyInteractable` and `PropertyCollidable`. [NpcConversation.gd](../../Scripts/UserInterface/NpcConversation.gd) presents the separate dialogue file, and `StateConversation` holds the two explicitly assigned hunters. The current panel handles linear conversations; response-choice UI remains future work. Quest state still belongs to the game session when implemented.
 
 ## Open questions
@@ -90,10 +95,10 @@ The first three rooms of the authored temple repeatedly spawn grabbers every 4 s
 
 - How many rooms or room groups does each death add before the earlier escape route? What is the maximum supported depth, and what happens after reaching it?
 - Which co-op death events advance the shared depth counter? Do defeats inside the death world count, and how are simultaneous player deaths handled?
-- How do enemies and encounter states reset between campaign visits, and which individual rooms require combat completion before proceeding? The first three preview rooms' timer, cap, pause and reset rules are Decided above; they add no combat-clear locks.
+- Which later rooms require combat completion before proceeding? The three live rooms have no combat-clear locks.
 - Which enemy attributes scale with chalice use, and which harder types appear at each tier? How do multiple chalice uses within one boss encounter count?
 - Who is the NPC, and what quests and optional rewards does he offer?
 - What happens on a later visit if the previous quest is unfinished, and how are quests completed and rewards claimed?
 - Do death count or chalice-driven enemy tiers affect which quests are available?
 - Which further monsters and encounters inhabit later stages, and how should the first prototype's Draft tuning change after playtesting?
-- What are the remaining co-op travel, revival and death-world failure rules? Deeper spawns, fighting back through all earlier rooms and one fixed exit are Decided. The scripted tutorial death also remains Open.
+- How should the scripted tutorial death work?
