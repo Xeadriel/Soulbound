@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UserInterface/NetworkDiagnostics.gd" id="1"]
+
+[node name="NetworkDiagnostics" type="CanvasLayer"]
+script = ExtResource("1")
+[node name="Stats" type="Label" parent="."]
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_constants/outline_size = 4

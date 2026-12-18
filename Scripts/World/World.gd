@@ -4,6 +4,8 @@ func _enter_tree() -> void:
 	WorldStart.ensureLocal()
 
 func _ready() -> void:
+	if OS.is_debug_build() and GameSessionController.isOnline():
+		add_child(load("res://Scenes/UserInterface/Menu/NetworkDiagnostics.tscn").instantiate())
 	if ReplicationManager.bindWorld(self) != OK:
 		push_error("World registration failed")
 		return

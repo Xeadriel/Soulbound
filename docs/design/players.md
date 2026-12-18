@@ -4,7 +4,7 @@
 
 **Status:** Decided
 
-- Two players (local co-op). See [story.md](../story.md#the-player-characters) for who they are.
+- Two players in local or online co-op. Online both machines use Player 1 controls regardless of twin. Local controls follow the selecting participant. See [story.md](../story.md#the-player-characters) for who they are.
 - Sword and shield.
 - Block only via timing.
 - Move in 8 directions, attack in 8 directions.

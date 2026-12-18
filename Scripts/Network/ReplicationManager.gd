@@ -188,6 +188,7 @@ func publish(kind: StringName, id: int, data: Dictionary, reliable: bool = true)
 	NetworkSession.send(&"frame",{"epoch":_loadEpoch,"seq":seq,"kind":kind,"id":id,"data":data,"reliable":reliable},reliable)
 
 func requestRepair() -> void:
+	NetworkSession.repairs += 1
 	_repair = true
 	NetworkSession.send(&"repair",{})
 

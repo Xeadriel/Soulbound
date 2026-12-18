@@ -96,7 +96,8 @@ func host() -> Error:
 func join(id: String) -> Error:
 	if playing or _pending or (_id and lobby.members[1]):
 		return ERR_BUSY
-	leave()
+	if _id:
+		leave()
 	_expected = id
 	_pending = true
 	var result := provider.joinLobby(id)
@@ -120,6 +121,7 @@ func leave() -> void:
 	changed.emit()
 
 func _process(_delta: float) -> void:
+	_measure()
 	if _id and not playing and not isHost() and not lobby.members[1] and Time.get_ticks_msec() >= _retry:
 		_retry = Time.get_ticks_msec()+500
 		send(&"hello",{})
@@ -128,6 +130,8 @@ func send(kind: StringName, body: Dictionary, reliable := true) -> Error:
 	if local or not _id:
 		return ERR_UNCONFIGURED
 	var data := var_to_bytes([VERSION,_id,kind,body])
+	_bytes += data.size()
+	_packets += 1
 	return provider.sendReliable(data) if reliable else provider.sendUnreliable(data)
 
 func submit(kind: StringName, body: Dictionary) -> void:
@@ -139,6 +143,8 @@ func submit(kind: StringName, body: Dictionary) -> void:
 func _receive(sender: String, bytes: PackedByteArray) -> void:
 	if not _id or sender not in _members or bytes.size() > 65536:
 		return
+	_bytes += bytes.size()
+	_packets += 1
 	var packet = bytes_to_var(bytes)
 	if not packet is Array or packet.size()!=4 or packet[1]!=_id or not packet[2] is StringName or not packet[3] is Dictionary:
 		return
@@ -153,7 +159,11 @@ func _dispatch(user: String, kind: StringName, body: Dictionary) -> void:
 			_rejoin(user)
 			return
 		if user in lobby.members:
-			if kind == &"chunk" and not isHost():
+			if kind == &"ping":
+				send(&"pong",body,false)
+			elif kind == &"pong" and body.get("at") is int:
+				_rtt = Time.get_ticks_msec()-body.at
+			elif kind == &"chunk" and not isHost():
 				_chunk(body)
 			else:
 				message.emit(user,kind,body)
@@ -282,3 +292,24 @@ func _rejoin(user: String) -> void:
 		lobby.confirmed[member] = true
 	send(&"state",lobby.capture())
 	ReplicationManager.beginRejoin()
+
+var _last := 0
+var _bytes := 0
+var _packets := 0
+var _rate := [0,0]
+var _rtt := 0
+var repairs := 0
+
+func metrics() -> Dictionary:
+	return {"bytes":_rate[0],"packets":_rate[1],"rtt":_rtt,"repairs":repairs,
+		"role":"Host" if isHost() else "Guest","epoch":ReplicationManager.epoch(),
+		"entities":ReplicationManager.registry.ids().size()}
+
+func _measure() -> void:
+	var now := Time.get_ticks_msec()
+	if playing and not local and now-_last >= 1000:
+		_rate = [_bytes*1000/(now-_last),_packets*1000/(now-_last)]
+		_bytes = 0
+		_packets = 0
+		_last = now
+		send(&"ping",{"at":now},false)

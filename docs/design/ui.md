@@ -16,7 +16,7 @@
 **Status:** Built
 
 - Pause opens and closes it. Interact goes to the next page and block to the previous one.
-- Pages: inventory, map, and a third page (`UI3`, empty so far).
+- Pages: inventory, map, and a third page for local save slots.
 
 ## Inventory and quick slots
 

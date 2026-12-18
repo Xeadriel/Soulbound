@@ -53,5 +53,3 @@ See [death-world design](design/death-world.md#open-questions). Chalice use affe
 
 - Where is the outside destination placed in the persistent world, and where should the hunters arrive when crossing the dungeon exit? Area travel stays in one world instead of loading another scene (Decided). The boss-room connection and boss-defeat exit unlock are also Decided.
 - Contents of the four small dormitory rooms and of `HiddenChest`.
-
-## UI

@@ -1,8 +1,10 @@
 # Soulbound — project docs
 
-Soulbound is a local two-player co-op, top-down action adventure in the style of the 2D Zelda games, made in Godot 4.4 (GDScript). Two hunters of the Hunter Order clear dungeons full of Severed, the monsters that the dead become in a world without a god of death.
+Soulbound is a two-player co-op, top-down action adventure in the style of the 2D Zelda games, made in Godot 4.4 (GDScript). Two hunters of the Hunter Order clear dungeons full of Severed, the monsters that the dead become in a world without a god of death.
 
 ## Contents
+
+See [co-op networking](architecture/networking.md) and [checkpoint saves](design/saving.md) for the online branch.
 
 | File | What's in it |
 |---|---|
@@ -26,7 +28,7 @@ Concept sketches are in [images/](images/).
 
 **Status:** Decided
 
-The game uses one persistent world map. Buildings, dungeons and other areas occupy different positions in that world; travelling between them moves the existing hunters and snaps their shared camera instead of replacing the world scene. Jungle and death-temple tiles are painted in the **same existing `TileMap` node** in [DraftJungleDungeon.tscn](../Scenes/World/Maps/DraftJungleDungeon.tscn), with one shared navigation region. The `DeathTemple` branch holds supporting rooms, doors, NPC, spawn markers and encounter logic; it has no separate tilemap and no runtime dependency on `DeathTemple.tscn`. Separate map scenes can remain authoring sources or isolated prototypes. Automatic death/revival travel and future area destinations remain separate work.
+The game uses one persistent world map. Buildings, dungeons and other areas occupy different positions in that world; travelling between them moves the existing hunters and snaps their shared camera instead of replacing the world scene. Jungle and death-temple tiles are painted in the **same existing `TileMap` node** in [World.tscn](../Scenes/World/Maps/World.tscn), with one shared navigation region. The `DeathTemple` branch holds supporting rooms, doors, NPC, spawn markers and encounter logic; it has no separate tilemap and no runtime dependency on `DeathTemple.tscn`. Separate map scenes can remain authoring sources or isolated prototypes. Automatic death/revival travel and future area destinations remain separate work.
 
 ## Sprite frame standard
 
