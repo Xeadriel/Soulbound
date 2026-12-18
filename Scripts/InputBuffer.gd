@@ -52,3 +52,9 @@ func isHeld(action: StringName) -> bool:
 func discardPresses() -> void:
 	for action in _pressedAt:
 		_pressedAt[action] = _NO_PRESS
+
+## A new seat must not inherit a held button.
+func resetInput() -> void:
+	discardPresses()
+	for action in _held:
+		_held[action] = false

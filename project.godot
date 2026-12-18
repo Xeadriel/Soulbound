@@ -22,6 +22,7 @@ InputBuffer="*res://Scripts/InputBuffer.gd"
 GlobalConstants="*res://Scripts/GlobalConstants.gd"
 EventBus="*res://Scripts/EventBus.gd"
 GlobalStates="*res://Scripts/GlobalStates.gd"
+GameSessionController="*res://Scripts/Session/GameSessionController.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 
 [display]
