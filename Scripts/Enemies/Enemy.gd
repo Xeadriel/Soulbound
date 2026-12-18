@@ -276,3 +276,6 @@ func hitSomething(body: Node2D) -> void:
 	if body is Player:
 		var player : Player = body
 		player.takeDamage(DAMAGE, self)
+
+func _enter_tree() -> void:
+	add_to_group(&"NetworkEntities")

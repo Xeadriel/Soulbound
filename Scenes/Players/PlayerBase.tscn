@@ -16,7 +16,7 @@
 radius = 22
 height = 54
 
-[node name="PlayerBase" type="CharacterBody2D" groups=["Players"]]
+[node name="PlayerBase" type="CharacterBody2D" groups=["NetworkEntities", "Players"]]
 y_sort_enabled = true
 collision_mask = 15
 motion_mode = 1

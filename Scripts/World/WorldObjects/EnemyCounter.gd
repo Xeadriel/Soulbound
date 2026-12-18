@@ -24,3 +24,6 @@ func _onTrackedEnemyDied() -> void:
 	if enemiesLeft <= 0 and not _cleared:
 		_cleared = true
 		enemiesCleared.emit()
+
+func _enter_tree() -> void:
+	add_to_group(&"NetworkEntities")

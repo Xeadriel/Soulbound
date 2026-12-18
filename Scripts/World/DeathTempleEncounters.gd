@@ -132,3 +132,6 @@ func endReset() -> void:
 
 func _exit_tree() -> void:
 	_restoreModes()
+
+func _enter_tree() -> void:
+	add_to_group(&"NetworkEntities")

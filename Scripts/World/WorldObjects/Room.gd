@@ -69,3 +69,6 @@ func _wake() -> void:
 	if not isAwake:
 		isAwake = true
 		awakened.emit()
+
+func _enter_tree() -> void:
+	add_to_group(&"NetworkEntities")

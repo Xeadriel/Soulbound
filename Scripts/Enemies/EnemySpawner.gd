@@ -257,3 +257,6 @@ func _materialize(pos: Vector2, scene: PackedScene) -> void:
 		_owned.append(enemy)
 	_room.add_child(enemy)
 	enemySpawned.emit(enemy)
+
+func _enter_tree() -> void:
+	add_to_group(&"NetworkEntities")

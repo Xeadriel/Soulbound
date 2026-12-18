@@ -191,3 +191,6 @@ func _cellOfBlock(block : Node2D) -> Vector2i:
 
 func _positionOf(cell : Vector2i) -> Vector2:
 	return _gridOrigin + Vector2(cell) * CELL_SIZE
+
+func _enter_tree() -> void:
+	add_to_group(&"NetworkEntities")

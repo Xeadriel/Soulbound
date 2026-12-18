@@ -14,3 +14,6 @@ func appear():
 	visible = true
 	# add some particles here
 	process_mode = Node.PROCESS_MODE_INHERIT
+
+func _enter_tree() -> void:
+	add_to_group(&"NetworkEntities")
