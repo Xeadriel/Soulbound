@@ -27,8 +27,9 @@ func _ready() -> void:
 				child.setSuspended(&"navigation", true)
 				child.enemySpawned.connect(_onEnemySpawned)
 	navigation.bake_finished.connect(_onNavigationBaked)
-	npc.conversation.conversationStarted.connect(_onConversationStarted)
-	npc.conversation.conversationFinished.connect(_onConversationFinished)
+	if is_instance_valid(npc):
+		npc.conversation.conversationStarted.connect(_onConversationStarted)
+		npc.conversation.conversationFinished.connect(_onConversationFinished)
 
 func _onNavigationBaked() -> void:
 	if navigationReady:
@@ -89,6 +90,8 @@ func _onConversationFinished() -> void:
 
 ## Cancel old warnings and attacks before the map teleports the hunters.
 func beginReset() -> void:
+	if is_instance_valid(npc):
+		npc.endConversation()
 	_resetGeneration += 1
 	setPaused(&"reset", true)
 	for spawner in _spawners:
