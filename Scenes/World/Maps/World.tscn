@@ -38,9 +38,6 @@
 [ext_resource type="Script" uid="uid://bvfawle5y7a41" path="res://Scripts/World/CombatSuspension.gd" id="36_combat"]
 [ext_resource type="Script" uid="uid://b2ayhnxu72jeb" path="res://Scripts/UserInterface/ScreenTransition.gd" id="37_transition"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_templeExit"]
-size = Vector2(112, 16)
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cs1ky"]
 texture = ExtResource("1_8i0o1")
 texture_region_size = Vector2i(64, 64)
@@ -208,6 +205,9 @@ region = Rect2(0, 0, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_spectreWarning"]
 atlas = ExtResource("33_spectre")
 region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_templeExit"]
+size = Vector2(112, 16)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_enemynav"]
 
