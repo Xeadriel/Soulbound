@@ -15,8 +15,13 @@ const CURRENT_ROOM_COLOR := Color(1, 1, 1)
 var currentPageIndex := 0
 var pageSlide : Tween
 
-var p1Input := PlayerInputProfile.forPlayer(0)
-var p2Input := PlayerInputProfile.forPlayer(1)
+func _pressed(field: StringName) -> bool:
+	var pressed := false
+	for twin in GameSession.PLAYER_COUNT:
+		var profile := GameSessionController.getLocalInputProfile(twin)
+		if profile and InputBuffer.consumePress(profile.get(field)):
+			pressed = true
+	return pressed
 
 func _ready() -> void:
 	for page in pages:
@@ -70,15 +75,15 @@ func _mapSprite(roomName : String) -> AnimatedSprite2D:
 	return sprite
 
 func _process(_delta: float) -> void:
-	if InputBuffer.consumePress(p1Input.pause):
+	if _pressed(&"pause"):
 		if visible:
 			closeMenu()
 		else:
 			openMenu()
-	elif visible && (InputBuffer.consumePress(p1Input.interact) || InputBuffer.consumePress(p2Input.interact)):
+	elif visible && _pressed(&"interact"):
 		if currentPageIndex < pages.size() - 1:
 			showPage(currentPageIndex + 1)
-	elif visible && (InputBuffer.consumePress(p1Input.block) || InputBuffer.consumePress(p2Input.block)):
+	elif visible && _pressed(&"block"):
 		if currentPageIndex > 0:
 			showPage(currentPageIndex - 1)
 

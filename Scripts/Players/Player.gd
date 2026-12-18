@@ -41,10 +41,15 @@ var grabMovementMultiplier: float:
 @onready var blockMarkerPivot : Node2D = $BlockMarkerPivot
 @onready var shieldMarkerPivot : Node2D = $ShieldMarkerPivot
 
+## Only the owner runs the input-driven state machine.
+func bindControls() -> void:
+	inputProfile = GameSessionController.getLocalInputProfile(playerIndex)
+	stateMachine.startOnReady = inputProfile != null
+
 func _ready() -> void:
 	# State physics must supply this tick's velocity before the body moves.
 	$StateMachine.process_physics_priority = process_physics_priority - 1
-	assert(inputProfile != null, "inputProfile should not be null")
+	bindControls()
 	set_collision_layer_value(PhysicsLayers.PLAYER_PRESENCE, true)
 	assert(whipAttackSpawner != null, "WhipAttackSpawner should not be null" )
 	hp = maxHp
@@ -55,6 +60,11 @@ func _ready() -> void:
 			partner = other
 
 func _physics_process(delta: float) -> void:
+	if inputProfile != null:
+		_moveLocal(delta)
+	_updateMarkers()
+
+func _moveLocal(delta: float) -> void:
 	_updateGrabDamage(delta)
 	var multiplier := grabMovementMultiplier
 	if multiplier == 1.0:
@@ -67,6 +77,8 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity / multiplier if multiplier > 0.0 else intendedVelocity
 	if not isConversing:
 		tryUseChalice()
+
+func _updateMarkers() -> void:
 	# markers follow facing, not the attack pivot, which keeps turning while blocking
 	blockMarkerPivot.visible = isBlocking
 	blockMarkerPivot.rotation = Facing.toAngle(facing)

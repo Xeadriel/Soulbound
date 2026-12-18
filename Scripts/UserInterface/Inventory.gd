@@ -7,8 +7,7 @@ var playerSelectedIndex = [0, 0]
 
 @onready var gridContainer = $MarginContainer/VBoxContainer/InventoryBox/ItemList2/GridContainer
 
-## Input profiles of both players, indexed by player index.
-var playerInputs : Array[PlayerInputProfile] = [PlayerInputProfile.forPlayer(0), PlayerInputProfile.forPlayer(1)]
+
 
 ## Quick slot buttons in the order they are checked.
 const QUICK_SLOT_CHECK_ORDER : Array[GlobalConstants.QuickSlotIndices] = [
@@ -24,16 +23,21 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if not has_focus():
 		return
+	readLocalInput()
+
+func readLocalInput() -> void:
 	# only one action per frame: first both players' cursor movement, then quick slot assignment
-	for playerIndex in playerInputs.size():
+	for playerIndex in GameSession.PLAYER_COUNT:
 		if handleCursorInput(playerIndex):
 			return
-	for playerIndex in playerInputs.size():
+	for playerIndex in GameSession.PLAYER_COUNT:
 		if handleQuickSlotInput(playerIndex):
 			return
 
 func handleCursorInput(playerIndex: int) -> bool:
-	var input := playerInputs[playerIndex]
+	var input := GameSessionController.getLocalInputProfile(playerIndex)
+	if input == null:
+		return false
 	if InputBuffer.consumePress(input.right):
 		moveSelector(1, 0, playerIndex)
 	elif InputBuffer.consumePress(input.left):
@@ -47,7 +51,9 @@ func handleCursorInput(playerIndex: int) -> bool:
 	return true
 
 func handleQuickSlotInput(playerIndex: int) -> bool:
-	var input := playerInputs[playerIndex]
+	var input := GameSessionController.getLocalInputProfile(playerIndex)
+	if input == null:
+		return false
 	for slot in QUICK_SLOT_CHECK_ORDER:
 		if InputBuffer.isHeld(input.quickSlots[slot]):
 			toQuickSlot(playerSelectedIndex[playerIndex], slot, playerIndex)

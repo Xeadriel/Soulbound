@@ -48,8 +48,7 @@ const TOGGLER_PLAYER_INDEX := 1
 
 var state := PuzzleState.INACTIVE
 
-var pusherInput := PlayerInputProfile.forPlayer(PUSHER_PLAYER_INDEX)
-var togglerInput := PlayerInputProfile.forPlayer(TOGGLER_PLAYER_INDEX)
+
 
 ## Local position of grid cell (0, 0), which is where the box starts.
 var _gridOrigin : Vector2
@@ -90,8 +89,10 @@ func deactivate() -> void:
 		state = PuzzleState.INACTIVE
 
 func _physics_process(delta: float) -> void:
+	var pusherInput := GameSessionController.getLocalInputProfile(PUSHER_PLAYER_INDEX)
+	var togglerInput := GameSessionController.getLocalInputProfile(TOGGLER_PLAYER_INDEX)
 	# input only while the puzzle is shown; the box keeps sliding either way
-	if visible and state == PuzzleState.ACTIVE:
+	if pusherInput and visible and state == PuzzleState.ACTIVE:
 		if InputBuffer.consumePress(pusherInput.up):
 			pushBox(Vector2i.UP)
 		elif InputBuffer.consumePress(pusherInput.down):
@@ -101,7 +102,7 @@ func _physics_process(delta: float) -> void:
 		elif InputBuffer.consumePress(pusherInput.right):
 			pushBox(Vector2i.RIGHT)
 
-	if visible and (state == PuzzleState.ACTIVE or state == PuzzleState.SLIDING):
+	if togglerInput and visible and (state == PuzzleState.ACTIVE or state == PuzzleState.SLIDING):
 		if InputBuffer.consumePress(togglerInput.hit):
 			toggleBlocks()
 
