@@ -20,6 +20,8 @@ func migrate(data: Dictionary) -> Dictionary:
 	var result := data.duplicate(true)
 	if result.get("schema") != 1 or result.get("content") != 1 or not result.get("objects") is Dictionary:
 		return {}
+	if result.get("shared") is Dictionary and result.shared.get("bosses") is Array:
+		result.shared.bosses = result.shared.bosses.map(func(key): return RENAMED_KEYS.get(key,key))
 	for old in RENAMED_KEYS:
 		if result.checkpoint == old:
 			result.checkpoint = RENAMED_KEYS[old]

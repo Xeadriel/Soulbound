@@ -82,6 +82,8 @@ func _menuChanged(open: bool, page: int) -> void:
 		openMenu()
 	if page == 1:
 		updateMapState()
+	if page == 2:
+		$UI3/MarginContainer/VBoxContainer/SaveSlots.openForPause()
 	if currentPageIndex != page:
 		showPage(page)
 

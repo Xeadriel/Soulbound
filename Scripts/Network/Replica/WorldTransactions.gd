@@ -20,7 +20,7 @@ func receive(twin: int, data: Dictionary) -> void:
 	if not GameSessionController.isWorldAuthority() or not data.get("object") is int or not data.get("args") is Dictionary:
 		return
 	var id: int = data.object
-	var allowed: bool = data.action in [&"toggle",&"talk"] or data.get("version") == _versions.get(id,0)
+	var allowed: bool = data.action in [&"toggle",&"talk",&"equip",&"drink"] or data.get("version") == _versions.get(id,0)
 	var result := allowed and commit(twin,id,data.action,data.args)
 	if data.action == &"drink":
 		ReplicationManager.publish(&"world",0,{"drink":twin,"granted":result})

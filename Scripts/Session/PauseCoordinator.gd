@@ -37,6 +37,8 @@ func requestMenu(open: bool, target: int, expected: int) -> bool:
 		var id := 1 if GameSessionController.isLocallyControlled(0) else 2
 		ReplicationManager.publish(&"pauseRequest",id,{"open":open,"page":target,"revision":expected})
 		return true
+	if open and GameSessionController.isOnline():
+		ReplicationManager.transactions.publishChanges()
 	revision += 1
 	page = target
 	hold(&"manual",open)

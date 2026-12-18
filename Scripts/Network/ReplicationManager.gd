@@ -42,6 +42,11 @@ func bindWorld(root: Node) -> Error:
 	registry = NetworkEntityRegistry.new()
 	if registry.indexWorld(root) != OK:
 		return ERR_INVALID_DATA
+	if WorldStart.pending:
+		if CheckpointState.new().restore(world,WorldStart.pending) != OK:
+			WorldStart.pending = {}
+			_abort.call_deferred("Incompatible checkpoint")
+			return ERR_INVALID_DATA
 	if not GameSessionController.isOnline():
 		live = true
 		return OK
@@ -58,15 +63,20 @@ func _verify() -> void:
 	if verifyRegistry(_remoteDigest) != OK:
 		_abort("World mismatch: %s vs %s" % [registry.registryDigest(),_remoteDigest])
 	elif GameSessionController.isWorldAuthority() and not _stateReady:
-		_stateReady = NetworkSession.sendBlob(&"initial",var_to_bytes(GlobalStates.session.captureShared())) == OK
+		_stateReady = NetworkSession.sendBlob(&"initial",var_to_bytes({"session":GlobalStates.session.captureShared(),"checkpoint":WorldStart.pending})) == OK
 		_ack()
 
 func _blob(kind: StringName, bytes: PackedByteArray) -> void:
 	if kind == &"initial" and not GameSessionController.isWorldAuthority() and _deadline:
 		var data = bytes_to_var(bytes)
-		if not data is Dictionary or GlobalStates.session.applyShared(data) != OK:
+		if not data is Dictionary or not data.get("session") is Dictionary or GlobalStates.session.applyShared(data.session) != OK:
 			_abort("Invalid initial state")
 			return
+		if data.get("checkpoint"):
+			_navReady = false
+			if CheckpointState.new().restore(world,data.checkpoint) != OK:
+				_abort("Checkpoint mismatch")
+				return
 		_stateReady = true
 		_ack()
 

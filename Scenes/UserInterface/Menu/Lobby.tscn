@@ -20,3 +20,14 @@ text = "Invite via Steam"
 
 [node name="Leave" type="Button" parent="."]
 text = "Leave"
+
+[node name="Choices" type="HBoxContainer" parent="."]
+
+[node name="New" type="Button" parent="Choices"]
+text = "New Game"
+
+[node name="Load" type="Button" parent="Choices"]
+text = "Load Game"
+
+[node name="Slots" type="PopupPanel" parent="."]
+size = Vector2i(530, 190)

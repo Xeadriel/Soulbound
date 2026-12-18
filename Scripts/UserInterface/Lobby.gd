@@ -17,6 +17,14 @@ func _ready() -> void:
 			button.text = ["Melee Twin","Mage Twin","Ready"][j]
 			button.pressed.connect(_choose.bind(i,j))
 			card.add_child(button)
+	$Choices.visible = NetworkSession.isHost()
+	$Choices/New.pressed.connect(_pickSlot.bind(""))
+	var panel = load("res://Scenes/UserInterface/Menu/SaveSlots.tscn").instantiate()
+	$Slots.add_child(panel)
+	panel.selected.connect(_pickSlot)
+	$Choices/Load.pressed.connect(func():
+		panel.openForLobby(NetworkSession.isHost())
+		$Slots.popup_centered())
 	$Access.toggled.connect(NetworkSession.setAccess)
 	$Leave.pressed.connect(NetworkSession.leave)
 	$Invite.pressed.connect(NetworkSession.provider.openInviteOverlay)
@@ -46,6 +54,8 @@ func _choose(index: int, choice: int) -> void:
 	NetworkSession.submit(&"choice",body)
 
 func _process(_delta: float) -> void:
+	if $Slots.visible:
+		return
 	for i in 2:
 		var seat := NetworkSession.lobby.members[i]
 		if not seat or (not NetworkSession.local and seat != NetworkSession.selfId()):
@@ -78,3 +88,16 @@ func render(state: LobbyState) -> void:
 			button.text = ("✓ " if user and state.owners[j] == user else "") + ["Melee Twin","Mage Twin"][j]
 		card.get_child(3).disabled = not mine or "" in state.owners
 		card.get_child(3).text = "Ready ✓" if state.confirmed.get(user,false) else "Ready"
+
+func _pickSlot(id: String) -> void:
+	if not NetworkSession.isHost():
+		return
+	if id and WorldStart.loadSlot(id) != OK:
+		$Title.text = "This save could not be loaded."
+		return
+	if not id:
+		WorldStart.pending.clear()
+	if NetworkSession.lobby.selectSave(NetworkSession.selfId(),id):
+		NetworkSession._sync()
+	$Title.text = WorldStart.pending.get("label","New Game")
+	$Slots.hide()
