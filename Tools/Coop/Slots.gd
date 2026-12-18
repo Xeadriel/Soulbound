@@ -15,6 +15,12 @@ func run() -> void:
 	assert(saves.readSlot("../other").is_empty())
 	assert(saves.writeSlot(a,d,true) == OK)
 	var broken := FileAccess.open(root.path_join("slot_" + a + ".json"),FileAccess.WRITE)
+	var malformed = saves.readSlot(b)
+	malformed.objects["chest"] = {}
+	broken.store_string(JSON.stringify(malformed))
+	broken.close()
+	assert(saves.readSlot(a).objects.is_empty() and saves.lastError != "")
+	broken = FileAccess.open(root.path_join("slot_" + a + ".json"),FileAccess.WRITE)
 	broken.store_string("{")
 	broken.close()
 	assert(saves.readSlot(a).checkpoint == d.checkpoint)

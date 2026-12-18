@@ -15,6 +15,15 @@ func reset(host: String, guest: String) -> void:
 	confirmed.clear()
 	revision += 1
 
+## Joining or leaving invalidates readiness without discarding the host's save.
+func replaceGuest(user: String) -> void:
+	for twin in 2:
+		if owners[twin] != members[0]:
+			owners[twin] = ""
+	members[1] = user
+	confirmed.clear()
+	revision += 1
+
 func choose(user: String, twin: int) -> bool:
 	if not user or user not in members or twin not in [0,1] or owners[twin] != "":
 		return false

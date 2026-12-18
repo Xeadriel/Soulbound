@@ -26,7 +26,7 @@ The host transmits live snapshots every two seconds and compares shared digests 
 
 Run the named cases and smoke commands in the [implementation plan](../superpowers/plans/2026-12-18-online-coop.md). The editor's command line may exit successfully after a script error. Require the exact PASS line and inspect script errors. The Slots case uses disposable storage and needs filesystem rename permission.
 
-The deterministic transport case covers 48 combinations of simulated RTT (0, 50, 100, 150, 250 ms), loss (0, 1, 3, 5 percent) and jitter (0, 20 ms). It checks 30 ordered events interspersed with 900 disposable packets per combination. Two paired sessions exercise lobby handshake, selection and readiness. This measures the test transport only.
+The deterministic transport case covers 40 combinations of simulated RTT (0, 50, 100, 150, 250 ms), loss (0, 1, 3, 5 percent) and jitter (0, 20 ms). It checks 30 ordered events interspersed with 900 disposable packets per combination. Both sides request the same chest while the simulated guest also requests pause and resume. Each run checks one key reward, ordered menu changes and a matching digest of the final shared state copied to the guest. Two paired sessions exercise lobby handshake, selection and readiness. A simulated guest also acknowledges World loading and checks that the host sends movement only for the selected mage. This measures the test transport only.
 
 **Open integration checks** require two Steam accounts. Use Tools/Coop/SteamProbe.tscn and the plan's acceptance matrix to check invitations, peer delivery, real traffic, both role permutations, live combat, interruption and recovery. No real Steam bandwidth, latency or migration result is recorded yet.
 

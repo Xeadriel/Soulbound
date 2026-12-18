@@ -11,4 +11,8 @@ func run() -> void:
 	menu.get_node("%LocalGame").pressed.emit()
 	assert(NetworkSession.local)
 	assert(NetworkSession.lobby.members == ["A","B"])
+	var lobby = menu._lobby
+	lobby.get_node("Leave").pressed.emit()
+	assert(menu._lobby == null)
+	lobby._process(0.0)
 	print("PASS Menu")

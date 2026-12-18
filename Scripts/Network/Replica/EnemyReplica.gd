@@ -112,6 +112,10 @@ func tick(world: Node, due: bool) -> void:
 			var spawn := capture(enemy)
 			spawn.type = enemy.scene_file_path.get_file().get_basename()
 			spawn.parent = registry.idFor(enemy.get_parent())
+			var source := enemy.get_meta(&"spawnSource",null) as EnemySpawner
+			if is_instance_valid(source):
+				spawn.spawner = registry.idFor(source)
+				spawn.wave = source.captureWave()
 			ReplicationManager.publish(&"spawnEnemy",id,spawn)
 		var signature := [enemy.hp,enemy.stateMachine.currentState.name,enemy._isAwake,enemy.animatedSprite.animation]
 		alive[id] = signature

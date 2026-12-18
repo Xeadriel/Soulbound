@@ -56,7 +56,7 @@ func attach(value: NetworkProvider) -> void:
 			if playing:
 				lost.emit(id)
 			elif isHost():
-				lobby.reset(selfId(),"")
+				lobby.replaceGuest("")
 				changed.emit()
 			else:
 				leave())
@@ -87,6 +87,7 @@ func localGame() -> void:
 func host() -> Error:
 	if playing or _pending or _id:
 		return ERR_BUSY
+	_expected = ""
 	_pending = true
 	var result := provider.createLobby()
 	if result:
@@ -103,6 +104,7 @@ func join(id: String) -> Error:
 	var result := provider.joinLobby(id)
 	if result:
 		_pending = false
+		_expected = ""
 		error.emit("Could not join lobby")
 	return result
 
@@ -168,8 +170,9 @@ func _dispatch(user: String, kind: StringName, body: Dictionary) -> void:
 			else:
 				message.emit(user,kind,body)
 		return
-	if kind == &"hello" and isHost() and not lobby.members[1]:
-		lobby.reset(selfId(),user)
+	if kind == &"hello" and isHost() and lobby.members[1] in ["",user]:
+		if not lobby.members[1]:
+			lobby.replaceGuest(user)
 		_sync()
 	elif kind == &"state" and not isHost() and user == lobby.members[0]:
 		if body.get("members",[]) != [user,selfId()] or not body.get("owners") is Array or body.owners.size()!=2 or not body.get("ready") is Dictionary or not body.get("revision") is int or not body.get("allow") is bool:

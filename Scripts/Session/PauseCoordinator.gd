@@ -31,7 +31,7 @@ func isPaused() -> bool:
 	return not _holds.is_empty()
 
 func requestMenu(open: bool, target: int, expected: int) -> bool:
-	if target not in [0,1,2] or revision != expected or _holds.has(&"loading"):
+	if target not in [0,1,2] or revision != expected or _holds.has(&"loading") or _holds.has(&"disconnect"):
 		return false
 	if not GameSessionController.isWorldAuthority():
 		var id := 1 if GameSessionController.isLocallyControlled(0) else 2
@@ -59,6 +59,8 @@ func apply(data: Dictionary) -> void:
 		moved.emit(twin,cursors[twin])
 
 func move(twin: int, index: int) -> void:
+	if _holds.has(&"disconnect") or _holds.has(&"loading"):
+		return
 	if GameSessionController.isLocallyControlled(twin) and index != cursors[twin]:
 		cursors[twin] = index
 		ReplicationManager.publish(&"cursor",twin+1,{"index":index})

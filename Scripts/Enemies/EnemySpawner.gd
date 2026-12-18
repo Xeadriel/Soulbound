@@ -252,6 +252,7 @@ func _materialize(pos: Vector2, scene: PackedScene) -> void:
 	var enemy: Enemy = scene.instantiate()
 	# set before adding, so the enemy is in place when its _ready runs
 	enemy.position = _room.to_local(pos)
+	enemy.set_meta(&"spawnSource",self)
 	# added to the room so it wakes right away and the miniboss can sacrifice it
 	if countOwnedEnemies:
 		_owned.append(enemy)

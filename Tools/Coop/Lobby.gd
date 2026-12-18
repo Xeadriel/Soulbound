@@ -17,4 +17,7 @@ func run() -> void:
 	old.failed.emit("late")
 	assert(NetworkSession.activeLobby() == "local")
 	NetworkSession.leave()
+	assert(NetworkSession.join("missing") != OK)
+	assert(NetworkSession.host() == OK)
+	assert(NetworkSession.activeLobby() == "test")
 	print("PASS Lobby")

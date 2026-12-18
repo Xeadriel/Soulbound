@@ -30,6 +30,7 @@ func begin() -> void:
 	_window.reset(_loadEpoch)
 	_lastReliable = 0
 	_sequences.clear()
+	_outbox.clear()
 	_gate.begin(_loadEpoch,NetworkSession.lobby.members)
 	_deadline = Time.get_ticks_msec()+30000
 
@@ -158,6 +159,8 @@ func _abort(reason: String) -> void:
 	get_tree().change_scene_to_file("res://Scenes/UserInterface/Menu/MainMenu.tscn")
 
 func _process(_delta: float) -> void:
+	if live and _outbox:
+		_flushReliable()
 	if live and GameSessionController.isOnline() and not get_tree().paused and is_instance_valid(world):
 		_tickPlayers()
 		if GameSessionController.isWorldAuthority() and Engine.get_process_frames()%6 == 0:
@@ -178,6 +181,7 @@ var _window := FrameWindow.new()
 var clock := ReplicaClock.new()
 var _sequences := {}
 var _lastReliable := 0
+var _outbox: Array[Dictionary] = []
 
 func publish(kind: StringName, id: int, data: Dictionary, reliable: bool = true) -> void:
 	if not live or not GameSessionController.isOnline():
@@ -185,7 +189,23 @@ func publish(kind: StringName, id: int, data: Dictionary, reliable: bool = true)
 	var stream := "event" if reliable else "%s/%d" % [kind,id]
 	var seq := int(_sequences.get(stream,0))+1
 	_sequences[stream] = seq
-	NetworkSession.send(&"frame",{"epoch":_loadEpoch,"seq":seq,"kind":kind,"id":id,"data":data,"reliable":reliable},reliable)
+	var frame := {"epoch":_loadEpoch,"seq":seq,"kind":kind,"id":id,"data":data,"reliable":reliable}
+	if reliable:
+		_outbox.append(frame.duplicate(true))
+		_flushReliable()
+	else:
+		NetworkSession.send(&"frame",frame,false)
+
+## The transport only guarantees delivery after accepting a packet.
+func _flushReliable() -> void:
+	while _outbox:
+		if NetworkSession.send(&"frame",_outbox[0]) != OK:
+			if _outbox.size() >= 128 and NetworkSession.playing:
+				for user in NetworkSession.lobby.members:
+					if user != NetworkSession.selfId():
+						NetworkSession.lost.emit(user)
+			return
+		_outbox.pop_front()
 
 func requestRepair() -> void:
 	NetworkSession.repairs += 1
@@ -261,6 +281,11 @@ func _applyFrame(_sender: String, kind: StringName, id: int, data: Dictionary) -
 		combat.reportHit(id-1,data.target,data.attack)
 	if kind in [&"enemy",&"spawnEnemy"]:
 		enemies.receive(kind,id,data)
+		# A completed warning and its spawned actor share one reliable event.
+		if kind == &"spawnEnemy" and data.get("spawner") is int and data.get("wave") is Dictionary:
+			if not latest.has("waves"):
+				latest.waves = {}
+			latest.waves[data.spawner] = data.wave
 	if kind in [&"pose",&"action"] and registry.resolve(id) is Player:
 		twins[id-1].apply(registry.resolve(id),data)
 
@@ -304,6 +329,8 @@ func promote() -> void:
 	registry.restore(state)
 
 func beginRejoin() -> void:
+	var retained := latest
 	begin()
+	latest = retained
 	_navReady = true
 	NetworkSession.send(&"digest",{"value":registry.registryDigest()})

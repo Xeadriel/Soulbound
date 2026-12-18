@@ -54,7 +54,7 @@ func _choose(index: int, choice: int) -> void:
 	NetworkSession.submit(&"choice",body)
 
 func _process(_delta: float) -> void:
-	if $Slots.visible:
+	if is_queued_for_deletion() or $Slots.visible or NetworkSession.lobby.members.size() != 2:
 		return
 	for i in 2:
 		var seat := NetworkSession.lobby.members[i]

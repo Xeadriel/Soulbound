@@ -16,10 +16,27 @@ func capture(world: Node, session: GameSession) -> Dictionary:
 	return {"schema":1,"content":1,"map":world.scene_file_path,"checkpoint":session.checkpointKey,
 		"shared":session.captureShared(),"objects":progress}
 
+## Check the payload before allowing it to replace a known-good backup.
+func _recordType(record: Variant) -> String:
+	if not record is Dictionary:
+		return ""
+	if record.has("solved"):
+		return "puzzle" if record == {"solved":true} else ""
+	if not record.get("visible") is bool or not (record.get("animation") is String or record.get("animation") is StringName):
+		return ""
+	if record.has("unlocked"):
+		return "door" if record.size() == 4 and record.unlocked is bool and record.unlocked and record.get("open") is bool else ""
+	return "chest" if record.size() == 2 and record.animation == "open" else ""
+
 func migrate(data: Dictionary) -> Dictionary:
 	var result := data.duplicate(true)
 	if result.get("schema") != 1 or result.get("content") != 1 or not result.get("objects") is Dictionary:
 		return {}
+	if not result.get("checkpoint") is String or not result.get("map") is String:
+		return {}
+	for key in result.objects:
+		if not key is String or not _recordType(result.objects[key]):
+			return {}
 	if result.get("shared") is Dictionary and result.shared.get("bosses") is Array:
 		result.shared.bosses = result.shared.bosses.map(func(key): return RENAMED_KEYS.get(key,key))
 	for old in RENAMED_KEYS:
@@ -45,9 +62,13 @@ func restore(world: Node, data: Dictionary) -> Error:
 	for key in saved.objects:
 		if not table.has(key) or not saved.objects[key] is Dictionary:
 			return ERR_INVALID_DATA
-		if not (table[key] is WorldObject or table[key] is SlippyBoxPushPuzzle):
+		var node = table[key]
+		var kind := _recordType(saved.objects[key])
+		if (kind == "chest" and not node is Chest) or (kind == "door" and not node is Door) or (kind == "puzzle" and not node is SlippyBoxPushPuzzle):
 			return ERR_INVALID_DATA
-	for key in saved.shared.get("bosses",[]):
+	if not saved.shared.get("bosses") is Array:
+		return ERR_INVALID_DATA
+	for key in saved.shared.bosses:
 		if not table.get(key) is Enemy:
 			return ERR_INVALID_DATA
 	var session := GlobalStates.session

@@ -11,6 +11,10 @@ func run() -> void:
 	assert(data.checkpoint == GlobalStates.session.checkpointKey)
 	assert(not data.has("projectiles") and not data.has("networkIds"))
 	assert(codec.restore(world,data) == OK)
+	NetworkSession.localGame()
+	var rm := ReplicationManager
+	var live = bytes_to_var(var_to_bytes(rm.snapshot.capture(world)))
+	assert(rm.snapshot.restore(world,live) == OK)
 	data.checkpoint = "missing"
 	assert(codec.restore(world,data) != OK)
 	print("PASS Checkpoints")
