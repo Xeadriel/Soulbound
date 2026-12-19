@@ -9,6 +9,35 @@ signal received(sender: String, data: PackedByteArray)
 signal failed(reason: String)
 signal disconnected(id: String)
 
+## Set true before launching or exporting the playtest build on both machines.
+var logNetwork := false
+var logPath := ""
+var _logFile: FileAccess
+
+func _init() -> void:
+	invited.connect(func(_id): logEvent("invited"))
+	joined.connect(func(_id,host): logEvent("joined host=%s" % (host == localId())))
+	membersChanged.connect(func(ids): logEvent("members=%d" % ids.size()))
+	ownerChanged.connect(func(id): logEvent("owner changed local=%s" % (id == localId())))
+	failed.connect(func(_reason): logEvent("provider failed"))
+	disconnected.connect(func(_id): logEvent("disconnected"))
+
+## Use fixed labels and numeric diagnostics only. Never pass packet data or account IDs.
+func logEvent(event: String) -> void:
+	if not logNetwork:
+		return
+	var utc := Time.get_datetime_string_from_system(true)
+	if not _logFile:
+		logPath = "user://network-%s-%d-%d.log" % [utc.replace(":","-"),OS.get_process_id(),Time.get_ticks_usec()]
+		_logFile = FileAccess.open(logPath,FileAccess.WRITE)
+		if not _logFile:
+			logNetwork = false
+			push_warning("Network logging disabled. Cannot open log file.")
+			return
+		print("Network log: ",ProjectSettings.globalize_path(logPath))
+	_logFile.store_line("%sZ +%dms %s" % [utc,Time.get_ticks_msec(),event])
+	_logFile.flush()
+
 func initialize() -> Error:
 	return ERR_UNAVAILABLE
 

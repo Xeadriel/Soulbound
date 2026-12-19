@@ -90,6 +90,7 @@ func host() -> Error:
 	_expected = ""
 	_pending = true
 	var result := provider.createLobby()
+	provider.logEvent("create lobby result=%d" % result)
 	if result:
 		_pending = false
 	return result
@@ -102,6 +103,7 @@ func join(id: String) -> Error:
 	_expected = id
 	_pending = true
 	var result := provider.joinLobby(id)
+	provider.logEvent("join lobby result=%d" % result)
 	if result:
 		_pending = false
 		_expected = ""
@@ -109,6 +111,9 @@ func join(id: String) -> Error:
 	return result
 
 func leave() -> void:
+	if provider and _id and not local:
+		provider.logEvent("leave lobby")
+	_sendErrors = 0
 	recovery = HostRecovery.new()
 	_pending = false
 	_transfers.clear()
@@ -134,7 +139,12 @@ func send(kind: StringName, body: Dictionary, reliable := true) -> Error:
 	var data := var_to_bytes([VERSION,_id,kind,body])
 	_bytes += data.size()
 	_packets += 1
-	return provider.sendReliable(data) if reliable else provider.sendUnreliable(data)
+	var result := provider.sendReliable(data) if reliable else provider.sendUnreliable(data)
+	if result and provider.logNetwork:
+		if _sendErrors == 0:
+			provider.logEvent("send failed code=%d reliable=%s bytes=%d" % [result,reliable,data.size()])
+		_sendErrors += 1
+	return result
 
 func submit(kind: StringName, body: Dictionary) -> void:
 	if isHost():
@@ -206,6 +216,8 @@ func _start() -> void:
 	if playing:
 		return
 	playing = true
+	if not local:
+		provider.logEvent("loading host=%s twin=%d revision=%d" % [isHost(),lobby.owners.find(selfId()),lobby.revision])
 	if isHost() and not local:
 		provider.setJoinable(false)
 	startRequested.emit()
@@ -301,6 +313,7 @@ var _bytes := 0
 var _packets := 0
 var _rate := [0,0]
 var _rtt := 0
+var _sendErrors := 0
 var repairs := 0
 
 func metrics() -> Dictionary:
@@ -315,4 +328,9 @@ func _measure() -> void:
 		_bytes = 0
 		_packets = 0
 		_last = now
+		if provider.logNetwork:
+			provider.logEvent("host=%s live=%s paused=%s recovery=%s epoch=%d rtt_ms=%d bytes_s=%d packets_s=%d send_errors=%d repairs=%d" % [
+				isHost(),ReplicationManager.live,get_tree().paused,recovery.active,ReplicationManager.epoch(),
+				_rtt,_rate[0],_rate[1],_sendErrors,repairs])
+			_sendErrors = 0
 		send(&"ping",{"at":now},false)

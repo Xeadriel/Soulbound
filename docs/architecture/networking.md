@@ -4,6 +4,10 @@
 
 Use Godot 4.4 with the GodotSteam MultiplayerPeer module for online testing. The inspected module reports 4.12. Configure the game's Steam App ID through Steam launch or the project setting `steam/initialization/app_id`. Local Game and direct World launches require no Steam account. For local twin selection use the participant's left/right actions and interact to confirm, or use the on-screen buttons. In online play use Player 1 actions on each computer. F3 in a debug online World shows combined traffic, measured round trip time, entity count, authority, generation and repair requests.
 
+## Playtest logs
+
+Set `logNetwork` to `true` in `Scripts/Network/NetworkProvider.gd` before launching or exporting for both players. Each process prints the path to its own `user://network-*.log` file. On Windows look in `%APPDATA%\Godot\app_userdata\Soulbound`. Share both files manually with the approximate time of the issue and who hosted. UTC timestamps and elapsed milliseconds accompany connection events and one-second gameplay summaries. Traffic combines both directions. No packet bodies or Steam identities are recorded. Set the flag back to false after testing. Files remain local until removed.
+
 ## Boundaries
 
 GameSessionController maps a participant to a twin independently of the input profile. The local game owns both twins. NetworkSession runs while paused and accepts one remote participant. A NetworkProvider implementation owns discovery, invitations, connection lifecycle and packet delivery. Supply a new provider to NetworkSession.attach in the startup UI. Keep platform identifiers opaque strings and obtain the sender from the transport. SteamNetworkProvider polls Steam callbacks and MultiplayerPeer directly. Do not assign the same peer to a second poller.

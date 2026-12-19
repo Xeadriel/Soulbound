@@ -24,6 +24,7 @@ static func initArgs(appId: int) -> Array:
 	return [false, appId, false]
 
 func initialize() -> Error:
+	logEvent("Steam initialization requested")
 	if _steam:
 		return OK
 	if not Engine.has_singleton("Steam") or not ClassDB.class_exists("SteamMultiplayerPeer"):
@@ -31,6 +32,7 @@ func initialize() -> Error:
 	var api = Engine.get_singleton("Steam")
 	var app := int(ProjectSettings.get_setting("steam/initialization/app_id", 0))
 	var result: Dictionary = api.callv("steamInit", initArgs(app))
+	logEvent("Steam initialization status=%d" % result.get("status",-1))
 	if result.get("status", -1) != 0:
 		return ERR_CANT_CONNECT
 	_steam = api
@@ -106,6 +108,7 @@ func _joined(lobby: int, _permissions: int, _locked: bool, result: int, generati
 func _enter(lobby: int, result: int) -> void:
 	if _lobby:
 		return
+	logEvent("Steam lobby callback result=%d" % result)
 	if result != 1 or lobby <= 0:
 		leaveLobby()
 		failed.emit("Steam lobby unavailable (%d)" % result)
@@ -128,6 +131,7 @@ func _process(_delta: float) -> void:
 	var now := Time.get_ticks_msec()
 	if _deadline and now > _deadline:
 		leaveLobby()
+		logEvent("Steam lobby timed out")
 		failed.emit("Steam lobby timed out")
 	if not _lobby:
 		return
@@ -188,11 +192,14 @@ func setJoinable(value: bool) -> Error:
 	return OK
 
 func invitePlayer(user: String) -> Error:
-	return OK if _lobby and _steam.inviteUserToLobby(_lobby,int(user)) else FAILED
+	var sent: bool = _lobby != 0 and _steam.inviteUserToLobby(_lobby,int(user))
+	logEvent("invite sent=%s" % sent)
+	return OK if sent else FAILED
 
 func openInviteOverlay() -> Error:
 	if not _lobby:
 		return ERR_UNCONFIGURED
+	logEvent("invite overlay requested")
 	_steam.activateGameOverlayInviteDialog(_lobby)
 	return OK
 

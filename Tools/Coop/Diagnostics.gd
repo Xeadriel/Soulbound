@@ -65,6 +65,7 @@ func run() -> void:
 	add_child(client)
 	var hostPeer := FakeProvider.new()
 	var guestPeer := FakeProvider.new()
+	hostPeer.logNetwork = true
 	NetworkSession.attach(hostPeer)
 	client.attach(guestPeer)
 	hostPeer.pairWith(guestPeer)
@@ -112,4 +113,7 @@ func run() -> void:
 	await get_tree().create_timer(0.35,true).timeout
 	hostPeer.flush()
 	assert(2 in poses and 1 not in poses)
+	var logText = FileAccess.get_file_as_string(hostPeer.logPath)
+	assert("loading host=true twin=1" in logText and "packets_s=" in logText)
+	assert(hostPeer.localId() not in logText and guestPeer.localId() not in logText)
 	print("PASS Diagnostics")
