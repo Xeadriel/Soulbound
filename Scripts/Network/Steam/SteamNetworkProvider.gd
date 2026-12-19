@@ -31,7 +31,8 @@ func initialize() -> Error:
 		return ERR_UNAVAILABLE
 	var api = Engine.get_singleton("Steam")
 	var app := int(ProjectSettings.get_setting("steam/initialization/app_id", 0))
-	var result: Dictionary = api.callv("steamInit", initArgs(app))
+	# Only steamInitEx uses SteamAPIInitResult codes. steamInit returns 1 on success.
+	var result: Dictionary = api.callv("steamInitEx", initArgs(app))
 	logEvent("Steam initialization status=%d" % result.get("status",-1))
 	if result.get("status", -1) != 0:
 		return ERR_CANT_CONNECT
@@ -223,7 +224,8 @@ func shutdown() -> void:
 	leaveLobby()
 	if _steam:
 		_steam.join_requested.disconnect(_invite)
-		_steam.steamShutdown()
+		# The built-in module shuts down its singleton during engine teardown.
+		# Calling steamShutdown here crashes the 4.4 MultiplayerPeer build on exit.
 		_steam = null
 
 func _exit_tree() -> void:
