@@ -46,7 +46,6 @@ enabled=PackedStringArray("res://addons/markdown_docs_viewer/plugin.cfg", "res:/
 [global_group]
 
 NetworkEntities="Automatically indexed world members"
-
 Players="contains all players"
 ProjectileNode=""
 
