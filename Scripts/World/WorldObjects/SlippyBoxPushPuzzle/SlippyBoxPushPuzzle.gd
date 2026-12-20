@@ -206,6 +206,7 @@ func captureLive() -> Dictionary:
 		"state":state,"visible":visible,"solid":greens[0].isSolid()}
 
 func applyLive(data: Dictionary) -> void:
+	var justSolved: bool = state != PuzzleState.SOLVED and data.state == PuzzleState.SOLVED
 	_boxCell = data.cell
 	_slideDirection = data.slide
 	_slideProgress = data.progress
@@ -218,3 +219,7 @@ func applyLive(data: Dictionary) -> void:
 		for block in greens + reds:
 			block.toggle()
 	blueBox.position = _positionOf(_boxCell) + Vector2(_slideDirection) * _slideProgress * CELL_SIZE
+	# The local terminal must release its player even when only the host ran the slide.
+	if justSolved:
+		blueBox.solved()
+		solved.emit(true)

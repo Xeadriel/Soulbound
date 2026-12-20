@@ -37,7 +37,11 @@ func applyLive(data: Dictionary) -> void:
 		(self as Door).unlocked = data.unlocked
 		(self as Door).isOpen = data.open
 	if self is DoorBase:
-		(self as DoorBase).setOpen(data.open)
+		# Preserve resting poses such as Closed. Reapplying a snapshot must not replay Close.
+		var door := self as DoorBase
+		var wasOpen := door.propertyCollidable.process_mode == PROCESS_MODE_DISABLED
+		if wasOpen != data.open or animation != data.animation:
+			door.setOpen(data.open,data.animation)
 	elif sprite_frames and sprite_frames.has_animation(data.animation):
 		play(data.animation)
 	if self is Lever:
