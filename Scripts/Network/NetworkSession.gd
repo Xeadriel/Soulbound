@@ -182,11 +182,14 @@ func _dispatch(user: String, kind: StringName, body: Dictionary) -> void:
 		return
 	if kind == &"hello" and isHost() and lobby.members[1] in ["",user]:
 		if not lobby.members[1]:
+			provider.logEvent("Lobby handshake received")
 			lobby.replaceGuest(user)
 		_sync()
 	elif kind == &"state" and not isHost() and user == lobby.members[0]:
 		if body.get("members",[]) != [user,selfId()] or not body.get("owners") is Array or body.owners.size()!=2 or not body.get("ready") is Dictionary or not body.get("revision") is int or not body.get("allow") is bool:
 			return
+		if not lobby.members[1]:
+			provider.logEvent("Lobby handshake confirmed")
 		lobby.apply(body)
 		changed.emit()
 		if lobby.canStart():

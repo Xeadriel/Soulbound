@@ -2,6 +2,14 @@ class_name SteamNetworkProvider extends NetworkProvider
 ## Poll the peer manually. Never install it on SceneMultiplayer as a second reader.
 
 const BUILD := "soulbound-world-1"
+const LOBBY_STATE_CLIENT := 4
+const JOIN_ERRORS := {
+	2:"Lobby no longer exists", 3:"Invite required or access denied", 4:"Lobby is full",
+	5:"Steam could not join the lobby", 6:"Banned from lobby", 7:"Limited Steam account",
+	8:"Lobby is disabled", 9:"Steam community restriction", 10:"Blocked by a member",
+	11:"A member is blocked", 15:"Too many join attempts"
+}
+var _joinResponse := 0
 var _steam
 var _peer
 var _lobby := 0
@@ -39,6 +47,7 @@ func initialize() -> Error:
 	_steam = api
 	process_mode = PROCESS_MODE_ALWAYS
 	_steam.join_requested.connect(_invite)
+	_steam.lobby_joined.connect(_steamJoined)
 	var target := launchLobby(OS.get_cmdline_args())
 	if target.is_empty():
 		target = launchLobby(str(api.getLaunchCommandLine()).split(" ", false))
@@ -76,10 +85,10 @@ func _prepare(id: int) -> Error:
 	if not _steam or _peer:
 		return ERR_UNAVAILABLE
 	_expected = id
+	_joinResponse = 0
 	_peer = ClassDB.instantiate("SteamMultiplayerPeer")
 	_deadline = Time.get_ticks_msec()+15000
 	_peer.lobby_created.connect(_created.bind(_peer.get_instance_id()))
-	_peer.lobby_joined.connect(_joined.bind(_peer.get_instance_id()))
 	return OK
 
 func createLobby() -> Error:
@@ -102,9 +111,11 @@ func _created(result: int, lobby: int, generation: int) -> void:
 	if _peer and generation == _peer.get_instance_id() and not _expected:
 		_enter(lobby,result)
 
-func _joined(lobby: int, _permissions: int, _locked: bool, result: int, generation: int) -> void:
-	if _peer and generation == _peer.get_instance_id() and _expected and (lobby == _expected or result != 1):
-		_enter(lobby,result)
+func _steamJoined(lobby: int, _permissions: int, _locked: bool, result: int) -> void:
+	# Steam reports rejections that the 4.4 peer does not forward. Finish after callbacks.
+	if _peer and _deadline and _expected and lobby == _expected:
+		_joinResponse = result
+		logEvent("Steam join response=%d" % result)
 
 func _enter(lobby: int, result: int) -> void:
 	if _lobby:
@@ -112,7 +123,8 @@ func _enter(lobby: int, result: int) -> void:
 	logEvent("Steam lobby callback result=%d" % result)
 	if result != 1 or lobby <= 0:
 		leaveLobby()
-		failed.emit("Steam lobby unavailable (%d)" % result)
+		var reason: String = JOIN_ERRORS.get(result,"Lobby unavailable") if _expected else "Lobby creation failed"
+		failed.emit("Steam: %s (%d)" % [reason,result])
 		return
 	_lobby = lobby
 	_deadline = 0
@@ -130,10 +142,19 @@ func _process(_delta: float) -> void:
 		return
 	_peer.poll()
 	var now := Time.get_ticks_msec()
+	if _deadline and _expected:
+		if _joinResponse > 1:
+			_enter(_expected,_joinResponse)
+			return
+		# This module can enter CLIENT without emitting the peer's lobby_joined signal.
+		if _peer.get_state() == LOBBY_STATE_CLIENT and _peer.get_lobby_id() == _expected:
+			logEvent("Peer confirmed requested lobby")
+			_enter(_expected,1)
 	if _deadline and now > _deadline:
+		logEvent("Steam lobby timed out state=%d response=%d" % [_peer.get_state(),_joinResponse])
 		leaveLobby()
-		logEvent("Steam lobby timed out")
 		failed.emit("Steam lobby timed out")
+		return
 	if not _lobby:
 		return
 	if now >= _refresh:
@@ -224,6 +245,7 @@ func shutdown() -> void:
 	leaveLobby()
 	if _steam:
 		_steam.join_requested.disconnect(_invite)
+		_steam.lobby_joined.disconnect(_steamJoined)
 		# The built-in module shuts down its singleton during engine teardown.
 		# Calling steamShutdown here crashes the 4.4 MultiplayerPeer build on exit.
 		_steam = null

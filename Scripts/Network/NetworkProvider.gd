@@ -9,8 +9,8 @@ signal received(sender: String, data: PackedByteArray)
 signal failed(reason: String)
 signal disconnected(id: String)
 
-## Set true before launching or exporting the playtest build on both machines.
-var logNetwork := false
+## Enabled for the co-op playtest. Set false before exporting to disable file logging.
+var logNetwork := true
 var logPath := ""
 var _logFile: FileAccess
 

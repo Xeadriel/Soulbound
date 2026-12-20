@@ -66,6 +66,7 @@ func run() -> void:
 	var hostPeer := FakeProvider.new()
 	var guestPeer := FakeProvider.new()
 	hostPeer.logNetwork = true
+	guestPeer.logNetwork = true
 	NetworkSession.attach(hostPeer)
 	client.attach(guestPeer)
 	hostPeer.pairWith(guestPeer)
@@ -114,6 +115,8 @@ func run() -> void:
 	hostPeer.flush()
 	assert(2 in poses and 1 not in poses)
 	var logText = FileAccess.get_file_as_string(hostPeer.logPath)
+	assert("Lobby handshake received" in logText)
+	assert("Lobby handshake confirmed" in FileAccess.get_file_as_string(guestPeer.logPath))
 	assert("loading host=true twin=1" in logText and "packets_s=" in logText)
 	assert(hostPeer.localId() not in logText and guestPeer.localId() not in logText)
 	print("PASS Diagnostics")

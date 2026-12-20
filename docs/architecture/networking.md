@@ -6,7 +6,7 @@ Use Godot 4.4 with the GodotSteam MultiplayerPeer module for online testing. The
 
 ## Playtest logs
 
-Set `logNetwork` to `true` in `Scripts/Network/NetworkProvider.gd` before launching or exporting for both players. Each process prints the path to its own `user://network-*.log` file. On Windows look in `%APPDATA%\Godot\app_userdata\Soulbound`. Share both files manually with the approximate time of the issue and who hosted. UTC timestamps and elapsed milliseconds accompany connection events and one-second gameplay summaries. Traffic combines both directions. No packet bodies or Steam identities are recorded. Set the flag back to false after testing. Files remain local until removed.
+This playtest build enables `logNetwork` in `Scripts/Network/NetworkProvider.gd`. Each process prints the path to its own `user://network-*.log` file. On Windows look in `%APPDATA%\Godot\app_userdata\Soulbound`, one level above the engine's `logs` directory. Share both files manually with the approximate time of the issue and who hosted. UTC timestamps and elapsed milliseconds accompany connection events and one-second gameplay summaries. Traffic combines both directions. No packet bodies or Steam identities are recorded. Set the flag to false after testing. Files remain local until removed.
 
 ## Boundaries
 
