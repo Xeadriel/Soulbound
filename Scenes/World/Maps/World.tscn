@@ -224,11 +224,11 @@ y_sort_enabled = true
 
 [node name="Player" parent="2DObjects/Players" instance=ExtResource("4_5fldl")]
 z_as_relative = false
-position = Vector2(150, 1533)
+position = Vector2(573, -281)
 
 [node name="Player2" parent="2DObjects/Players" instance=ExtResource("6_7ypfn")]
 z_as_relative = false
-position = Vector2(129, 1328)
+position = Vector2(736, -286)
 
 [node name="AutoCamera" parent="2DObjects" instance=ExtResource("7_03n1i")]
 z_as_relative = false
