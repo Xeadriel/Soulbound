@@ -216,7 +216,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tssvu"]
-size = Vector2(64, 15.5)
+size = Vector2(133, 15.5)
 
 [node name="DoorTrigger" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_4acy1")
@@ -224,15 +224,13 @@ animation = &"Closed"
 script = ExtResource("1_les2w")
 
 [node name="PropertyCollidable" type="Area2D" parent="."]
-visible = false
+position = Vector2(0, -32)
 script = ExtResource("4_4acy1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PropertyCollidable"]
-position = Vector2(0, 7.75)
 
 [node name="CollisionStaticBody" type="StaticBody2D" parent="PropertyCollidable"]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PropertyCollidable/CollisionStaticBody"]
-position = Vector2(0, -1.75)
+position = Vector2(4.5, 0)
 shape = SubResource("RectangleShape2D_tssvu")

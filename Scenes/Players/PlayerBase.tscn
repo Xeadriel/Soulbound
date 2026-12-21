@@ -1,6 +1,7 @@
-[gd_scene load_steps=13 format=3 uid="uid://cxe3gl4qxx6l6"]
+[gd_scene load_steps=14 format=3 uid="uid://cxe3gl4qxx6l6"]
 
 [ext_resource type="Script" uid="uid://b7r3mte1au600" path="res://Scripts/Players/Player.gd" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://b6653e24vrnxw" path="res://Scenes/Players/WhipAttack.tscn" id="2_ks14f"]
 [ext_resource type="Script" uid="uid://c77840fmq6cp" path="res://Scripts/StateMachine/StateMachine.gd" id="2_sm"]
 [ext_resource type="Script" uid="uid://bpbji6r7vd3fq" path="res://Scripts/StateMachine/StatesPlayer/StateIdle.gd" id="3_idle"]
 [ext_resource type="Script" uid="uid://cto556i7c71ca" path="res://Scripts/StateMachine/StatesPlayer/StateRun.gd" id="4_run"]
@@ -8,25 +9,27 @@
 [ext_resource type="Script" uid="uid://blutkobl052ip" path="res://Scripts/StateMachine/StatesPlayer/StateDash.gd" id="6_dash"]
 [ext_resource type="Script" uid="uid://bkallxg37dshg" path="res://Scripts/StateMachine/StatesPlayer/StateWhipAttack.gd" id="7_whip"]
 [ext_resource type="Script" uid="uid://clx54oeam5rvs" path="res://Scripts/StateMachine/StatesPlayer/StateInteracting.gd" id="8_interacting"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesPlayer/StateUseBottle.gd" id="10_bottle"]
 [ext_resource type="Texture2D" uid="uid://bt7t10hfomw11" path="res://Assets/placeholder.png" id="9_placeholder"]
-[ext_resource type="Script" path="res://Scripts/StateMachine/StatesPlayer/StateConversation.gd" id="11_conversation"]
+[ext_resource type="Script" uid="uid://dj12f6i22ap2l" path="res://Scripts/StateMachine/StatesPlayer/StateUseBottle.gd" id="10_bottle"]
+[ext_resource type="Script" uid="uid://gvhwd8ajtccw" path="res://Scripts/StateMachine/StatesPlayer/StateConversation.gd" id="11_conversation"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
-radius = 22
-height = 54
+radius = 19.0
+height = 63.0
 
 [node name="PlayerBase" type="CharacterBody2D" groups=["NetworkEntities", "Players"]]
 y_sort_enabled = true
 collision_mask = 15
 motion_mode = 1
 script = ExtResource("1_player")
+whipAttackSpawner = ExtResource("2_ks14f")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 y_sort_enabled = true
 autoplay = "idleFront"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+show_behind_parent = true
 y_sort_enabled = true
 shape = SubResource("CapsuleShape2D_body")
 
