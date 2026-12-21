@@ -96,7 +96,7 @@ The optional real-world quest per death-world visit remains the decided future d
 
 Edit the three rooms in [World.tscn](../../Scenes/World/Maps/World.tscn) under `2DObjects/Rooms`. Each uses the existing `Room`, `PropertyDetectingPlayer` and two `EnemySpawner` nodes. [PropertyRoomCombat](../../Scripts/World/WorldObjects/Properties/PropertyRoomCombat.gd) listens for navigation readiness and combat pauses and resets only the spawners in its own room.
 
-[TempleTravel](../../Scripts/World/DeathTempleTravel.gd) moves both hunters and emits `resetStarted` and `resetFinished`. Connect each room’s `PropertyRoomCombat` to those signals. `TempleTravel` finds both hunters in the `Players` group at startup and orders them by `playerIndex`. [CombatSuspension](../../Scripts/World/CombatSuspension.gd) holds the participating actors and attacks during dialogue and travel. [ScreenTransition](../../Scripts/UserInterface/ScreenTransition.gd) draws the white fade.
+[TempleTravel](../../Scripts/World/DeathTempleTravel.gd) moves both hunters and emits `resetStarted` and `resetFinished`. Connect each room’s `PropertyRoomCombat` to those signals. `TempleTravel` finds both hunters in the `Players` group at startup and orders them by `playerIndex`. [CombatSuspension](../../Scripts/World/CombatSuspension.gd) holds the participating actors and attacks during dialogue and travel. [ScreenTransition](../../Scripts/UserInterface/ScreenTransition.gd) fades to black on death and white on return.
 
 ### Retired 36-room preview
 

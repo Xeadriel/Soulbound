@@ -68,7 +68,8 @@ The [three temple rooms](death-temple.md#first-three-room-encounters) each share
 
 - When either hunter dies, both regain full health and appear beside `PlayerSpawn` in the leftmost room. Every attempt clears the temple enemies and spawn warnings, restarts the spawners and closes all three doors.
 - [DeathTempleTravel.gd](../../Scripts/World/DeathTempleTravel.gd) saves both hunters’ positions on the first death. Simultaneous deaths start one trip. Further deaths inside the temple restart the same route without replacing the saved positions.
-- Either hunter can open the north door and walk through it to return both hunters. The screen fades to white, the camera and hunters move back to the saved positions, and the screen clears. Both hunters return at full health.
+- On every death, including temple retries, the screen fades to black over 0.5 seconds. The hunters and camera move at full black. The temple fades into view over the next 0.5 seconds, then controls resume.
+- Either hunter can open the north door and walk through it to return both hunters. The screen fades to white over 0.25 seconds, the camera and hunters move back to the saved positions, and the screen clears over 0.25 seconds. Both hunters return at full health.
 - The three-room route uses a fixed start for every attempt. The longer progression described above remains future work.
 
 - [Player.gd](../../Scripts/Players/Player.gd) emits `EventBus.playerDied` and handles shadow attachment, movement penalties and periodic damage.

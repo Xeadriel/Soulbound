@@ -7,7 +7,7 @@ signal resetFinished
 
 ## Keep both hunters still until they arrive at their destination.
 @export var combat: CombatSuspension
-## Hide the camera jump when the hunters leave the temple.
+## Hide the camera jump in both directions.
 @export var transition: ScreenTransition
 ## The camera's border colliders must move with the hunters.
 @export var camera: AutoCamera
@@ -56,6 +56,7 @@ func _beginTravel() -> void:
 
 func _restartTemple() -> void:
 	_beginTravel()
+	await transition.fadeTo(Color.BLACK, transition.deathFadeSeconds)
 	for door in doors:
 		door.isOpen = false
 		door.setOpen(false)
@@ -63,6 +64,7 @@ func _restartTemple() -> void:
 		var offset := Vector2(0, -32 if player.playerIndex == 0 else 32)
 		_place(player, spawn.global_position + offset)
 	camera.snapToPlayers()
+	await transition.reveal()
 	_finishTravel()
 
 func _onThresholdEntered(body: Node2D) -> void:
@@ -74,12 +76,12 @@ func _onThresholdEntered(body: Node2D) -> void:
 
 func _returnHome() -> void:
 	_beginTravel()
-	await transition.fadeToWhite()
+	await transition.fadeTo(Color.WHITE, transition.fadeSeconds)
 	for i in _players.size():
 		_place(_players[i], _returnPositions[i])
 	_returnPositions.clear()
 	camera.snapToPlayers()
-	await transition.fadeFromWhite()
+	await transition.reveal()
 	_finishTravel()
 
 func _place(player: Player, destination: Vector2) -> void:
