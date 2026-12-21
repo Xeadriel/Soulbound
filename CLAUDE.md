@@ -61,6 +61,8 @@ Design and story live in `docs/` as Markdown. Start at [docs/README.md](docs/REA
 ## Workflow
 
 - For features, explain the approach and get approval first.
-- Then work on a new branch named `feature/<name>` (or `docs/`, `refactor/`), and commit there.
+- Create every new feature branch directly from local `master` with `git switch -c feature/<name> master`. Never branch from another feature branch.
+- If a feature depends on unmerged work, ask before merging that work into `master`. Wait until the dependency is in `master` before creating the new feature branch.
+- Use `docs/<name>` for documentation and `refactor/<name>` for refactors. Commit each change on its corresponding branch.
 - Don't push, merge or open PRs unless asked.
 - **Commit messages:** an imperative summary line, then a short body explaining what changed and why.
