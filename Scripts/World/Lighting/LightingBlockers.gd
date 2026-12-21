@@ -6,6 +6,7 @@ var _warned: Dictionary[int, bool] = {}
 
 class SourceEntry extends RefCounted:
 	var source: Node2D
+	var visibilitySource: Node2D
 	var holder: Node2D
 	var signature: Array = []
 	var resources: Array[Resource] = []
@@ -71,8 +72,11 @@ func _mapRoot() -> Node:
 	var parent := get_parent()
 	return parent.get_parent() if parent is LightingEnvironment else parent
 
+func _excludedSubtree(node: Node) -> bool:
+	return node == self or node is Character or node is CanvasLayer or node is SlippyBoxPushPuzzle
+
 func _scan(node: Node) -> void:
-	if node == self or node is Character or node is CanvasLayer:
+	if _excludedSubtree(node):
 		return
 	if node is PhysicsBody2D or node is TileMapLayer:
 		_register(node)
@@ -91,7 +95,7 @@ func _belongsToMap(node: Node) -> bool:
 	var root := _mapRoot()
 	var ancestor := node
 	while ancestor != null:
-		if ancestor is Character or ancestor is CanvasLayer or ancestor == self:
+		if _excludedSubtree(ancestor):
 			return false
 		if ancestor == root:
 			return true
@@ -104,6 +108,14 @@ func _register(source: Node2D) -> void:
 		return
 	var entry := SourceEntry.new()
 	entry.source = source
+	# Doors hide their collision helpers even when the door itself is visible.
+	entry.visibilitySource = source
+	var ancestor := source.get_parent()
+	while ancestor != null and ancestor != _mapRoot():
+		if ancestor is WorldObject:
+			entry.visibilitySource = ancestor
+			break
+		ancestor = ancestor.get_parent()
 	_entries[id] = entry
 	if source is TileMapLayer:
 		if not source.changed.is_connected(_markDirty.bind(id)):
@@ -171,7 +183,7 @@ func _syncEntry(id: int) -> void:
 			_populate(source, entry.holder)
 	if entry.holder != null:
 		entry.holder.global_transform = source.global_transform
-		entry.holder.visible = _collisionActive(source)
+		entry.holder.visible = entry.visibilitySource.is_visible_in_tree() and _collisionActive(source)
 
 func _collisionActive(source: Node2D) -> bool:
 	# can_process() also returns false during pause, which must preserve shadows.
@@ -184,8 +196,9 @@ func _collisionActive(source: Node2D) -> bool:
 	return true
 
 func _eligibleLayer(layer: int) -> bool:
-	var supported := PhysicsLayers.bit(PhysicsLayers.PLAYER) | PhysicsLayers.bit(PhysicsLayers.OBSTACLE) | PhysicsLayers.bit(PhysicsLayers.PUZZLE)
-	return layer & supported != 0 and layer & PhysicsLayers.bit(PhysicsLayers.CAMERA_BORDER) == 0
+	var supported := PhysicsLayers.bit(PhysicsLayers.PLAYER) | PhysicsLayers.bit(PhysicsLayers.OBSTACLE)
+	var excluded := PhysicsLayers.bit(PhysicsLayers.CAMERA_BORDER) | PhysicsLayers.bit(PhysicsLayers.PUZZLE)
+	return layer & supported != 0 and layer & excluded == 0
 
 func _populate(source: Node2D, holder: Node2D) -> void:
 	if source is PhysicsBody2D:

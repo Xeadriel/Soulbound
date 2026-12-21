@@ -1,5 +1,6 @@
-[gd_scene load_steps=10 format=3 uid="uid://cel6itjonug3b"]
+[gd_scene load_steps=11 format=3 uid="uid://cel6itjonug3b"]
 
+[ext_resource type="Material" path="res://Resources/Lighting/PuzzleUnshaded.tres" id="1_unshaded"]
 [ext_resource type="Texture2D" uid="uid://q1l4hs0yrgrk" path="res://Assets/SlippyBoxPushPuzzleBoxBlue.png" id="2_6yaoj"]
 [ext_resource type="Script" uid="uid://eltijqoooyw2" path="res://Scripts/World/WorldObjects/SlippyBoxPushPuzzle/SlippyBoxPushPuzzle.gd" id="2_mkii4"]
 [ext_resource type="PackedScene" uid="uid://dk8f8mca5nee4" path="res://Scenes/World/WorldObjects/SlippyBoxPushPuzzle/SlippyBoxPushPuzzleBoxGreen.tscn" id="3_7wicf"]
@@ -22,10 +23,12 @@ animations = [{
 }]
 
 [node name="SlippyBoxPushPuzzle" type="Sprite2D"]
+material = ExtResource("1_unshaded")
 z_index = 1
 script = ExtResource("2_mkii4")
 
 [node name="BackgroundPlaceholder" type="Sprite2D" parent="."]
+material = ExtResource("1_unshaded")
 modulate = Color(1, 0, 1, 1)
 z_index = -1
 position = Vector2(9, 11)
@@ -46,6 +49,7 @@ show_behind_parent = true
 shape = SubResource("RectangleShape2D_5ycpa")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SlippyBoxPushPuzzleBoxGoal"]
+material = ExtResource("1_unshaded")
 show_behind_parent = true
 sprite_frames = SubResource("SpriteFrames_5ycpa")
 

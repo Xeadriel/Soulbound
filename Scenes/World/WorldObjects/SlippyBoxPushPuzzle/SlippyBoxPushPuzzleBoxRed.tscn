@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://btq4po11so2c6"]
+[gd_scene load_steps=6 format=3 uid="uid://btq4po11so2c6"]
 
+[ext_resource type="Material" path="res://Resources/Lighting/PuzzleUnshaded.tres" id="1_unshaded"]
 [ext_resource type="Texture2D" uid="uid://becogrh5evwvj" path="res://Assets/SlippyBoxPushPuzzleBoxRed.png" id="1_i61pk"]
 [ext_resource type="Script" uid="uid://d1sd533guvaol" path="res://Scripts/World/WorldObjects/SlippyBoxPushPuzzle/SlippyBoxPushPuzzleBoxTogglable.gd" id="2_nj4xj"]
 
@@ -27,5 +28,6 @@ position = Vector2(8, 8)
 shape = SubResource("RectangleShape2D_46ql5")
 
 [node name="SlippyBoxPushPuzzleBoxRed" type="AnimatedSprite2D" parent="."]
+material = ExtResource("1_unshaded")
 sprite_frames = SubResource("SpriteFrames_46ql5")
 centered = false

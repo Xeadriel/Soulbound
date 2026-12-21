@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://breu2j1tgd3kj"]
+[gd_scene load_steps=6 format=3 uid="uid://breu2j1tgd3kj"]
 
+[ext_resource type="Material" path="res://Resources/Lighting/PuzzleUnshaded.tres" id="1_unshaded"]
 [ext_resource type="Texture2D" uid="uid://q1l4hs0yrgrk" path="res://Assets/SlippyBoxPushPuzzleBoxBlue.png" id="1_fkuam"]
 [ext_resource type="Script" uid="uid://bwynw8g2wrp38" path="res://Scripts/World/WorldObjects/SlippyBoxPushPuzzle/SlippyBoxPushPuzzleBoxBlue.gd" id="1_ue118"]
 
@@ -28,4 +29,5 @@ script = ExtResource("1_ue118")
 shape = SubResource("RectangleShape2D_l8boa")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = ExtResource("1_unshaded")
 sprite_frames = SubResource("SpriteFrames_l8boa")
