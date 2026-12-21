@@ -96,7 +96,7 @@ The optional real-world quest per death-world visit remains the decided future d
 
 Edit the three rooms in [World.tscn](../../Scenes/World/Maps/World.tscn) under `2DObjects/Rooms`. Each uses the existing `Room`, `PropertyDetectingPlayer` and two `EnemySpawner` nodes. [PropertyRoomCombat](../../Scripts/World/WorldObjects/Properties/PropertyRoomCombat.gd) listens for navigation readiness and combat pauses and resets only the spawners in its own room.
 
-[TempleTravel](../../Scripts/World/DeathTempleTravel.gd) moves both hunters and emits `resetStarted` and `resetFinished`. Connect each room’s `PropertyRoomCombat` to those signals. Assign both hunters to `TempleTravel.players` in the Inspector. [CombatSuspension](../../Scripts/World/CombatSuspension.gd) holds the participating actors and attacks during dialogue and travel. [ScreenTransition](../../Scripts/UserInterface/ScreenTransition.gd) draws the white fade.
+[TempleTravel](../../Scripts/World/DeathTempleTravel.gd) moves both hunters and emits `resetStarted` and `resetFinished`. Connect each room’s `PropertyRoomCombat` to those signals. `TempleTravel` finds both hunters in the `Players` group at startup and orders them by `playerIndex`. [CombatSuspension](../../Scripts/World/CombatSuspension.gd) holds the participating actors and attacks during dialogue and travel. [ScreenTransition](../../Scripts/UserInterface/ScreenTransition.gd) draws the white fade.
 
 ### Retired 36-room preview
 
@@ -166,7 +166,7 @@ Either hunter entering starts that room's timers after the temple navigation mes
 
 Talking to Bob or opening the overview pauses all temple players, enemies, projectiles, spawners and warnings. Dialogue text and controls remain active. Pause reasons are independent of each other and of the global pause menu. Reset or depth selection cancels warnings, removes owned monsters and attacks, releases grabs, heals and teleports the hunters, then re-arms occupied-room initial waits. It does not change doors, geometry or campaign progress.
 
-Both spirits use the temple's baked navigation mesh. The charger checks its full body width against world objects while warning and moving, and never exceeds its warned endpoint if a door opens. The grabber rechecks line of sight before attaching, preventing grabs through a closed door. Their standalone combat prototype retains direct movement when no navigation mesh exists.
+Both spirits use the temple's baked navigation mesh. The charger checks its full body width against world objects while warning and moving, and never exceeds its warned endpoint if a door opens. The grabber rechecks line of sight before attaching, preventing grabs through a closed door.
 
 ## Historical authoring and verification
 
@@ -190,7 +190,7 @@ The shared-TileMap correction superseded the separate local temple layer. Godot 
 
 The [earlier branching sketch](../images/death-temple-concept.png) is preserved as **superseded reference only**. Its sealed wings, chalice-controlled room access and short bypass recommendation are no longer the design.
 
-The standalone combat prototype remains an earlier enemy test. Its independently edited files are separate from the new architectural preview. Neither preview implements campaign death-count progression or chalice-driven enemy tiers.
+The standalone combat prototype and architectural preview have been retired. Campaign death-count progression and chalice-driven enemy tiers remain future work.
 
 ## Generation record
 

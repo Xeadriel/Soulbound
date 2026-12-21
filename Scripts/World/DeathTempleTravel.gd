@@ -5,8 +5,6 @@ extends Node
 signal resetStarted
 signal resetFinished
 
-## Both hunters travel together regardless of which one dies.
-@export var players: Array[Player] = []
 ## Keep both hunters still until they arrive at their destination.
 @export var combat: CombatSuspension
 ## Hide the camera jump when the hunters leave the temple.
@@ -22,14 +20,15 @@ signal resetFinished
 ## Opening the door alone should not start the return trip.
 @export var threshold: Area2D
 
+var _players: Array[Player] = []
 var _returnPositions: Array[Vector2] = []
 var _travelling := false
 
 func _ready() -> void:
-	if players.size() != 2 or not is_instance_valid(players[0]) or not is_instance_valid(players[1]) or players[0] == players[1]:
-		push_error("Assign Player and Player2 to TempleTravel's Players array in World.tscn.")
-		return
-	combat.players.assign(players)
+	# Keep each return position paired with the same hunter across retries.
+	_players.assign(get_tree().get_nodes_in_group("Players"))
+	_players.sort_custom(func(a: Player, b: Player): return a.playerIndex < b.playerIndex)
+	combat.players.assign(_players)
 	EventBus.playerDied.connect(_onPlayerDied)
 	PhysicsLayers.detectPlayerPresence(threshold)
 	threshold.body_entered.connect(_onThresholdEntered)
@@ -39,7 +38,7 @@ func _onPlayerDied(_playerIndex: int) -> void:
 		return
 	_travelling = true
 	if _returnPositions.is_empty():
-		for player in players:
+		for player in _players:
 			_returnPositions.append(player.global_position)
 	# Finish damage signals and physics callbacks before healing or moving bodies.
 	_restartTemple.call_deferred()
@@ -47,7 +46,7 @@ func _onPlayerDied(_playerIndex: int) -> void:
 func _beginTravel() -> void:
 	combat.setPaused(&"travel", true)
 	resetStarted.emit()
-	for player in players:
+	for player in _players:
 		player.releaseGrabs()
 		player.stateMachine.interrupt("StateIdle")
 		player.velocity = Vector2.ZERO
@@ -60,7 +59,7 @@ func _restartTemple() -> void:
 	for door in doors:
 		door.isOpen = false
 		door.setOpen(false)
-	for player in players:
+	for player in _players:
 		var offset := Vector2(0, -32 if player.playerIndex == 0 else 32)
 		_place(player, spawn.global_position + offset)
 	camera.snapToPlayers()
@@ -69,15 +68,15 @@ func _restartTemple() -> void:
 func _onThresholdEntered(body: Node2D) -> void:
 	if _travelling or _returnPositions.is_empty() or not northDoor.isOpen:
 		return
-	if body is Player and players.has(body):
+	if body is Player and _players.has(body):
 		_travelling = true
 		_returnHome.call_deferred()
 
 func _returnHome() -> void:
 	_beginTravel()
 	await transition.fadeToWhite()
-	for i in players.size():
-		_place(players[i], _returnPositions[i])
+	for i in _players.size():
+		_place(_players[i], _returnPositions[i])
 	_returnPositions.clear()
 	camera.snapToPlayers()
 	await transition.fadeFromWhite()

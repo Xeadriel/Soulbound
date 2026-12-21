@@ -34,23 +34,11 @@ The NPC's identity, quest objectives, individual rewards, and completion/turn-in
 
 Death-world monsters have soul-like, incorporeal forms: shadows, darkness, ghosts, spectres and similar beings. Physical undead such as skeletons and zombies are outside this direction. This describes their nature and visual design; it does not decide collision rules or immunity to the players' attacks.
 
-The first prototype's two types are described below. Further types and later encounters remain Open.
+The three live temple rooms feature two enemy types. Further types and later encounters remain Open.
 
-## First-visit combat prototype
+## Temple combat playtest
 
-**Status:** Draft for playtest, except the shadow rules marked Decided below.
-
-Open [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn) in Godot and press **F6**. This is a standalone, temporary scene retained for enemy iteration. It does not replace the main scene or implement dungeon death travel, revival, the NPC, quests, death-count spawn depth or chalice-driven enemy scaling. Its fixed clearing and always-open return light are earlier prototype behavior, not the full linear temple escape design.
-
-### Layout and objective
-
-**Status:** Draft for playtest
-
-- A 720 × 400 clearing of dark, barren ground and sparse cracks, with darkness beyond its solid boundary. A fixed camera at 0.8 zoom shows the whole space.
-- Both sisters start at the west edge, at full 6 HP, with basic combat and no items or healing supplies. Six shadows and one spectre wait across the middle/east; they wake when either sister leaves the starting area. No reinforcements spawn.
-- A pale return light at the east edge is always available. Both sisters must enter its 64-unit-radius area together to escape; enemies need not be killed.
-- Success displays **Escaped**. Either sister reaching 0 HP displays **Hunter down**. Both outcomes freeze the encounter; **R** restarts it. This is prototype behavior, not a decision about death-world failure or revival in the full game.
-- HUD: HP, grab count and movement percentage for each sister, plus controls and escape hints.
+Open [World.tscn](../../Scenes/World/Maps/World.tscn) in Godot and press **F6**. Let either hunter fall in the jungle. Both hunters should arrive in the leftmost temple room at full health. Stay in the room to see both enemy types spawn. Either hunter can cross the open north door to bring both back to their saved positions.
 
 ### Grasping Shadow
 
@@ -66,7 +54,7 @@ Open [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn
 
 A charge deals 1 HP at most once to each player, including consuming that player's contact when blocked. It uses normal directional blocking, has no passive contact damage, and alternates targets between cycles. Normal hits do not cancel its committed attack. Shadow attachment restrictions make the charge more threatening, while its fixed aim and recovery preserve opportunities to evade, block or rescue.
 
-Both enemies use reusable `Enemy` scenes/state machines and SVG placeholder sheets with 64 × 64 cells. They use navigation agents in the temple, retaining direct movement in the standalone prototype without a navmesh. The barren-clearing layout above records the earlier combat prototype; the light remains that prototype's escape marker.
+Both enemies use reusable `Enemy` scenes and state machines, SVG placeholder sheets with 64 × 64 cells and the temple’s baked navigation mesh.
 
 ## Timed temple encounters
 
@@ -85,7 +73,7 @@ The [three temple rooms](death-temple.md#first-three-room-encounters) each share
 
 - [Player.gd](../../Scripts/Players/Player.gd) emits `EventBus.playerDied` and handles shadow attachment, movement penalties and periodic damage.
 - [GameSession.gd](../../Scripts/Session/GameSession.gd) records completed boss kill/entrap outcomes in `chaliceChoices`. It does not yet track individual chalice uses, death-count spawn depth, enemy tiers or NPC quests.
-- The standalone first-visit environment, escape objective and both prototype enemies are implemented in [DeathWorldPrototype.tscn](../../Scenes/World/Maps/DeathWorldPrototype.tscn). It remains an earlier enemy test, separate from the temple map.
+- The standalone combat prototype has been retired. Test both enemies in the live temple rooms.
 - The [36-room layout](death-temple.md#built-temple-map) remains a design reference. The live world uses three rooms and shares its players, camera and navigation between the jungle and temple.
 - The sanctuary NPC uses [Npc.gd](../../Scripts/World/WorldObjects/Npc.gd), `PropertyInteractable` and `PropertyCollidable`. [NpcConversation.gd](../../Scripts/UserInterface/NpcConversation.gd) presents the separate dialogue file, and `StateConversation` holds the two explicitly assigned hunters. The current panel handles linear conversations; response-choice UI remains future work. Quest state still belongs to the game session when implemented.
 

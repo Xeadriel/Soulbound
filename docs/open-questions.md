@@ -32,7 +32,7 @@ Undecided things from all docs, in one place. When one gets decided, update the 
 - Who is the quest NPC, and what quests and optional rewards does he offer?
 - What happens on a later visit if the previous quest is unfinished, and how are quests completed and rewards claimed?
 - Do death count or chalice-driven enemy tiers affect which quests are available?
-- Which further monsters and encounters inhabit later stages, and how should the first combat prototype's Draft tuning change after playtesting? The shadow's stacking grab rules are Decided; see [prototype](design/death-world.md#first-visit-combat-prototype).
+- Which further monsters and encounters inhabit later stages, and how should the temple enemies’ Draft tuning change after playtesting? The shadow's stacking grab rules are Decided; see [temple combat](design/death-world.md#temple-combat-playtest).
 
 See [death-world design](design/death-world.md#open-questions). Chalice use affects enemies only; the earlier architectural content-skipping rule is superseded. Quests and their rewards remain optional.
 

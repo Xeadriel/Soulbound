@@ -1376,10 +1376,9 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="2DObjects/TempleExit"]
 shape = SubResource("RectangleShape2D_templeExit")
 
-[node name="Bob" parent="2DObjects" node_paths=PackedStringArray("players") instance=ExtResource("28_npc")]
+[node name="Bob" parent="2DObjects" instance=ExtResource("28_npc")]
 position = Vector2(2848, -3040)
 dialogue = ExtResource("29_dialogue")
-players = [NodePath("../Players/Player"), NodePath("../Players/Player2")]
 
 [node name="CombatSuspension" type="Node" parent="2DObjects" node_paths=PackedStringArray("conversation")]
 script = ExtResource("36_combat")
@@ -1495,15 +1494,14 @@ offset_top = -82.0
 offset_right = 14.0
 offset_bottom = -59.0
 
-[node name="HealthUIPlayer" parent="HUD" node_paths=PackedStringArray("player") instance=ExtResource("25_lhknt")]
+[node name="HealthUIPlayer" parent="HUD" instance=ExtResource("25_lhknt")]
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 20.0
 offset_bottom = 20.0
-player = NodePath("../../2DObjects/Players/Player")
 metadata/_edit_use_anchors_ = true
 
-[node name="HealthUIPlayer2" parent="HUD" node_paths=PackedStringArray("player") instance=ExtResource("25_lhknt")]
+[node name="HealthUIPlayer2" parent="HUD" instance=ExtResource("25_lhknt")]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -1512,7 +1510,7 @@ offset_top = 4.0
 offset_right = -4.0
 offset_bottom = 20.0
 grow_horizontal = 0
-player = NodePath("../../2DObjects/Players/Player2")
+playerIndex = 1
 mirrored = true
 metadata/_edit_use_anchors_ = true
 

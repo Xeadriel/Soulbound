@@ -1,6 +1,7 @@
 extends Control
 
-@export var player: Player = null
+## Keep the health display tied to its hunter regardless of scene order.
+@export var playerIndex := 0
 ## Lay the hearts out from right to left (for the HUD on the right side of the screen).
 @export var mirrored : bool = false
 @onready var leftHeart = $HalfHeartLeft
@@ -9,6 +10,7 @@ extends Control
 @onready var leftHeartPlayer2 = $HalfHeartLeftPlayer2
 @onready var rightHeartPlayer2 = $HalfHeartRightPlayer2
 
+var _player: Player
 var hearts
 
 var hp = 6
@@ -21,13 +23,14 @@ const HEAL = "heal"
 const HEART_SPACING := 16 + 3
 
 func _ready() -> void:
-	if player == null:
-		queue_free()
-		return
+	for hunter: Player in get_tree().get_nodes_in_group("Players"):
+		if hunter.playerIndex == playerIndex:
+			_player = hunter
+			break
 
-	player.damaged.connect(playerTookDamage)
-	player.healed.connect(playerHealed)
-	hp = player.hp
+	_player.damaged.connect(playerTookDamage)
+	_player.healed.connect(playerHealed)
+	hp = _player.hp
 
 	hearts = []
 
@@ -35,7 +38,7 @@ func _ready() -> void:
 	var direction := -1 if mirrored else 1
 	var halves : Array = [rightHeart, leftHeart] if mirrored else [leftHeart, rightHeart]
 	var halfCounts := [0, 0]
-	for i in range(player.maxHp):
+	for i in range(_player.maxHp):
 		var half := i % 2
 		var newHeart : AnimatedSprite2D = halves[half].duplicate()
 		newHeart.position.x += halfCounts[half] * HEART_SPACING * direction
@@ -47,11 +50,11 @@ func _ready() -> void:
 func playerTookDamage(dmgValue: int) -> void:
 	for i in range(dmgValue):
 		if hp == 0: return
-		hp = clamp(hp - 1, 0, player.maxHp)
+		hp = clamp(hp - 1, 0, _player.maxHp)
 		hearts[hp].play(TAKEDAMAGE)
 
 func playerHealed(healValue: int) -> void:
 	for i in range(healValue):
-		if hp == player.maxHp: return
+		if hp == _player.maxHp: return
 		hearts[hp].play(HEAL)
 		hp += 1
